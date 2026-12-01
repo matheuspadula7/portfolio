@@ -87,7 +87,7 @@
 <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@300,400,500,700,800&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="components/layout.css?v=6">
-<link rel="stylesheet" href="components/showcase.css?v=5">
+
 <style>
 :root{
   --bg-0:#0A0A0A;
@@ -460,221 +460,44 @@ section{position:relative;padding:140px 0}
 }
 </style>
 <script async src="https://stats.matheuspadula.com.br/script.js" data-website-id="8c8a8c97-6407-4df7-857e-8631dd3a3922" data-exclude-hash="true" data-domains="matheuspadula.com.br,www.matheuspadula.com.br"></script>
+<link rel="stylesheet" href="components/home.css?v=1">
+<link rel="stylesheet" href="components/glass.css?v=1">
 </head>
 <body>
 <div class="grain"></div>
-<div class="cursor" id="cursor"></div>
 
 <!-- NAV -->
 <div id="nav-root"></div>
 
 <main id="conteudo">
 <!-- HERO -->
-<header class="hero" id="top" data-variant="center">
-  <div class="container hero-pin">
-    <!-- HERO: texto + vitrine de projetos -->
-    <div class="hero-center">
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <span class="hero-eyebrow" data-i18n="hero.eyebrow">Sites · Landing pages · Identidade visual</span>
-          <h1 class="display-c">
-            <span data-i18n="hero.title-c">Presença digital que faz você ser <em class="ital">levado a sério.</em></span>
-          </h1>
-          <p class="sub-c" data-i18n="hero.sub-c">Design bonito que não converte é desperdício. <em>Crio sites e identidades visuais que comunicam com clareza, passam credibilidade e convertem visitantes em clientes.</em> Do briefing ao ar, sem depender de mais ninguém.</p>
-          <div class="hero-ctas-c">
-            <a href="#portfolio" class="btn btn-primary"><span data-i18n="hero.cta1">Ver projetos</span> <span class="arrow">↘</span></a>
-            <a href="https://wa.me/5512974054956" target="_blank" rel="noopener" class="btn btn-secondary"><span data-i18n="hero.cta2">Falar comigo</span> <span class="arrow">↗</span></a>
-          </div>
-          <a class="hero-proof" href="#depoimentos">
-            <span class="stars" aria-hidden="true">★★★★★</span>
-            <span data-i18n="hero.proof">Avaliações 5 estrelas de clientes</span>
-          </a>
-        </div>
-        <div class="hero-visual" id="heroVisual" aria-label="Projetos recentes">
-          <div class="hs-stage" id="hsStage">
-            <a class="hs-card" href="/dialogos" aria-label="Ver case: Diálogos Estruturantes">
-              <img src="assets/images/dialogos-mockup-desktop.webp" width="944" height="704" alt="Diálogos Estruturantes" fetchpriority="high" decoding="async" draggable="false">
-              <span class="hs-label"><b>Diálogos Estruturantes</b><i>01</i></span>
-            </a>
-            <a class="hs-card" href="/ihs" aria-label="Ver case: IHS Advogados">
-              <img src="assets/images/hs-ihs.jpg" width="1000" height="750" alt="IHS Advogados" loading="lazy" decoding="async" draggable="false">
-              <span class="hs-label"><b>IHS Advogados</b><i>02</i></span>
-            </a>
-            <a class="hs-card" href="/drrafael" aria-label="Ver case: Dr. Rafael Nora Resende">
-              <img src="assets/images/hs-drrafael.jpg" width="1000" height="750" alt="Dr. Rafael Nora Resende" loading="lazy" decoding="async" draggable="false">
-              <span class="hs-label"><b>Dr. Rafael Nora Resende</b><i>03</i></span>
-            </a>
-            <a class="hs-card" href="/agroribeiro" aria-label="Ver case: Agro Ribeiro">
-              <img src="assets/images/hs-ribeiro.jpg" width="1000" height="750" alt="Agro Ribeiro" loading="lazy" decoding="async" draggable="false">
-              <span class="hs-label"><b>Agro Ribeiro</b><i>04</i></span>
-            </a>
-            <a class="hs-card" href="/jhs" aria-label="Ver case: JHS Studio">
-              <img src="assets/images/hs-jhs.jpg" width="1000" height="750" alt="JHS Studio" loading="lazy" decoding="async" draggable="false">
-              <span class="hs-label"><b>JHS Studio</b><i>05</i></span>
-            </a>
-          </div>
-          <div class="hs-foot">
-            <span class="hs-count" id="hsCount"><b>01</b> / 05</span>
-            <span class="hs-hint" data-i18n="hero.hint">Role para explorar ↓</span>
-            <a class="hs-all" href="#portfolio"><span data-i18n="hero.all">Ver todos os projetos</span> ↓</a>
-          </div>
-        </div>
+<header class="hf" id="top">
+  <div class="hf-tira">
+      <a href="/ihs"><img src="assets/images/hero/ihs.jpg" alt="IHS Advogados" draggable="false"><span class="hf-nome">IHS Advogados</span></a>
+      <a href="/drrafael"><img src="assets/images/hero/drrafael.jpg" alt="Dr. Rafael Nora Resende" draggable="false"><span class="hf-nome">Dr. Rafael Nora Resende</span></a>
+      <a href="/blended"><img src="assets/images/blended-cover.jpg" alt="Blended" draggable="false"><span class="hf-nome">Blended</span></a>
+      <a href="/dialogos"><img src="assets/images/hero/dialogos.jpg" alt="Diálogos Estruturantes" draggable="false" loading="lazy"><span class="hf-nome">Diálogos Estruturantes</span></a>
+      <a href="/agroribeiro"><img src="assets/images/hero/ribeiro.jpg" alt="Agro Ribeiro" draggable="false" loading="lazy"><span class="hf-nome">Agro Ribeiro</span></a>
+      <a href="/ihs" aria-hidden="true" tabindex="-1"><img src="assets/images/hero/ihs.jpg" alt="" draggable="false" loading="lazy"><span class="hf-nome">IHS Advogados</span></a>
+      <a href="/drrafael" aria-hidden="true" tabindex="-1"><img src="assets/images/hero/drrafael.jpg" alt="" draggable="false" loading="lazy"><span class="hf-nome">Dr. Rafael Nora Resende</span></a>
+      <a href="/blended" aria-hidden="true" tabindex="-1"><img src="assets/images/blended-cover.jpg" alt="" draggable="false" loading="lazy"><span class="hf-nome">Blended</span></a>
+      <a href="/dialogos" aria-hidden="true" tabindex="-1"><img src="assets/images/hero/dialogos.jpg" alt="" draggable="false" loading="lazy"><span class="hf-nome">Diálogos Estruturantes</span></a>
+      <a href="/agroribeiro" aria-hidden="true" tabindex="-1"><img src="assets/images/hero/ribeiro.jpg" alt="" draggable="false" loading="lazy"><span class="hf-nome">Agro Ribeiro</span></a>
+  </div>
+  <div class="container hf-in">
+    <div class="hf-topo">
+      <h1 data-i18n="hf.title">Presença digital que faz você <em>ser levado a sério.</em></h1>
+      <div class="hf-lado">
+        <p data-i18n="hf.sub">Sites e identidades visuais pensados para o seu público, do briefing ao ar.</p>
+        <a class="hf-btn" href="#portfolio"><span data-i18n="hero.cta1">Ver projetos</span> <span aria-hidden="true">↓</span></a>
       </div>
     </div>
-
-    <!-- SPLIT VARIANT (massive editorial, original) -->
-    <div class="hero-split">
-      <h1 class="display">
-        <span class="line"><span class="inner"><span data-i18n="hero.w1">Design</span><span class="dot">+</span></span></span>
-        <span class="line"><span class="inner"><span class="ital" data-i18n="hero.w2">Estratégia</span><span class="dot">.</span></span></span>
-      </h1>
-
-      <div class="hero-sub">
-        <p data-i18n="hero.sub"><em>9 anos estruturando produtos digitais do zero até conversão.</em> Design que funciona. IA e código que entregam. Métrica que importa.</p>
-        <div class="hero-ctas">
-          <a href="#portfolio" class="btn btn-primary"><span data-i18n="hero.cta1">Ver projetos</span> <span class="arrow">↘</span></a>
-          <a href="https://wa.me/5512974054956" target="_blank" rel="noopener" class="btn btn-secondary"><span data-i18n="hero.cta2">Falar comigo</span> <span class="arrow">↗</span></a>
-        </div>
-      </div>
+    <div class="hf-base">
+      <div class="hf-quem"><img src="assets/matheus-autor.jpg" alt="" width="44" height="44"><div><b>Matheus Padula</b><span data-i18n="hf.role">Designer</span></div></div>
+      <p data-i18n="hf.exp">Designer independente, com 9 anos de mercado.</p>
     </div>
-
   </div>
 </header>
-
-<div class="container hero-stats">
-  <div class="stats">
-    <div class="stat">
-      <div class="n"><span class="num" data-to="120">0</span><span class="suffix">+</span></div>
-      <div class="l" data-i18n="stat.projects">projetos entregues</div>
-    </div>
-    <div class="stat">
-      <div class="n"><span class="num" data-to="9">0</span><span class="suffix">+</span></div>
-      <div class="l" data-i18n="stat.years">anos no mercado</div>
-    </div>
-    <div class="stat">
-      <div class="n">2–3<span class="suffix" data-i18n="stat.wk">sem</span></div>
-      <div class="l" data-i18n="stat.delivery">prazo de um site completo</div>
-    </div>
-    <div class="stat">
-      <div class="n"><span class="num" data-to="100">0</span><span class="suffix">%</span></div>
-      <div class="l" data-i18n="stat.solo">do briefing ao ar, por conta própria</div>
-    </div>
-  </div>
-</div>
-
-<!-- SOBRE -->
-<section id="sobre" class="about">
-  <div class="container">
-    <div class="about-wrap">
-      <div class="about-photo r">
-        <div class="ap-frame">
-          <img src="assets/matheus.png" alt="Matheus Padula" loading="lazy" width="960" height="1120">
-        </div>
-      </div>
-      <div class="about-copy r">
-        <div class="eyebrow">
-          <span class="label" data-i18n="about.label">// sobre mim</span>
-          <span class="counter">(01 / 04)</span>
-        </div>
-        <h2 class="about-title" data-i18n="about.title">9 anos entregando<br>sites que <em>funcionam</em><br>de verdade.</h2>
-        <p data-i18n="about.p1"><strong>Sou Matheus Padula</strong>, designer com formação em Publicidade e 9 anos de mercado combinando criatividade estratégica com execução técnica.</p>
-        <p data-i18n="about.p2">Ao longo de 9 anos, trabalhei com empresas de tecnologia, escritórios jurídicos, e-commerces e negócios locais. Em cada projeto, o objetivo é o mesmo: um site que passa credibilidade, comunica bem e traz resultado real para o negócio.</p>
-        <p data-i18n="about.p3">Trabalho de forma independente, o que significa atenção total ao seu projeto, resposta rápida e custo mais justo do que uma agência.</p>
-        <ul class="about-facts">
-          <li><b data-i18n="about.f1t">Contato direto</b><span data-i18n="about.f1d">Você fala comigo, do início ao fim.</span></li>
-          <li><b data-i18n="about.f2t">2 a 3 semanas</b><span data-i18n="about.f2d">Prazo típico de um site completo.</span></li>
-          <li><b data-i18n="about.f3t">Design + código</b><span data-i18n="about.f3d">Um processo só, sem handoff.</span></li>
-        </ul>
-        <div class="chips">
-          <span class="chip">Figma</span>
-          <span class="chip">WordPress</span>
-          <span class="chip">Elementor</span>
-          <span class="chip">Framer</span>
-          <span class="chip">UI/UX</span>
-          <span class="chip">Branding</span>
-          <span class="chip">Motion</span>
-          <span class="chip">Adobe Suite</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- SERVICES -->
-<section id="servicos">
-  <div class="container">
-    <div class="section-head r">
-      <div class="eyebrow">
-        <span class="label" data-i18n="svc.label">// o que eu faço</span>
-        <span class="counter">(02 / 04)</span>
-      </div>
-      <h2 class="title" data-i18n="svc.title">o que posso<br><em>fazer por</em> você.</h2>
-    </div>
-    <div class="services-grid">
-      <div class="service r">
-        <div class="svc-num">01</div>
-        <h3 class="svc-title" data-i18n="svc.t1">Design Estratégico + Implementação</h3>
-        <p class="svc-body" data-i18n="svc.b1">Pesquiso, prototipo em Figma e implemento em WordPress, Elementor ou Framer. Um processo único, sem repasse entre designer e dev: mais velocidade, menos ruído e custo menor para você.</p>
-        <div class="svc-tag" data-i18n="svc.tag1">→ Figma → Código</div>
-      </div>
-      <div class="service r">
-        <div class="svc-num">02</div>
-        <h3 class="svc-title" data-i18n="svc.t2">Performance & Conversão</h3>
-        <p class="svc-body" data-i18n="svc.b2">Um site lento ou confuso perde cliente antes de qualquer venda. Trabalho com velocidade de carregamento, hierarquia visual clara e fluxo de conversão pensado para o seu público.</p>
-        <div class="svc-tag" data-i18n="svc.tag2">→ Resultado mensurável</div>
-      </div>
-      <div class="service r">
-        <div class="svc-num">03</div>
-        <h3 class="svc-title" data-i18n="svc.t3">Produção Criativa Completa</h3>
-        <p class="svc-body" data-i18n="svc.b3">Figma, Adobe Suite, motion graphics. Identidades visuais do briefing ao guia de marca. Criativos para redes e tráfego pago. Tudo com foco em comunicar claro e fazer o negócio crescer.</p>
-        <div class="svc-tag" data-i18n="svc.tag3">→ Briefing → Entrega</div>
-      </div>
-    </div>
-    <nav class="svc-more r" aria-label="Serviços">
-      <span data-i18n="svc.more">Veja como funciona:</span>
-      <a href="/criacao-de-sites" data-i18n="svc.l1">Criação de sites</a>
-      <a href="/identidade-visual" data-i18n="svc.l2">Identidade visual</a>
-      <a href="/landing-page" data-i18n="svc.l3">Landing page</a>
-      <a href="/implementacao-de-design" data-i18n="svc.l4">Implementação de design</a>
-    </nav>
-  </div>
-</section>
-
-<!-- DIFFERENTIAL -->
-<section class="differential" id="diferencial">
-  <div class="container">
-    <div class="section-head r">
-      <div class="eyebrow">
-        <span class="label" data-i18n="diff.label">// o diferencial</span>
-        <span class="counter">(03 / 04)</span>
-      </div>
-      <h2 class="title" data-i18n="diff.title">Design refinado com<br>domínio técnico.</h2>
-    </div>
-    <div class="diff-grid">
-      <div class="diff-item r">
-        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        <h4 data-i18n="diff.t1">Você não precisa de designer + dev separados</h4>
-        <p data-i18n="diff.b1">Faço design e implementação. Isso significa menos pessoas no projeto, menos custo, menos ruído e um resultado mais coeso do início ao fim.</p>
-      </div>
-      <div class="diff-item r">
-        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 3L4 14h7l-1 7 9-11h-7l1-7z"/></svg>
-        <h4 data-i18n="diff.t2">Entrega rápida sem perder qualidade</h4>
-        <p data-i18n="diff.b2">Um site completo costuma ir ao ar em 2 a 3 semanas, e uma landing page em até 5 dias. Processo enxuto, com você atualizado em cada etapa.</p>
-      </div>
-      <div class="diff-item r">
-        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 8l-4 4 4 4M17 8l4 4-4 4M14 4l-4 16"/></svg>
-        <h4 data-i18n="diff.t3">Comunicação direta, sem intermediários</h4>
-        <p data-i18n="diff.b3">Você fala comigo, não com uma agência que repassa para outro. Uma pessoa responsável pelo projeto inteiro, do início ao fim.</p>
-      </div>
-      <div class="diff-item r">
-        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 17l6-6 4 4 8-8M14 7h7v7"/></svg>
-        <h4 data-i18n="diff.t4">O site precisa trabalhar por você</h4>
-        <p data-i18n="diff.b4">Não basta ficar bonito. Cada decisão visual tem um propósito: fazer o visitante entender, confiar e entrar em contato.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
 
 <!-- PORTFOLIO -->
 <section id="portfolio">
@@ -682,7 +505,6 @@ section{position:relative;padding:140px 0}
     <div class="section-head r">
       <div class="eyebrow">
         <span class="label" data-i18n="pf.label">// projetos selecionados</span>
-        <span class="counter">(04 / 04)</span>
       </div>
       <h2 class="title" data-i18n="pf.title">Trabalho que<br><em>faz sentido.</em></h2>
     </div>
@@ -703,10 +525,10 @@ section{position:relative;padding:140px 0}
             <span class="card-name">IHS Advogados</span>
             <span class="card-yr">2026</span>
           </div>
-          <p class="card-desc">Site institucional para escritório de advocacia, desenvolvido com Claude Code</p>
+          <p class="card-desc" data-i18n="pc.0">Site institucional para escritório de advocacia, desenvolvido com Claude Code</p>
           <div class="card-footer-row">
             <span class="card-tag-sm">React/Vite · Sanity</span>
-            <span class="card-cta">Ver case <span class="arr">↗</span></span>
+            <span class="card-cta"><span data-i18n="pc.cta">Ver case</span> <span class="arr">↗</span></span>
           </div>
         </div>
       </a>
@@ -724,10 +546,10 @@ section{position:relative;padding:140px 0}
             <span class="card-name">HL Wallwonders</span>
             <span class="card-yr">2026</span>
           </div>
-          <p class="card-desc">Desenvolvimento WordPress em parceria com a Vitrine Digital, com SEO técnico completo</p>
+          <p class="card-desc" data-i18n="pc.1">Desenvolvimento WordPress em parceria com a Vitrine Digital, com SEO técnico completo</p>
           <div class="card-footer-row">
             <span class="card-tag-sm">WordPress · SEO</span>
-            <span class="card-cta">Ver case <span class="arr">↗</span></span>
+            <span class="card-cta"><span data-i18n="pc.cta">Ver case</span> <span class="arr">↗</span></span>
           </div>
         </div>
       </a>
@@ -745,10 +567,10 @@ section{position:relative;padding:140px 0}
             <span class="card-name">Agro Ribeiro</span>
             <span class="card-yr">2026</span>
           </div>
-          <p class="card-desc">Identidade visual e site com CMS headless para corretora de fazendas de alto padrão</p>
+          <p class="card-desc" data-i18n="pc.2">Identidade visual e site com CMS headless para corretora de fazendas de alto padrão</p>
           <div class="card-footer-row">
             <span class="card-tag-sm">Astro · Sanity</span>
-            <span class="card-cta">Ver case <span class="arr">↗</span></span>
+            <span class="card-cta"><span data-i18n="pc.cta">Ver case</span> <span class="arr">↗</span></span>
           </div>
         </div>
       </a>
@@ -766,10 +588,10 @@ section{position:relative;padding:140px 0}
             <span class="card-name">Menndel &amp; Melo</span>
             <span class="card-yr">2025</span>
           </div>
-          <p class="card-desc">Site institucional para escritório de advocacia com foco em autoridade e conversão</p>
+          <p class="card-desc" data-i18n="pc.3">Site institucional para escritório de advocacia com foco em autoridade e conversão</p>
           <div class="card-footer-row">
             <span class="card-tag-sm">Figma · Framer</span>
-            <span class="card-cta">Ver case <span class="arr">↗</span></span>
+            <span class="card-cta"><span data-i18n="pc.cta">Ver case</span> <span class="arr">↗</span></span>
           </div>
         </div>
       </a>
@@ -778,7 +600,7 @@ section{position:relative;padding:140px 0}
 
     <!-- FILTER -->
     <div class="filter-bar r">
-      <button class="filter-btn on" data-filter="all">Todos <span class="filter-count">15</span></button>
+      <button class="filter-btn on" data-filter="all"><span data-i18n="pc.all">Todos</span> <span class="filter-count">15</span></button>
       <button class="filter-btn" data-filter="web">Web Design <span class="filter-count">8</span></button>
       <button class="filter-btn" data-filter="branding">Branding <span class="filter-count">9</span></button>
       <button class="filter-btn" data-filter="ecommerce">E-commerce <span class="filter-count">1</span></button>
@@ -800,10 +622,10 @@ section{position:relative;padding:140px 0}
             <span class="card-name">Dr. Rafael Nora Resende</span>
             <span class="card-yr">2026</span>
           </div>
-          <p class="card-desc">Site institucional para cirurgião do aparelho digestivo, desenvolvido com Claude Code</p>
+          <p class="card-desc" data-i18n="pc.4">Site institucional para cirurgião do aparelho digestivo, desenvolvido com Claude Code</p>
           <div class="card-footer-row">
             <span class="card-tag-sm">Claude Code</span>
-            <span class="card-cta">Ver case <span class="arr">↗</span></span>
+            <span class="card-cta"><span data-i18n="pc.cta">Ver case</span> <span class="arr">↗</span></span>
           </div>
         </div>
       </a>
@@ -821,10 +643,10 @@ section{position:relative;padding:140px 0}
             <span class="card-name">Alligators</span>
             <span class="card-yr">2026</span>
           </div>
-          <p class="card-desc">Ecommerce completo com foco em performance, UX de compra e identidade visual forte</p>
+          <p class="card-desc" data-i18n="pc.5">Ecommerce completo com foco em performance, UX de compra e identidade visual forte</p>
           <div class="card-footer-row">
             <span class="card-tag-sm">Tray</span>
-            <span class="card-cta">Ver case <span class="arr">↗</span></span>
+            <span class="card-cta"><span data-i18n="pc.cta">Ver case</span> <span class="arr">↗</span></span>
           </div>
         </div>
       </a>
@@ -842,10 +664,10 @@ section{position:relative;padding:140px 0}
             <span class="card-name">JHS Studio</span>
             <span class="card-yr">2024</span>
           </div>
-          <p class="card-desc">Website para estúdio de audiovisual com linguagem visual editorial e experiência imersiva</p>
+          <p class="card-desc" data-i18n="pc.6">Website para estúdio de audiovisual com linguagem visual editorial e experiência imersiva</p>
           <div class="card-footer-row">
             <span class="card-tag-sm">WordPress</span>
-            <span class="card-cta">Ver case <span class="arr">↗</span></span>
+            <span class="card-cta"><span data-i18n="pc.cta">Ver case</span> <span class="arr">↗</span></span>
           </div>
         </div>
       </a>
@@ -863,10 +685,10 @@ section{position:relative;padding:140px 0}
             <span class="card-name">Instituto Oka</span>
             <span class="card-yr">2025</span>
           </div>
-          <p class="card-desc">Site institucional para instituto de conservação ambiental na Serra da Mantiqueira</p>
+          <p class="card-desc" data-i18n="pc.7">Site institucional para instituto de conservação ambiental na Serra da Mantiqueira</p>
           <div class="card-footer-row">
             <span class="card-tag-sm">Figma · Framer</span>
-            <span class="card-cta">Ver case <span class="arr">↗</span></span>
+            <span class="card-cta"><span data-i18n="pc.cta">Ver case</span> <span class="arr">↗</span></span>
           </div>
         </div>
       </a>
@@ -875,7 +697,7 @@ section{position:relative;padding:140px 0}
       <a class="proj-card r" href="/blended" data-cat="branding">
         <div class="card-img">
           <img src="assets/images/blended-cover.jpg" alt="Blended" loading="lazy">
-          <span class="card-badge">Identidade Visual</span>
+          <span class="card-badge" data-i18n="pc.id">Identidade Visual</span>
           <span class="card-arrow-badge">↗</span>
         </div>
         <div class="card-body">
@@ -884,10 +706,10 @@ section{position:relative;padding:140px 0}
             <span class="card-name">Blended</span>
             <span class="card-yr">2026</span>
           </div>
-          <p class="card-desc">Identidade visual para assessoria de marketing, do conceito à papelaria</p>
+          <p class="card-desc" data-i18n="pc.8">Identidade visual para assessoria de marketing, do conceito à papelaria</p>
           <div class="card-footer-row">
             <span class="card-tag-sm">Branding</span>
-            <span class="card-cta">Ver case <span class="arr">↗</span></span>
+            <span class="card-cta"><span data-i18n="pc.cta">Ver case</span> <span class="arr">↗</span></span>
           </div>
         </div>
       </a>
@@ -896,7 +718,7 @@ section{position:relative;padding:140px 0}
       <a class="proj-card r" href="/alphavalle" data-cat="branding">
         <div class="card-img">
           <img src="assets/images/alphavalle-cover.jpg" alt="Alpha Valle" loading="lazy">
-          <span class="card-badge">Identidade Visual</span>
+          <span class="card-badge" data-i18n="pc.id">Identidade Visual</span>
           <span class="card-arrow-badge">↗</span>
         </div>
         <div class="card-body">
@@ -905,10 +727,10 @@ section{position:relative;padding:140px 0}
             <span class="card-name">Alpha Valle</span>
             <span class="card-yr">2025</span>
           </div>
-          <p class="card-desc">Identidade visual para empreendimentos imobiliários no Vale do Paraíba</p>
+          <p class="card-desc" data-i18n="pc.9">Identidade visual para empreendimentos imobiliários no Vale do Paraíba</p>
           <div class="card-footer-row">
             <span class="card-tag-sm">Branding</span>
-            <span class="card-cta">Ver case <span class="arr">↗</span></span>
+            <span class="card-cta"><span data-i18n="pc.cta">Ver case</span> <span class="arr">↗</span></span>
           </div>
         </div>
       </a>
@@ -917,7 +739,7 @@ section{position:relative;padding:140px 0}
       <a class="proj-card r" href="/amandamarsico" data-cat="branding">
         <div class="card-img">
           <img src="assets/images/amandamarsico-cover.jpg" alt="Drª Amanda Mársico" loading="lazy">
-          <span class="card-badge">Identidade Visual</span>
+          <span class="card-badge" data-i18n="pc.id">Identidade Visual</span>
           <span class="card-arrow-badge">↗</span>
         </div>
         <div class="card-body">
@@ -926,10 +748,10 @@ section{position:relative;padding:140px 0}
             <span class="card-name">Amanda Mársico</span>
             <span class="card-yr">2025</span>
           </div>
-          <p class="card-desc">Identidade visual para cirurgiã-dentista, sofisticada e acolhedora</p>
+          <p class="card-desc" data-i18n="pc.10">Identidade visual para cirurgiã-dentista, sofisticada e acolhedora</p>
           <div class="card-footer-row">
             <span class="card-tag-sm">Branding</span>
-            <span class="card-cta">Ver case <span class="arr">↗</span></span>
+            <span class="card-cta"><span data-i18n="pc.cta">Ver case</span> <span class="arr">↗</span></span>
           </div>
         </div>
       </a>
@@ -938,7 +760,7 @@ section{position:relative;padding:140px 0}
       <a class="proj-card r" href="/raphaelrio" data-cat="branding">
         <div class="card-img">
           <img src="assets/images/raphaelrio-cover.jpg" alt="Rio Advocacia" loading="lazy">
-          <span class="card-badge">Identidade Visual</span>
+          <span class="card-badge" data-i18n="pc.id">Identidade Visual</span>
           <span class="card-arrow-badge">↗</span>
         </div>
         <div class="card-body">
@@ -947,10 +769,10 @@ section{position:relative;padding:140px 0}
             <span class="card-name">Rio Advocacia</span>
             <span class="card-yr">2024</span>
           </div>
-          <p class="card-desc">Identidade visual para advogado especializado em Direito Cível</p>
+          <p class="card-desc" data-i18n="pc.11">Identidade visual para advogado especializado em Direito Cível</p>
           <div class="card-footer-row">
             <span class="card-tag-sm">Branding</span>
-            <span class="card-cta">Ver case <span class="arr">↗</span></span>
+            <span class="card-cta"><span data-i18n="pc.cta">Ver case</span> <span class="arr">↗</span></span>
           </div>
         </div>
       </a>
@@ -959,7 +781,7 @@ section{position:relative;padding:140px 0}
       <a class="proj-card r" href="/barbosa" data-cat="branding">
         <div class="card-img">
           <img src="assets/images/barbosa-cover.jpg" alt="Barbosa Advogados" loading="lazy">
-          <span class="card-badge">Identidade Visual</span>
+          <span class="card-badge" data-i18n="pc.id">Identidade Visual</span>
           <span class="card-arrow-badge">↗</span>
         </div>
         <div class="card-body">
@@ -968,10 +790,10 @@ section{position:relative;padding:140px 0}
             <span class="card-name">Barbosa Advogados</span>
             <span class="card-yr">2024</span>
           </div>
-          <p class="card-desc">Atualização de identidade visual para escritório de advocacia</p>
+          <p class="card-desc" data-i18n="pc.12">Atualização de identidade visual para escritório de advocacia</p>
           <div class="card-footer-row">
             <span class="card-tag-sm">Branding</span>
-            <span class="card-cta">Ver case <span class="arr">↗</span></span>
+            <span class="card-cta"><span data-i18n="pc.cta">Ver case</span> <span class="arr">↗</span></span>
           </div>
         </div>
       </a>
@@ -980,7 +802,7 @@ section{position:relative;padding:140px 0}
       <a class="proj-card r" href="/fireart" data-cat="branding">
         <div class="card-img">
           <img src="assets/images/fireart-cover.jpg" alt="Fire Art Galeria" loading="lazy">
-          <span class="card-badge">Identidade Visual</span>
+          <span class="card-badge" data-i18n="pc.id">Identidade Visual</span>
           <span class="card-arrow-badge">↗</span>
         </div>
         <div class="card-body">
@@ -989,10 +811,10 @@ section{position:relative;padding:140px 0}
             <span class="card-name">Fire Art</span>
             <span class="card-yr">2026</span>
           </div>
-          <p class="card-desc">Identidade visual para galeria de arte online, minimalista e fluida</p>
+          <p class="card-desc" data-i18n="pc.13">Identidade visual para galeria de arte online, minimalista e fluida</p>
           <div class="card-footer-row">
             <span class="card-tag-sm">Branding</span>
-            <span class="card-cta">Ver case <span class="arr">↗</span></span>
+            <span class="card-cta"><span data-i18n="pc.cta">Ver case</span> <span class="arr">↗</span></span>
           </div>
         </div>
       </a>
@@ -1001,7 +823,7 @@ section{position:relative;padding:140px 0}
       <a class="proj-card r" href="/agroribeiro-marca" data-cat="branding">
         <div class="card-img">
           <img src="assets/images/agroribeiro2-cover2.jpg" alt="Agro Ribeiro — Identidade Visual" loading="lazy">
-          <span class="card-badge">Identidade Visual</span>
+          <span class="card-badge" data-i18n="pc.id">Identidade Visual</span>
           <span class="card-arrow-badge">↗</span>
         </div>
         <div class="card-body">
@@ -1010,10 +832,10 @@ section{position:relative;padding:140px 0}
             <span class="card-name">Agro Ribeiro</span>
             <span class="card-yr">2026</span>
           </div>
-          <p class="card-desc">Identidade visual premium para corretora de fazendas de alto padrão</p>
+          <p class="card-desc" data-i18n="pc.14">Identidade visual premium para corretora de fazendas de alto padrão</p>
           <div class="card-footer-row">
             <span class="card-tag-sm">Branding</span>
-            <span class="card-cta">Ver case <span class="arr">↗</span></span>
+            <span class="card-cta"><span data-i18n="pc.cta">Ver case</span> <span class="arr">↗</span></span>
           </div>
         </div>
       </a>
@@ -1022,6 +844,79 @@ section{position:relative;padding:140px 0}
   </div>
 </section>
 
+
+<!-- SERVICES -->
+<section id="servicos">
+  <div class="container">
+    <div class="section-head r">
+      <div class="eyebrow"><span class="label" data-i18n="sx.label">// serviços</span></div>
+      <h2 class="title" data-i18n="sx.title">O que posso<br><em>fazer por</em> você.</h2>
+    </div>
+    <div class="sx-list">
+      <a class="sx-row r" href="/criacao-de-sites"><h3 data-i18n="sx.t1">Criação de sites</h3><p data-i18n="sx.b1">Do briefing ao ar, preparado para o Google e para receber contato.</p><span class="sx-meta" data-i18n="sx.m1">2 a 3 semanas</span><span class="sx-go" aria-hidden="true">↗</span></a>
+      <a class="sx-row r" href="/identidade-visual"><h3 data-i18n="sx.t2">Identidade visual</h3><p data-i18n="sx.b2">Logotipo, cores, tipografia, aplicações e manual de marca.</p><span class="sx-meta" data-i18n="sx.m2">30 a 45 dias</span><span class="sx-go" aria-hidden="true">↗</span></a>
+      <a class="sx-row r" href="/landing-page"><h3 data-i18n="sx.t3">Landing page</h3><p data-i18n="sx.b3">Uma página para um lançamento ou campanha, com um objetivo claro.</p><span class="sx-meta" data-i18n="sx.m3">até 5 dias</span><span class="sx-go" aria-hidden="true">↗</span></a>
+      <a class="sx-row r" href="/implementacao-de-design"><h3 data-i18n="sx.t4">Implementação de design</h3><p data-i18n="sx.b4">Para agências e designers que precisam tirar o layout do Figma.</p><span class="sx-meta" data-i18n="sx.m4">por projeto</span><span class="sx-go" aria-hidden="true">↗</span></a>
+    </div>
+    <div class="sx-why r">
+      <div><h4 data-i18n="sx.w1t">Uma pessoa só</h4><p data-i18n="sx.w1">Você fala comigo, do início ao fim. Design e implementação acontecem no mesmo processo.</p></div>
+      <div><h4 data-i18n="sx.w2t">Decisão com motivo</h4><p data-i18n="sx.w2">Cada escolha visual existe para o visitante entender, confiar e entrar em contato.</p></div>
+      <div><h4 data-i18n="sx.w3t">Você acompanha</h4><p data-i18n="sx.w3">Processo enxuto, com a sua aprovação antes de o site ir ao ar.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre" class="about">
+  <div class="container">
+    <div class="about-wrap">
+      <div class="about-photo r">
+        <div class="ap-frame">
+          <img src="assets/matheus.png" alt="Matheus Padula" loading="lazy" width="960" height="1120">
+        </div>
+      </div>
+      <div class="about-copy r">
+        <div class="eyebrow">
+          <span class="label" data-i18n="about.label">// sobre mim</span>
+        </div>
+        <h2 class="about-title" data-i18n="about.title">9 anos entregando<br>sites que <em>funcionam</em><br>de verdade.</h2>
+        <p data-i18n="about.p1"><strong>Sou Matheus Padula</strong>, designer com formação em Publicidade e 9 anos de mercado combinando criatividade estratégica com execução técnica.</p>
+        <p data-i18n="about.p3">Trabalho de forma independente, o que significa atenção total ao seu projeto, resposta rápida e custo mais justo do que uma agência.</p>
+        <div class="chips">
+          <span class="chip">Figma</span>
+          <span class="chip">WordPress</span>
+          <span class="chip">Elementor</span>
+          <span class="chip">Framer</span>
+          <span class="chip">UI/UX</span>
+          <span class="chip">Branding</span>
+          <span class="chip">Motion</span>
+          <span class="chip">Adobe Suite</span>
+        </div>
+      </div>
+    </div>
+<div class="hero-stats">
+  <div class="stats">
+    <div class="stat">
+      <div class="n"><span class="num" data-to="120">0</span><span class="suffix">+</span></div>
+      <div class="l" data-i18n="stat.projects">projetos entregues</div>
+    </div>
+    <div class="stat">
+      <div class="n"><span class="num" data-to="9">0</span><span class="suffix">+</span></div>
+      <div class="l" data-i18n="stat.years">anos no mercado</div>
+    </div>
+    <div class="stat">
+      <div class="n">2–3<span class="suffix" data-i18n="stat.wk">sem</span></div>
+      <div class="l" data-i18n="stat.delivery">prazo de um site completo</div>
+    </div>
+    <div class="stat">
+      <div class="n"><span class="num" data-to="100">0</span><span class="suffix">%</span></div>
+      <div class="l" data-i18n="stat.solo">do briefing ao ar, por conta própria</div>
+    </div>
+  </div>
+</div>
+
+  </div>
+</section>
 
 <!-- CONTACT -->
 <div id="testi-root"></div>
@@ -1045,89 +940,11 @@ section{position:relative;padding:140px 0}
   </div>
 </section>
 
-<!-- MEGA NAME -->
-<div class="meganame">
-  <div class="big" style="font-size: 200px">MATHEUS·PADULA</div>
-</div>
-
 </main>
 
 <div id="footer-root"></div>
 
-<!-- TWEAKS -->
-<div class="tweaks" id="tweaks">
-  <h6>✸ Tweaks</h6>
-  <div class="row">
-    <label>Hero layout</label>
-    <button class="opt" data-hero="center">Centralizado</button>
-    <button class="opt" data-hero="split">Editorial</button>
-  </div>
-  <div class="row">
-    <label>Cor de acento</label>
-    <button class="swatch on" data-color="#ebbe38" style="background:#ebbe38"></button>
-    <button class="swatch" data-color="#C8F135" style="background:#C8F135"></button>
-    <button class="swatch" data-color="#FF6B3D" style="background:#FF6B3D"></button>
-    <button class="swatch" data-color="#A0A0FF" style="background:#A0A0FF"></button>
-    <button class="swatch" data-color="#F5F5F0" style="background:#F5F5F0"></button>
-  </div>
-  <div class="row">
-    <label>Grão</label>
-    <button class="opt on" data-grain=".04">Sutil</button>
-    <button class="opt" data-grain=".08">Médio</button>
-    <button class="opt" data-grain="0">Off</button>
-  </div>
-  <div class="row">
-    <label>Cursor custom</label>
-    <button class="opt on" data-cur="1">On</button>
-    <button class="opt" data-cur="0">Off</button>
-  </div>
-</div>
-
 <script>
-const TWEAKS = /*EDITMODE-BEGIN*/{
-  "accent": "#ebbe38",
-  "grain": ".08",
-  "cursor": "1",
-  "hero": "center"
-}/*EDITMODE-END*/;
-
-// Apply tweaks
-function applyTweaks(t){
-  document.documentElement.style.setProperty('--accent', t.accent);
-  document.documentElement.style.setProperty('--accent-soft', t.accent+'1f');
-  document.querySelector('.grain').style.opacity = t.grain;
-  document.getElementById('cursor').style.display = t.cursor==='1' ? '' : 'none';
-  document.body.style.cursor = t.cursor==='1' ? 'none' : 'auto';
-  document.querySelector('.hero').setAttribute('data-variant', t.hero || 'center');
-  document.querySelectorAll('.tweaks [data-hero]').forEach(b=>b.classList.toggle('on', b.dataset.hero===(t.hero||'center')));
-}
-applyTweaks(TWEAKS);
-
-// Cursor
-requestAnimationFrame(()=>document.querySelector('.display').classList.add('ready'));
-const cur = document.getElementById('cursor');
-let cx=0, cy=0, tx=0, ty=0;
-if (window.matchMedia('(min-width: 900px)').matches) {
-  window.addEventListener('mousemove', e => { tx=e.clientX; ty=e.clientY; });
-  function tick(){ cx+=(tx-cx)*.35; cy+=(ty-cy)*.35; cur.style.transform=`translate(${cx}px,${cy}px) translate(-50%,-50%)`; requestAnimationFrame(tick); }
-  tick();
-  document.querySelectorAll('a, button, .service, .proj, .chip').forEach(el=>{
-    el.addEventListener('mouseenter',()=>cur.classList.add('lg'));
-    el.addEventListener('mouseleave',()=>cur.classList.remove('lg'));
-  });
-}
-
-
-// Clock
-// Clock
-function clock(){
-  const el = document.getElementById('clock'); if(!el) return;
-  const d=new Date();
-  const pad=n=>String(n).padStart(2,'0');
-  el.textContent = `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
-}
-clock(); setInterval(clock,1000);
-
 // Fallback: reveal everything after 2.5s in case IO doesn't trigger
 setTimeout(()=>{ document.querySelectorAll('.r').forEach(el=>el.classList.add('in')); document.querySelectorAll('.bar-fill').forEach(b=>{ b.style.width = b.dataset.w + '%'; }); }, 2500);
 
@@ -1222,6 +1039,49 @@ const I18N = {
     "stat.delivery": "prazo de um site completo",
     "stat.wk": "sem",
     "stat.solo": "do briefing ao ar, por conta própria",
+    "hf.title": "Presença digital que faz você <em>ser levado a sério.</em>",
+    "hf.sub": "Sites e identidades visuais pensados para o seu público, do briefing ao ar.",
+    "hf.role": "Designer",
+    "hf.exp": "Designer independente, com 9 anos de mercado.",
+    "nav.services": "Serviços",
+    "sx.label": "// serviços",
+    "sx.title": "O que posso<br><em>fazer por</em> você.",
+    "sx.t1": "Criação de sites",
+    "sx.b1": "Do briefing ao ar, preparado para o Google e para receber contato.",
+    "sx.m1": "2 a 3 semanas",
+    "sx.t2": "Identidade visual",
+    "sx.b2": "Logotipo, cores, tipografia, aplicações e manual de marca.",
+    "sx.m2": "30 a 45 dias",
+    "sx.t3": "Landing page",
+    "sx.b3": "Uma página para um lançamento ou campanha, com um objetivo claro.",
+    "sx.m3": "até 5 dias",
+    "sx.t4": "Implementação de design",
+    "sx.b4": "Para agências e designers que precisam tirar o layout do Figma.",
+    "sx.m4": "por projeto",
+    "sx.w1t": "Uma pessoa só",
+    "sx.w1": "Você fala comigo, do início ao fim. Design e implementação acontecem no mesmo processo.",
+    "sx.w2t": "Decisão com motivo",
+    "sx.w2": "Cada escolha visual existe para o visitante entender, confiar e entrar em contato.",
+    "sx.w3t": "Você acompanha",
+    "sx.w3": "Processo enxuto, com a sua aprovação antes de o site ir ao ar.",
+    "pc.0": "Site institucional para escritório de advocacia, desenvolvido com Claude Code",
+    "pc.1": "Desenvolvimento WordPress em parceria com a Vitrine Digital, com SEO técnico completo",
+    "pc.2": "Identidade visual e site com CMS headless para corretora de fazendas de alto padrão",
+    "pc.3": "Site institucional para escritório de advocacia com foco em autoridade e conversão",
+    "pc.4": "Site institucional para cirurgião do aparelho digestivo, desenvolvido com Claude Code",
+    "pc.5": "Ecommerce completo com foco em performance, UX de compra e identidade visual forte",
+    "pc.6": "Website para estúdio de audiovisual com linguagem visual editorial e experiência imersiva",
+    "pc.7": "Site institucional para instituto de conservação ambiental na Serra da Mantiqueira",
+    "pc.8": "Identidade visual para assessoria de marketing, do conceito à papelaria",
+    "pc.9": "Identidade visual para empreendimentos imobiliários no Vale do Paraíba",
+    "pc.10": "Identidade visual para cirurgiã-dentista, sofisticada e acolhedora",
+    "pc.11": "Identidade visual para advogado especializado em Direito Cível",
+    "pc.12": "Atualização de identidade visual para escritório de advocacia",
+    "pc.13": "Identidade visual para galeria de arte online, minimalista e fluida",
+    "pc.14": "Identidade visual premium para corretora de fazendas de alto padrão",
+    "pc.cta": "Ver case",
+    "pc.id": "Identidade Visual",
+    "pc.all": "Todos",
     "svc.b1": "Pesquiso, prototipo em Figma e implemento em WordPress, Elementor ou Framer. Um processo único, sem repasse entre designer e dev: mais velocidade, menos ruído e custo menor para você.",
     "svc.tag1": "→ Figma → Código",
     "svc.t2": "Performance & Conversão",
@@ -1319,6 +1179,49 @@ const I18N = {
     "hero.cta2": "Talk to me",
     "stat.years": "years in the market",
     "stat.projects": "projects shipped",
+    "hf.title": "A digital presence that makes people <em>take you seriously.</em>",
+    "hf.sub": "Websites and visual identities designed for your audience, from brief to launch.",
+    "hf.role": "Designer",
+    "hf.exp": "Independent designer, 9 years in the field.",
+    "nav.services": "Services",
+    "sx.label": "// services",
+    "sx.title": "What I can<br><em>do for</em> you.",
+    "sx.t1": "Websites",
+    "sx.b1": "From brief to launch, ready for Google and for new enquiries.",
+    "sx.m1": "2 to 3 weeks",
+    "sx.t2": "Visual identity",
+    "sx.b2": "Logo, colors, typography, applications and brand guidelines.",
+    "sx.m2": "30 to 45 days",
+    "sx.t3": "Landing pages",
+    "sx.b3": "One page for a launch or campaign, with one clear goal.",
+    "sx.m3": "up to 5 days",
+    "sx.t4": "Design implementation",
+    "sx.b4": "For agencies and designers who need a Figma layout built.",
+    "sx.m4": "per project",
+    "sx.w1t": "One person",
+    "sx.w1": "You talk to me from start to finish. Design and implementation happen in the same process.",
+    "sx.w2t": "Decisions with a reason",
+    "sx.w2": "Every visual choice helps visitors understand, trust and get in touch.",
+    "sx.w3t": "You follow along",
+    "sx.w3": "A lean process, with your approval before the site goes live.",
+    "pc.0": "Institutional website for a law firm, built with Claude Code",
+    "pc.1": "WordPress development in partnership with Vitrine Digital, with full technical SEO",
+    "pc.2": "Visual identity and headless CMS website for a farm brokerage in the premium segment",
+    "pc.3": "Institutional website for a law firm focused on authority and conversion",
+    "pc.4": "Institutional website for a digestive system surgeon, built with Claude Code",
+    "pc.5": "Full e-commerce focused on performance, buying experience and a strong visual identity",
+    "pc.6": "Website for an audiovisual studio with an editorial visual language and an immersive experience",
+    "pc.7": "Institutional website for an environmental conservation institute in the Serra da Mantiqueira",
+    "pc.8": "Visual identity for a marketing consultancy, from concept to stationery",
+    "pc.9": "Visual identity for real estate developments in the Vale do Paraíba",
+    "pc.10": "Visual identity for a dental surgeon, sophisticated and welcoming",
+    "pc.11": "Visual identity for a lawyer specializing in civil law",
+    "pc.12": "Visual identity refresh for a law firm",
+    "pc.13": "Visual identity for an online art gallery, minimal and fluid",
+    "pc.14": "Premium visual identity for a high-end farm brokerage",
+    "pc.cta": "View case",
+    "pc.id": "Visual identity",
+    "pc.all": "All",
     "stat.delivery": "for a full website",
     "stat.wk": "wks",
     "stat.solo": "from brief to live, solo",
@@ -1331,7 +1234,7 @@ const I18N = {
     "hero.w2": "Strategy",
     "about.p1": "<strong>I'm Matheus Padula</strong>, designer with a background in Advertising and 9 years combining strategic creativity with technical execution.",
     "about.p2": "Over 9 years, I've worked with tech companies, law firms, e-commerces and local businesses. In every project, the goal is the same: a website that builds trust, communicates clearly and delivers real results.",
-    "about.p3": "Good design is invisible when it works. The goal is outcomes: conversion, happy users, numbers that matter for the business.",
+    "about.p3": "I work independently, which means full attention to your project, quick replies and a fairer cost than an agency.",
     "svc.label": "// what I do",
     "svc.title": "how<br>I <em>create value</em>.",
     "svc.t1": "Strategic Design + Implementation",
@@ -1420,50 +1323,9 @@ document.addEventListener('click', e=>{
   if (b) setLang(b.dataset.lang);
 });
 
-// TWEAKS
-let edit=false;
-window.addEventListener('message', e=>{
-  if(!e.data || !e.data.type) return;
-  if(e.data.type==='__activate_edit_mode'){ edit=true; document.getElementById('tweaks').classList.add('show'); }
-  if(e.data.type==='__deactivate_edit_mode'){ edit=false; document.getElementById('tweaks').classList.remove('show'); }
-});
-window.parent && window.parent.postMessage({type:'__edit_mode_available'},'*');
-
-function saveTweak(key,val){
-  TWEAKS[key]=val;
-  try{ window.parent.postMessage({type:'__edit_mode_set_keys', edits:{[key]:val}},'*'); }catch(e){}
-  applyTweaks(TWEAKS);
-}
-document.querySelectorAll('.tweaks .swatch').forEach(s=>{
-  s.addEventListener('click',()=>{
-    document.querySelectorAll('.tweaks .swatch').forEach(x=>x.classList.remove('on'));
-    s.classList.add('on');
-    saveTweak('accent', s.dataset.color);
-  });
-});
-document.querySelectorAll('.tweaks [data-grain]').forEach(s=>{
-  s.addEventListener('click',()=>{
-    s.parentElement.querySelectorAll('.opt').forEach(x=>x.classList.remove('on'));
-    s.classList.add('on');
-    saveTweak('grain', s.dataset.grain);
-  });
-});
-document.querySelectorAll('.tweaks [data-cur]').forEach(s=>{
-  s.addEventListener('click',()=>{
-    s.parentElement.querySelectorAll('[data-cur]').forEach(x=>x.classList.remove('on'));
-    s.classList.add('on');
-    saveTweak('cursor', s.dataset.cur);
-  });
-});
-document.querySelectorAll('.tweaks [data-hero]').forEach(s=>{
-  s.addEventListener('click',()=>{
-    s.parentElement.querySelectorAll('[data-hero]').forEach(x=>x.classList.remove('on'));
-    s.classList.add('on');
-    saveTweak('hero', s.dataset.hero);
-  });
-});
 </script>
-<script src="components/showcase.js?v=5" defer></script>
-<script src="components/layout.js?v=9"></script>
+<script src="components/home.js?v=1" defer></script>
+<script src="components/glass.js?v=1" defer></script>
+<script src="components/layout.js?v=10"></script>
 </body>
 </html>

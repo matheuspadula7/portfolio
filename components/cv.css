@@ -1,0 +1,31 @@
+/* Curriculo no estilo da home. O topo usa components/home.css; aqui ficam so os ajustes. */
+
+.hf-cv .hf-tira{inset:76px 0 30% 0}
+.hf-cv .hf-topo{grid-template-columns:minmax(0,1fr) 420px}
+.hf-cv p{font-size:15px}
+.hf-cv p em{font-style:normal;font-weight:500;color:#f5f5f0}
+.hf-cv h1 em{font-weight:inherit}
+.hf-cv .hf-ctas{display:flex;flex-wrap:wrap;gap:12px}
+.hf-cv .hf-base .hero-proof{display:inline-flex;align-items:center;gap:10px;font-size:13px;color:#a8a8a0;margin:0}
+.hf-cv .hero-proof .stars{color:var(--accent);letter-spacing:2px}
+
+/* experiencia: linhas que acendem como a lista de servicos da home */
+.exp{border-radius:22px;padding-left:22px;padding-right:22px;transition:background .35s,box-shadow .35s}
+html:not(.sem-vidro) .exp:hover{background:var(--vidro-fundo);box-shadow:var(--vidro-aresta)}
+html:not(.sem-vidro) .exp-side .tag{border:0;border-radius:999px;padding:4px 10px;background:var(--vidro-fundo);box-shadow:var(--vidro-aresta)}
+
+/* formacao, idiomas e pecas graficas */
+html:not(.sem-vidro) .edu-lang{border:0;border-radius:24px;padding:28px;background:var(--vidro-fundo);box-shadow:var(--vidro-aresta),0 16px 36px rgba(0,0,0,.3)}
+.carousel-item{border-radius:22px;overflow:hidden}
+html:not(.sem-vidro) .carousel-btn{border:0;background:var(--vidro-fundo),var(--vidro-tinta);box-shadow:var(--vidro-aresta),var(--vidro-sombra);-webkit-backdrop-filter:var(--vidro-blur);backdrop-filter:var(--vidro-blur)}
+#grafico{border-top:0 !important}
+
+@media (max-width:900px){
+  .hf-cv{height:auto;min-height:100svh}
+  .hf-cv .hf-tira{inset:70px 0 auto 0;height:38svh}
+  .hf-cv::after{background:linear-gradient(180deg,rgba(8,8,8,.4) 0,rgba(8,8,8,.1) 20svh,rgba(8,8,8,.98) 46svh)}
+  .hf-cv .hf-in{position:relative;padding-top:calc(76px + 38svh);padding-bottom:36px}
+  .hf-cv .hf-topo{grid-template-columns:1fr}
+  .hf-cv .hf-base{flex-direction:column;align-items:flex-start;gap:14px}
+  .exp{padding-left:0;padding-right:0}
+}

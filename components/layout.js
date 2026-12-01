@@ -36,6 +36,10 @@
   // Prefixo para links âncora: vazio na home e no currículo; nas páginas filhas, a página de origem
   const base = isHome ? '' : homeHref;
 
+  // "Servicos" aponta para a lista da home; a pagina de identidade visual nao leva a paginas de web
+  const servicos = /^\/identidade-visual(\.html)?\/?$/.test(path) ? ''
+    : `<a href="${isMainHome ? '' : '/'}#servicos" data-i18n="nav.services">Serviços</a>`;
+
   // ── NAV ──────────────────────────────────────────────────────────────────
   const navHTML = `
 <nav class="nav" id="nav">
@@ -43,6 +47,7 @@
     <a href="${logoHref}" class="logo"><img src="/assets/logo.png" alt="Padula" style="height:28px;display:block;"></a>
     <div class="nav-links">
       <a href="${base}#portfolio" data-i18n="nav.portfolio">Portfolio</a>
+      ${servicos}
       <a href="${base}#sobre" data-i18n="nav.about">Sobre</a>
       <a href="${base}#depoimentos" data-i18n="nav.testimonials">Depoimentos</a>
       <a href="${base}#contato" data-i18n="nav.contact">Contato</a>
@@ -71,6 +76,7 @@
     <div data-i18n="ft.by">© 2026 Matheus Padula · Design + Dev por Matheus Padula</div>
     <div class="links">
       <a href="${base}#portfolio" data-i18n="nav.portfolio">Portfolio</a>
+      ${servicos}
       <a href="${base}#sobre" data-i18n="nav.about">Sobre</a>
       <a href="${base}#depoimentos" data-i18n="nav.testimonials">Depoimentos</a>
       <a href="${base}#contato" data-i18n="nav.contact">Contato</a>
@@ -268,6 +274,7 @@
   const CASE_I18N = window.CASE_I18N = {
     pt: {
       'nav.portfolio': 'Portfolio',
+      'nav.services': 'Serviços',
       'nav.about': 'Sobre',
       'nav.contact': 'Contato',
       'nav.blog': 'Blog',
@@ -289,10 +296,10 @@
       'case.live': 'Ver site ao vivo',
       'case.store': 'Ver loja ao vivo',
       'case.next': 'Próximo projeto',
-      's01': '01 — O desafio',
-      's02': '02 — A solução',
-      's03': '03 — Capturas do projeto',
-      's04': '04 — O resultado',
+      's01': 'O desafio',
+      's02': 'A solução',
+      's03': 'Capturas do projeto',
+      's04': 'O resultado',
 
       // Agro Ribeiro
       'agro.scope': 'Identidade Visual + Site + LP',
@@ -477,12 +484,12 @@
 
       // Identity case pages — shared
       'case.label.identity': 'Case Study — Identidade Visual',
-      's02id': '02 — O conceito',
-      's03id': '03 — A marca',
-      's04pal': '04 — Paleta de cores',
-      's05typ': '05 — Tipografia',
-      's06app': '06 — Aplicações',
-      's07res': '07 — O resultado',
+      's02id': 'O conceito',
+      's03id': 'A marca',
+      's04pal': 'Paleta de cores',
+      's05typ': 'Tipografia',
+      's06app': 'Aplicações',
+      's07res': 'O resultado',
       'id.logo.title': 'Logotipo e variações',
       'id.apps.title': 'A marca em contexto real',
       'id.tag.identity': 'Identidade Visual',
@@ -639,6 +646,7 @@
     },
     en: {
       'nav.portfolio': 'Work',
+      'nav.services': 'Services',
       'nav.about': 'About',
       'nav.contact': 'Contact',
       'nav.blog': 'Blog',
@@ -660,10 +668,10 @@
       'case.live': 'View live site',
       'case.store': 'View live store',
       'case.next': 'Next project',
-      's01': '01 — The challenge',
-      's02': '02 — The solution',
-      's03': '03 — Project screenshots',
-      's04': '04 — The result',
+      's01': 'The challenge',
+      's02': 'The solution',
+      's03': 'Project screenshots',
+      's04': 'The result',
 
       // Agro Ribeiro
       'agro.scope': 'Visual Identity + Website + LP',
@@ -848,12 +856,12 @@
 
       // Identity case pages — shared
       'case.label.identity': 'Case Study — Brand Identity',
-      's02id': '02 — The concept',
-      's03id': '03 — The brand',
-      's04pal': '04 — Color palette',
-      's05typ': '05 — Typography',
-      's06app': '06 — Applications',
-      's07res': '07 — The result',
+      's02id': 'The concept',
+      's03id': 'The brand',
+      's04pal': 'Color palette',
+      's05typ': 'Typography',
+      's06app': 'Applications',
+      's07res': 'The result',
       'id.logo.title': 'Logo and variations',
       'id.apps.title': 'The brand in real context',
       'id.tag.identity': 'Visual Identity',

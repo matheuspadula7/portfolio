@@ -65,7 +65,7 @@
 <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@300,400,500,700,800&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="components/layout.css?v=6">
-<link rel="stylesheet" href="components/showcase.css?v=5">
+
 <style>
 :root{
   --bg-0:#0A0A0A;
@@ -468,71 +468,45 @@ section{position:relative;padding:140px 0}
 @media(max-width:720px){.carousel-item{width:260px;}.carousel-btn{display:none;}}
 </style>
 <script async src="https://stats.matheuspadula.com.br/script.js" data-website-id="8c8a8c97-6407-4df7-857e-8631dd3a3922" data-exclude-hash="true" data-domains="matheuspadula.com.br,www.matheuspadula.com.br"></script>
+<link rel="stylesheet" href="/components/glass.css?v=1">
+<script src="/components/glass.js?v=1" defer></script>
+<link rel="stylesheet" href="components/home.css?v=1">
+<link rel="stylesheet" href="components/cv.css?v=1">
 </head>
 <body>
 <div class="grain"></div>
-<div class="cursor" id="cursor"></div>
 
 <!-- NAV -->
 <div id="nav-root"></div>
 
 <!-- HERO -->
-<header class="hero" id="top" data-variant="center">
-  <div class="container hero-pin">
-    <div class="hero-center">
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <span class="hero-eyebrow" data-i18n="hero.eyebrow">Aberto a vagas de design</span>
-          <h1 class="display-c"><span data-i18n="hero.title-c">Web Designer Sênior, do Figma ao <em class="ital">site publicado.</em></span></h1>
-          <p class="sub-c" data-i18n="hero.sub-c">Mais de 9 anos criando landing pages, sites e identidades visuais de alta conversão, com UI/UX, performance e Desenvolvimento com IA. <em>Solução completa em projetos simples e acelerador do time de dev nos complexos.</em></p>
-          <div class="hero-ctas-c">
+<header class="hf hf-cv" id="top">
+  <div class="hf-tira">
+      <a href="/ihs"><img src="assets/images/hero/ihs.jpg" alt="IHS Advogados" draggable="false"><span class="hf-nome">IHS Advogados</span></a>
+      <a href="/drrafael"><img src="assets/images/hero/drrafael.jpg" alt="Dr. Rafael Nora Resende" draggable="false"><span class="hf-nome">Dr. Rafael Nora Resende</span></a>
+      <a href="/blended"><img src="assets/images/blended-cover.jpg" alt="Blended" draggable="false"><span class="hf-nome">Blended</span></a>
+      <a href="/dialogos"><img src="assets/images/hero/dialogos.jpg" alt="Diálogos Estruturantes" draggable="false" loading="lazy"><span class="hf-nome">Diálogos Estruturantes</span></a>
+      <a href="/agroribeiro"><img src="assets/images/hero/ribeiro.jpg" alt="Agro Ribeiro" draggable="false" loading="lazy"><span class="hf-nome">Agro Ribeiro</span></a>
+      <a href="/ihs" aria-hidden="true" tabindex="-1"><img src="assets/images/hero/ihs.jpg" alt="" draggable="false" loading="lazy"><span class="hf-nome">IHS Advogados</span></a>
+      <a href="/drrafael" aria-hidden="true" tabindex="-1"><img src="assets/images/hero/drrafael.jpg" alt="" draggable="false" loading="lazy"><span class="hf-nome">Dr. Rafael Nora Resende</span></a>
+      <a href="/blended" aria-hidden="true" tabindex="-1"><img src="assets/images/blended-cover.jpg" alt="" draggable="false" loading="lazy"><span class="hf-nome">Blended</span></a>
+      <a href="/dialogos" aria-hidden="true" tabindex="-1"><img src="assets/images/hero/dialogos.jpg" alt="" draggable="false" loading="lazy"><span class="hf-nome">Diálogos Estruturantes</span></a>
+      <a href="/agroribeiro" aria-hidden="true" tabindex="-1"><img src="assets/images/hero/ribeiro.jpg" alt="" draggable="false" loading="lazy"><span class="hf-nome">Agro Ribeiro</span></a>
+  </div>
+  <div class="container hf-in">
+    <div class="hf-topo">
+      <h1><span data-i18n="hero.title-c">Web Designer Sênior, do Figma ao <em class="ital">site publicado.</em></span></h1>
+      <div class="hf-lado">
+        <p data-i18n="hero.sub-c">Mais de 9 anos criando landing pages, sites e identidades visuais de alta conversão, com UI/UX, performance e Desenvolvimento com IA. <em>Solução completa em projetos simples e acelerador do time de dev nos complexos.</em></p>
+        <div class="hf-ctas">
             <a href="assets/cv/Matheus_Padula_CV_PT_2026.pdf?v=2" class="btn btn-primary" data-cv download><span data-i18n="hero.cta-cv">Baixar currículo (PDF)</span> <span class="arrow">↓</span></a>
             <a href="https://www.linkedin.com/in/matheus-padula/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary"><span>LinkedIn</span> <span class="arrow">↗</span></a>
           </div>
-          <a class="hero-proof" href="#depoimentos"><span class="stars" aria-hidden="true">★★★★★</span><span data-i18n="hero.proof">Avaliações 5 estrelas de clientes</span></a>
-        </div>
-        <div class="hero-visual" id="heroVisual" aria-label="Projetos recentes">
-          <div class="hs-stage" id="hsStage">
-            <a class="hs-card" href="/dialogos" aria-label="Ver case: Diálogos Estruturantes">
-              <img src="assets/images/dialogos-mockup-desktop.webp" width="944" height="704" alt="Diálogos Estruturantes" fetchpriority="high" decoding="async" draggable="false">
-              <span class="hs-label"><b>Diálogos Estruturantes</b><i>01</i></span>
-            </a>
-            <a class="hs-card" href="/ihs" aria-label="Ver case: IHS Advogados">
-              <img src="assets/images/hs-ihs.jpg" width="1000" height="750" alt="IHS Advogados" loading="lazy" decoding="async" draggable="false">
-              <span class="hs-label"><b>IHS Advogados</b><i>02</i></span>
-            </a>
-            <a class="hs-card" href="/drrafael" aria-label="Ver case: Dr. Rafael Nora Resende">
-              <img src="assets/images/hs-drrafael.jpg" width="1000" height="750" alt="Dr. Rafael Nora Resende" loading="lazy" decoding="async" draggable="false">
-              <span class="hs-label"><b>Dr. Rafael Nora Resende</b><i>03</i></span>
-            </a>
-            <a class="hs-card" href="/agroribeiro" aria-label="Ver case: Agro Ribeiro">
-              <img src="assets/images/hs-ribeiro.jpg" width="1000" height="750" alt="Agro Ribeiro" loading="lazy" decoding="async" draggable="false">
-              <span class="hs-label"><b>Agro Ribeiro</b><i>04</i></span>
-            </a>
-            <a class="hs-card" href="/jhs" aria-label="Ver case: JHS Studio">
-              <img src="assets/images/hs-jhs.jpg" width="1000" height="750" alt="JHS Studio" loading="lazy" decoding="async" draggable="false">
-              <span class="hs-label"><b>JHS Studio</b><i>05</i></span>
-            </a>
-            <a class="hs-card" href="/agroribeiro-marca" aria-label="Ver case: Agro Ribeiro, marca">
-              <img src="assets/images/hs-agromarca.jpg" width="1000" height="750" alt="Agro Ribeiro, marca" loading="lazy" decoding="async" draggable="false">
-              <span class="hs-label"><b>Agro Ribeiro, marca</b><i>06</i></span>
-            </a>
-            <a class="hs-card" href="/blended" aria-label="Ver case: Blended">
-              <img src="assets/images/hs-blended.jpg" width="1000" height="750" alt="Blended" loading="lazy" decoding="async" draggable="false">
-              <span class="hs-label"><b>Blended</b><i>07</i></span>
-            </a>
-            <a class="hs-card" href="/fireart" aria-label="Ver case: Fireart">
-              <img src="assets/images/hs-fireart.jpg" width="1000" height="750" alt="Fireart" loading="lazy" decoding="async" draggable="false">
-              <span class="hs-label"><b>Fireart</b><i>08</i></span>
-            </a>
-          </div>
-          <div class="hs-foot">
-            <span class="hs-count" id="hsCount"><b>01</b> / 08</span>
-            <span class="hs-hint" data-i18n="hero.hint">Role para explorar ↓</span>
-            <a class="hs-all" href="#portfolio"><span data-i18n="hero.all">Ver todos os projetos</span> ↓</a>
-          </div>
-        </div>
       </div>
+    </div>
+    <div class="hf-base">
+      <div class="hf-quem"><img src="assets/matheus-autor.jpg" alt="" width="44" height="44"><div><b>Matheus Padula</b><span data-i18n="hero.eyebrow">Aberto a vagas de design</span></div></div>
+      <a class="hero-proof" href="#depoimentos"><span class="stars" aria-hidden="true">★★★★★</span><span data-i18n="hero.proof">Avaliações 5 estrelas de clientes</span></a>
     </div>
   </div>
 </header>
@@ -1094,87 +1068,9 @@ section{position:relative;padding:140px 0}
   </div>
 </section>
 
-<!-- MEGA NAME -->
-<div class="meganame">
-  <div class="big">MATHEUS·PADULA</div>
-</div>
-
 <div id="footer-root"></div>
 
-<!-- TWEAKS -->
-<div class="tweaks" id="tweaks">
-  <h6>✸ Tweaks</h6>
-  <div class="row">
-    <label>Hero layout</label>
-    <button class="opt" data-hero="center">Centralizado</button>
-    <button class="opt" data-hero="split">Editorial</button>
-  </div>
-  <div class="row">
-    <label>Cor de acento</label>
-    <button class="swatch on" data-color="#ebbe38" style="background:#ebbe38"></button>
-    <button class="swatch" data-color="#C8F135" style="background:#C8F135"></button>
-    <button class="swatch" data-color="#FF6B3D" style="background:#FF6B3D"></button>
-    <button class="swatch" data-color="#A0A0FF" style="background:#A0A0FF"></button>
-    <button class="swatch" data-color="#F5F5F0" style="background:#F5F5F0"></button>
-  </div>
-  <div class="row">
-    <label>Grão</label>
-    <button class="opt on" data-grain=".04">Sutil</button>
-    <button class="opt" data-grain=".08">Médio</button>
-    <button class="opt" data-grain="0">Off</button>
-  </div>
-  <div class="row">
-    <label>Cursor custom</label>
-    <button class="opt on" data-cur="1">On</button>
-    <button class="opt" data-cur="0">Off</button>
-  </div>
-</div>
-
 <script>
-const TWEAKS = /*EDITMODE-BEGIN*/{
-  "accent": "#ebbe38",
-  "grain": ".08",
-  "cursor": "1",
-  "hero": "center"
-}/*EDITMODE-END*/;
-
-// Apply tweaks
-function applyTweaks(t){
-  document.documentElement.style.setProperty('--accent', t.accent);
-  document.documentElement.style.setProperty('--accent-soft', t.accent+'1f');
-  document.querySelector('.grain').style.opacity = t.grain;
-  document.getElementById('cursor').style.display = t.cursor==='1' ? '' : 'none';
-  document.body.style.cursor = t.cursor==='1' ? 'none' : 'auto';
-  document.querySelector('.hero').setAttribute('data-variant', t.hero || 'center');
-  document.querySelectorAll('.tweaks [data-hero]').forEach(b=>b.classList.toggle('on', b.dataset.hero===(t.hero||'center')));
-}
-applyTweaks(TWEAKS);
-
-// Cursor
-requestAnimationFrame(()=>document.querySelector('.display').classList.add('ready'));
-const cur = document.getElementById('cursor');
-let cx=0, cy=0, tx=0, ty=0;
-if (window.matchMedia('(min-width: 900px)').matches) {
-  window.addEventListener('mousemove', e => { tx=e.clientX; ty=e.clientY; });
-  function tick(){ cx+=(tx-cx)*.35; cy+=(ty-cy)*.35; cur.style.transform=`translate(${cx}px,${cy}px) translate(-50%,-50%)`; requestAnimationFrame(tick); }
-  tick();
-  document.querySelectorAll('a, button, .service, .proj, .chip').forEach(el=>{
-    el.addEventListener('mouseenter',()=>cur.classList.add('lg'));
-    el.addEventListener('mouseleave',()=>cur.classList.remove('lg'));
-  });
-}
-
-
-// Clock
-// Clock
-function clock(){
-  const el = document.getElementById('clock'); if(!el) return;
-  const d=new Date();
-  const pad=n=>String(n).padStart(2,'0');
-  el.textContent = `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
-}
-clock(); setInterval(clock,1000);
-
 // Fallback: reveal everything after 2.5s in case IO doesn't trigger
 setTimeout(()=>{ document.querySelectorAll('.r').forEach(el=>el.classList.add('in')); document.querySelectorAll('.bar-fill').forEach(b=>{ b.style.width = b.dataset.w + '%'; }); }, 2500);
 
@@ -1628,90 +1524,6 @@ document.addEventListener('click', e=>{
 // nascia em PT, mesmo com EN selecionado, até o usuário clicar de novo).
 setLang_home((function(){ try{ return localStorage.getItem('lang') || 'pt'; }catch(e){ return 'pt'; } })());
 
-// TWEAKS
-let edit=false;
-window.addEventListener('message', e=>{
-  if(!e.data || !e.data.type) return;
-  if(e.data.type==='__activate_edit_mode'){ edit=true; document.getElementById('tweaks').classList.add('show'); }
-  if(e.data.type==='__deactivate_edit_mode'){ edit=false; document.getElementById('tweaks').classList.remove('show'); }
-});
-window.parent && window.parent.postMessage({type:'__edit_mode_available'},'*');
-
-function saveTweak(key,val){
-  TWEAKS[key]=val;
-  try{ window.parent.postMessage({type:'__edit_mode_set_keys', edits:{[key]:val}},'*'); }catch(e){}
-  applyTweaks(TWEAKS);
-}
-document.querySelectorAll('.tweaks .swatch').forEach(s=>{
-  s.addEventListener('click',()=>{
-    document.querySelectorAll('.tweaks .swatch').forEach(x=>x.classList.remove('on'));
-    s.classList.add('on');
-    saveTweak('accent', s.dataset.color);
-  });
-});
-document.querySelectorAll('.tweaks [data-grain]').forEach(s=>{
-  s.addEventListener('click',()=>{
-    s.parentElement.querySelectorAll('.opt').forEach(x=>x.classList.remove('on'));
-    s.classList.add('on');
-    saveTweak('grain', s.dataset.grain);
-  });
-});
-document.querySelectorAll('.tweaks [data-cur]').forEach(s=>{
-  s.addEventListener('click',()=>{
-    s.parentElement.querySelectorAll('[data-cur]').forEach(x=>x.classList.remove('on'));
-    s.classList.add('on');
-    saveTweak('cursor', s.dataset.cur);
-  });
-});
-document.querySelectorAll('.tweaks [data-hero]').forEach(s=>{
-  s.addEventListener('click',()=>{
-    s.parentElement.querySelectorAll('[data-hero]').forEach(x=>x.classList.remove('on'));
-    s.classList.add('on');
-    saveTweak('hero', s.dataset.hero);
-  });
-});
-const carousel = document.getElementById('carousel');
-const prevBtn = document.getElementById('carouselPrev');
-const nextBtn = document.getElementById('carouselNext');
-if (carousel) {
-  let isPaused = false;
-  let isVisible = true;
-  let animFrame;
-  let speed = 1;
-
-  new IntersectionObserver(([entry]) => { isVisible = entry.isIntersecting; }, { threshold: 0 }).observe(carousel);
-
-  function autoScroll() {
-    if (!isPaused && isVisible) {
-      carousel.scrollLeft += speed;
-      if (carousel.scrollLeft >= carousel.scrollWidth - carousel.clientWidth - 2) {
-        carousel.scrollLeft = 0;
-      }
-    }
-    animFrame = requestAnimationFrame(autoScroll);
-  }
-
-  animFrame = requestAnimationFrame(autoScroll);
-
-  carousel.addEventListener('mouseenter', () => isPaused = true);
-  carousel.addEventListener('mouseleave', () => isPaused = false);
-  carousel.addEventListener('touchstart', () => isPaused = true, {passive: true});
-  carousel.addEventListener('touchend', () => { setTimeout(() => isPaused = false, 2000); }, {passive: true});
-
-  if (prevBtn && nextBtn) {
-    const scrollAmt = 336;
-    prevBtn.addEventListener('click', () => {
-      isPaused = true;
-      carousel.scrollBy({left: -scrollAmt, behavior: 'smooth'});
-      setTimeout(() => isPaused = false, 1000);
-    });
-    nextBtn.addEventListener('click', () => {
-      isPaused = true;
-      carousel.scrollBy({left: scrollAmt, behavior: 'smooth'});
-      setTimeout(() => isPaused = false, 1000);
-    });
-  }
-}
 </script>
 <script>
 /* Botao do curriculo: PDF em portugues ou ingles conforme o idioma do site */
@@ -1727,7 +1539,7 @@ if (carousel) {
   setTimeout(apply, 300);
 })();
 </script>
-<script src="components/showcase.js?v=5" defer></script>
-<script src="components/layout.js?v=9"></script>
+<script src="components/home.js?v=1" defer></script>
+<script src="components/layout.js?v=10"></script>
 </body>
 </html>

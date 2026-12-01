@@ -1,0 +1,160 @@
+/* Vidro liquido: mesma receita dos carrosseis (desfoque, saturacao, brilho especular e aresta),
+   com a refracao do fundo so onde o navegador aguenta. Tudo escopado em html:not(.sem-vidro). */
+
+html:not(.sem-vidro){
+  --vidro-fundo:linear-gradient(135deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,.035) 46%,rgba(255,255,255,.075) 100%);
+  --vidro-tinta:rgba(14,14,14,.42);
+  --vidro-aresta:inset 0 1px 0 rgba(255,255,255,.34),inset 1px 0 0 rgba(255,255,255,.12),inset 0 -1px 0 rgba(255,255,255,.07),inset -1px 0 0 rgba(255,255,255,.05),inset 0 0 24px rgba(255,255,255,.035);
+  --vidro-sombra:0 18px 40px rgba(0,0,0,.38),0 3px 10px rgba(0,0,0,.26);
+  --vidro-blur:blur(14px) saturate(1.7) brightness(1.08);
+  --mola:cubic-bezier(.3,1.45,.5,1);
+}
+
+/* ---------- barra de navegacao: capsula flutuante ----------
+   O vidro fica num ::before para nao prender o menu do celular dentro da barra. */
+html:not(.sem-vidro) .nav,
+html:not(.sem-vidro) .nav.scrolled{background:transparent;border-bottom-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;padding:14px 0}
+html:not(.sem-vidro) .nav .row{position:relative;min-height:60px;padding-top:8px;padding-bottom:8px}
+html:not(.sem-vidro) .nav .row::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:12px;right:12px;border-radius:999px;
+  background:var(--vidro-fundo),var(--vidro-tinta);box-shadow:var(--vidro-aresta),var(--vidro-sombra);
+  -webkit-backdrop-filter:var(--vidro-blur);backdrop-filter:var(--vidro-blur)}
+html:not(.sem-vidro) .nav-links a{position:relative;z-index:1}
+
+/* ---------- pecas de vidro ---------- */
+html:not(.sem-vidro) :is(.cta-btn,.hf-btn,.btn-secondary,.filter-btn,.card-badge,.card-arrow-badge,.testi,.stats,.sx-why>div,.hf-nome,.lang){
+  background-color:var(--vidro-tinta);
+  background-image:radial-gradient(140px circle at var(--mx,0%) var(--my,0%),rgba(255,255,255,var(--brilho,.10)),transparent 70%),var(--vidro-fundo);
+  border:0;box-shadow:var(--vidro-aresta),var(--vidro-sombra);
+  -webkit-backdrop-filter:var(--vidro-blur);backdrop-filter:var(--vidro-blur)}
+html.lente:not(.sem-vidro) :is(.cta-btn,.hf-btn,.btn-secondary,.hf-nome),
+html.lente:not(.sem-vidro) .nav .row::before{backdrop-filter:url(#lente) var(--vidro-blur)}
+
+/* botao principal: vidro dourado */
+html:not(.sem-vidro) .btn-primary{background-image:radial-gradient(140px circle at var(--mx,30%) var(--my,0%),rgba(255,255,255,.55),transparent 65%),linear-gradient(135deg,#f6d878 0%,#ebbe38 48%,#d9a822 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -2px 6px rgba(120,80,0,.25),0 14px 34px -10px rgba(235,190,56,.5)}
+
+/* ---------- gota que desliza (menu, idioma, filtros) ---------- */
+.gota{position:absolute;left:0;top:0;width:0;height:0;border-radius:999px;pointer-events:none;opacity:0;
+  transition:transform .45s var(--mola,ease),width .45s var(--mola,ease),height .3s,opacity .25s}
+html.sem-vidro .gota{display:none}
+.gota{background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,.05) 55%,rgba(255,255,255,.12));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.1),0 6px 16px rgba(0,0,0,.28)}
+html:not(.sem-vidro) .com-gota:not(.nav-links){position:relative}
+@media (min-width:901px){
+  html:not(.sem-vidro) .nav-links{position:relative;gap:2px}
+  html:not(.sem-vidro) .nav-links a{padding:9px 14px;border-radius:999px}
+}
+html:not(.sem-vidro) .lang button{position:relative;z-index:1}
+
+/* ---------- microinteracoes ---------- */
+html:not(.sem-vidro) :is(.cta-btn,.hf-btn,.btn,.filter-btn,.lang button){transition:transform .4s var(--mola),box-shadow .3s,color .25s,background-color .3s}
+html:not(.sem-vidro) :is(.cta-btn,.hf-btn,.btn,.filter-btn):hover{transform:translateY(-2px);--brilho:.24}
+html:not(.sem-vidro) :is(.cta-btn,.hf-btn,.btn,.filter-btn,.lang button):active{transform:scale(.95);transition-duration:.08s}
+html:not(.sem-vidro) .hf-btn:hover{background-color:rgba(235,190,56,.9);color:#0a0a0a}
+html:not(.sem-vidro) .cta-btn:hover{color:var(--accent)}
+html:not(.sem-vidro) .filter-btn.on{background-color:rgba(235,190,56,.18);color:var(--accent);box-shadow:inset 0 1px 0 rgba(255,232,170,.55),0 10px 26px -8px rgba(235,190,56,.35)}
+html:not(.sem-vidro) .card-arrow-badge{transition:opacity .3s,transform .5s var(--mola),color .25s}
+html:not(.sem-vidro) .testi{--brilho:.08}
+html:not(.sem-vidro) .testi:hover{--brilho:.18}
+
+/* brilho dourado difuso para o vidro ter o que refratar */
+html:not(.sem-vidro) :is(#portfolio,#sobre,#depoimentos){position:relative;isolation:isolate}
+html:not(.sem-vidro) :is(#portfolio,#sobre,#depoimentos)::before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;
+  background:radial-gradient(520px 380px at 12% 14%,rgba(235,190,56,.17),transparent 70%),radial-gradient(600px 420px at 88% 70%,rgba(235,190,56,.09),transparent 70%)}
+
+html:not(.sem-vidro) .stats{border-radius:28px;overflow:hidden}
+html:not(.sem-vidro) .sx-why>div{padding:24px 26px;border-radius:24px}
+html:not(.sem-vidro) .sx-row{border-radius:18px;padding-left:18px;padding-right:18px;transition:background .35s,box-shadow .35s}
+html:not(.sem-vidro) .sx-row:hover,html:not(.sem-vidro) .sx-row:focus-visible{background:var(--vidro-fundo);box-shadow:var(--vidro-aresta)}
+
+@media (max-width:900px){
+  html:not(.sem-vidro) .nav .row::before{left:8px;right:8px}
+  html:not(.sem-vidro) .nav-links .gota{display:none}
+  /* no celular o menu aberto cobre a tela toda; a capsula sai da frente */
+  html:not(.sem-vidro) .nav:has(.nav-links.open) .row::before{opacity:0}
+}
+@media (prefers-reduced-motion:reduce){
+  html:not(.sem-vidro) :is(.cta-btn,.hf-btn,.btn,.filter-btn,.lang button,.card-arrow-badge),.gota{transition:none}
+}
+@media (prefers-reduced-transparency:reduce){
+  html:not(.sem-vidro){--vidro-tinta:#161616;--vidro-blur:none}
+}
+
+/* ==========================================================
+   Padrao nas demais paginas
+   Dois niveis: vidro (com desfoque) para o que flutua ou se clica;
+   vidro raso (sem desfoque) para superficies repetidas.
+   ========================================================== */
+
+/* ---------- vidro: botoes e rotulos ---------- */
+html:not(.sem-vidro) :is(.sv-btn.ghost,.sv-eyebrow,.solution-tags .tag,.gallery-label,.blog-page .chip,.blog-page .share a,.blog-page .share button,.chip-group .chip){
+  background-color:var(--vidro-tinta);
+  background-image:radial-gradient(140px circle at var(--mx,0%) var(--my,0%),rgba(255,255,255,var(--brilho,.10)),transparent 70%),var(--vidro-fundo);
+  border:0;box-shadow:var(--vidro-aresta),0 8px 20px rgba(0,0,0,.28);
+  -webkit-backdrop-filter:var(--vidro-blur);backdrop-filter:var(--vidro-blur)}
+html:not(.sem-vidro) :is(.solution-tags .tag,.gallery-label){border-radius:999px}
+html.lente:not(.sem-vidro) .sv-btn.ghost{backdrop-filter:url(#lente) var(--vidro-blur)}
+
+/* botao dourado */
+html:not(.sem-vidro) :is(.sv-btn.primary,.hero-cta,.btn-cta,.blog-page .chip.on){
+  background-color:#ebbe38;
+  background-image:radial-gradient(140px circle at var(--mx,30%) var(--my,0%),rgba(255,255,255,.55),transparent 65%),linear-gradient(135deg,#f6d878 0%,#ebbe38 48%,#d9a822 100%);
+  color:#0a0a0a;border:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -2px 6px rgba(120,80,0,.25),0 14px 34px -10px rgba(235,190,56,.5)}
+html:not(.sem-vidro) .hero-cta{border-radius:999px}
+
+/* marcado no briefing */
+html:not(.sem-vidro) .chip-group .chip.selected{background-color:rgba(235,190,56,.2);color:var(--accent);box-shadow:inset 0 1px 0 rgba(255,232,170,.55),0 10px 26px -8px rgba(235,190,56,.35)}
+
+/* ---------- vidro raso: cartoes e caixas ---------- */
+html:not(.sem-vidro) :is(.sv-card,.sv-case,.result-card,.blog-page .card,.blog-page .toc,.blog-page .case-card,.blog-page .author-box,.blog-page .cta-block,.skill-group,.result-box){
+  background-color:rgba(255,255,255,.015);
+  background-image:radial-gradient(260px circle at var(--mx,0%) var(--my,0%),rgba(255,255,255,var(--brilho,.06)),transparent 70%),var(--vidro-fundo);
+  border:0;border-radius:24px;box-shadow:var(--vidro-aresta),0 16px 36px rgba(0,0,0,.30)}
+html:not(.sem-vidro) .blog-page .cta-block{background-image:radial-gradient(90% 140% at 100% 0%,rgba(235,190,56,.18),transparent 60%),var(--vidro-fundo)}
+html:not(.sem-vidro) .skill-group{padding:24px 24px 14px}
+html:not(.sem-vidro) :is(.sv-card,.sv-case,.result-card,.blog-page .card,.blog-page .case-card){transition:transform .45s var(--mola),box-shadow .35s}
+html:not(.sem-vidro) :is(.sv-card,.sv-case,.result-card,.blog-page .card,.blog-page .case-card):hover{transform:translateY(-4px);--brilho:.13;
+  box-shadow:var(--vidro-aresta),inset 0 0 0 1px rgba(235,190,56,.42),0 22px 44px rgba(0,0,0,.40)}
+html:not(.sem-vidro) .results-grid{gap:14px}
+
+/* ---------- imagens dos cases: mesmo canto das pecas ---------- */
+html:not(.sem-vidro) :is(.hero-image-wrap,.gallery-item){border-radius:22px;isolation:isolate}
+html:not(.sem-vidro) .gallery-grid{gap:12px}
+html:not(.sem-vidro) .swatch-card{border-radius:22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.34),inset 0 0 0 1px rgba(255,255,255,.08),0 14px 30px rgba(0,0,0,.30)}
+
+/* ---------- chips de habilidades (curriculo): so a aresta ---------- */
+html:not(.sem-vidro) .skill-group .chip{background:var(--vidro-fundo);border:0;box-shadow:var(--vidro-aresta)}
+
+/* ---------- perguntas frequentes ---------- */
+html:not(.sem-vidro) :is(.sv-faq,.blog-page .faq) details{border-radius:18px;padding:0 18px;transition:background .35s,box-shadow .35s}
+html:not(.sem-vidro) :is(.sv-faq,.blog-page .faq) details:is(:hover,[open]){background:var(--vidro-fundo);box-shadow:var(--vidro-aresta)}
+
+/* ---------- proximo projeto ---------- */
+html:not(.sem-vidro) .next-arrow{display:inline-grid;place-items:center;flex:none;width:1.7em;height:1.7em;border-radius:50%;font-size:.45em;
+  background:var(--vidro-fundo);box-shadow:var(--vidro-aresta),var(--vidro-sombra);transition:transform .5s var(--mola)}
+
+/* ---------- microinteracoes ---------- */
+html:not(.sem-vidro) :is(.sv-btn,.hero-cta,.btn-cta,.blog-page .chip,.blog-page .share a,.blog-page .share button,.chip-group .chip){transition:transform .4s var(--mola),box-shadow .3s,color .25s,background-color .3s}
+html:not(.sem-vidro) :is(.sv-btn,.hero-cta,.btn-cta,.blog-page .chip,.blog-page .share a,.blog-page .share button,.chip-group .chip):hover{transform:translateY(-2px);--brilho:.24}
+html:not(.sem-vidro) :is(.sv-btn,.hero-cta,.btn-cta,.btn-primary,.blog-page .chip,.blog-page .share a,.blog-page .share button,.chip-group .chip):active{transform:scale(.95);transition-duration:.08s}
+html:not(.sem-vidro) .btn:disabled{transform:none}
+
+/* ---------- brilho difuso atras do vidro ---------- */
+html:not(.sem-vidro) :is(.sv-hero,.sv-sec,.solution-section,.results-section,.blog-page main,#experiencia,#skills){position:relative;isolation:isolate}
+html:not(.sem-vidro) :is(.sv-hero,.sv-sec,.solution-section,.results-section,.blog-page main,#experiencia,#skills)::before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;
+  background:radial-gradient(520px 380px at 12% 14%,rgba(235,190,56,.15),transparent 70%),radial-gradient(600px 420px at 88% 70%,rgba(235,190,56,.08),transparent 70%)}
+html:not(.sem-vidro) .blog-page main::before{background:radial-gradient(620px 460px at 10% 220px,rgba(235,190,56,.14),transparent 70%),radial-gradient(600px 420px at 92% 900px,rgba(235,190,56,.07),transparent 70%)}
+
+@media (max-width:900px){
+  html:not(.sem-vidro) :is(.sv-faq,.blog-page .faq) details{padding:0 12px}
+}
+@media (prefers-reduced-motion:reduce){
+  html:not(.sem-vidro) :is(.sv-btn,.hero-cta,.btn-cta,.sv-card,.sv-case,.result-card,.blog-page .card,.blog-page .case-card,.blog-page .chip,.chip-group .chip,.next-arrow){transition:none}
+  html:not(.sem-vidro) :is(.sv-card,.sv-case,.result-card,.blog-page .card,.blog-page .case-card):hover{transform:none}
+}
+
+/* menu com sete itens em telas estreitas */
+.nav .cta-btn{white-space:nowrap}
+@media (min-width:901px) and (max-width:1100px){
+  html:not(.sem-vidro) .nav-links a{padding:9px 8px;font-size:13px}
+  .nav .row{gap:14px}
+}
