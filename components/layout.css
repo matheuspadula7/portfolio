@@ -38,7 +38,7 @@
 /* LANG SWITCHER */
 .lang { display: flex; background: var(--bg-2); border: 1px solid var(--line); border-radius: 999px; padding: 3px; font-family: 'JetBrains Mono', monospace; font-size: 11px; }
 .lang button { padding: 5px 10px; border-radius: 999px; color: var(--fg-dim); letter-spacing: .05em; background: transparent; border: 0; cursor: pointer; font: inherit; transition: all .2s; }
-.lang button.on { background: var(--accent); color: #0A0A0A; font-weight: 600; }
+.lang button.on { background: var(--accent); color: #0A0A0A; font-weight: 500; }
 @media (max-width: 900px) {
   .cta-btn { display: none; }
   .nav-links {
@@ -69,7 +69,7 @@
 .testi-marquee:hover .testi-track { animation-play-state: paused; }
 @keyframes testi-scroll { to { transform: translateX(calc(-50% - 10px)); } }
 @media (prefers-reduced-motion: reduce) { .testi-track { animation: none; } .testi-marquee { overflow-x: auto; } }
-.testi { flex: 0 0 380px; margin: 0; border: 1px solid var(--line-2, #2a2a27); border-radius: 14px; padding: 28px; background: var(--bg-2, #161616); display: flex; flex-direction: column; gap: 18px; }
+.testi { flex: 0 0 380px; margin: 0; border: 1px solid var(--line-2, #2a2a27); border-radius: 24px; padding: 28px; background: var(--bg-2, #161616); display: flex; flex-direction: column; gap: 18px; }
 .testi .stars { color: var(--accent); letter-spacing: 3px; font-size: 14px; }
 .testi blockquote { color: var(--fg, #F5F5F0); font-size: 15.5px; line-height: 1.6; margin: 0; }
 .testi .who { display: flex; flex-direction: column; gap: 2px; margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line, #1f1f1f); }
@@ -99,7 +99,7 @@ html body a, html body button, html body summary, html body label[for], html bod
 @media (prefers-reduced-motion: reduce) { .testi-pause { display: none; } }
 /* Areas de toque no celular */
 @media (max-width: 900px) {
-  .nav .lang button { min-width: 40px; min-height: 38px; }
+  .nav .lang button { min-width: 44px; min-height: 44px; }
   .nav .burger { min-height: 44px; min-width: 56px; align-items: center; justify-content: flex-end; }
   .nav .logo { min-height: 44px; align-items: center; }
   .nav-links a { padding: 10px 0; }

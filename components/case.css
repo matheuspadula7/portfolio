@@ -56,3 +56,9 @@ body .next-title{font-weight:400;font-size:clamp(34px,5vw,68px);flex-wrap:wrap}
   body a.next-project{transition:none}
   body a.next-project:hover{transform:none}
 }
+
+/* ---------- contraste: textos de apoio legiveis no fundo escuro e nos blocos claros ---------- */
+body{--muted:#8a8a82}
+body .solution-tags .tag{color:#b8b8b0}
+body .logo-tile .logo-tile-label{color:rgba(232,230,224,.66)}
+body .logo-tile.tile-light .logo-tile-label{color:rgba(10,10,10,.62)}

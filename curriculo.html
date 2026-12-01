@@ -64,7 +64,7 @@
 <link rel="preconnect" href="https://framerusercontent.com">
 <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@300,400,500,700,800&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="components/layout.css?v=6">
+<link rel="stylesheet" href="components/layout.css?v=7">
 
 <style>
 :root{
@@ -292,7 +292,7 @@ section{position:relative;padding:140px 0}
 /* SKILLS */
 .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:48px}
 @media (max-width:900px){.skills-grid{grid-template-columns:1fr}}
-.skill-group h5{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--accent);margin-bottom:22px;letter-spacing:.03em;text-transform:uppercase}
+.skill-group h5{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--accent);font-weight:500;margin-bottom:22px;letter-spacing:.03em;text-transform:uppercase}
 .skill{margin-bottom:18px}
 .skill-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
 .skill-row .name{font-size:15.5px;color:var(--fg)}
@@ -408,7 +408,7 @@ section{position:relative;padding:140px 0}
 .filter-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--fg-mute);transition:all .2s;background:transparent;cursor:none}
 .filter-btn:hover{border-color:var(--line-2);color:var(--fg-dim)}
 .filter-btn.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
-.filter-count{font-size:10px;background:var(--bg-2);padding:1px 5px;border-radius:99px;color:var(--fg-mute)}
+.filter-count{font-size:11px;background:var(--bg-2);padding:1px 5px;border-radius:99px;color:var(--fg-mute)}
 .filter-btn.on .filter-count{background:rgba(235,190,56,.15);color:var(--accent)}
 .proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
 @media (max-width:1100px){.proj-grid{grid-template-columns:repeat(2,1fr)}}
@@ -420,7 +420,7 @@ section{position:relative;padding:140px 0}
 .proj-card:hover .card-img img{filter:brightness(1) saturate(1);transform:scale(1.04)}
 .card-img-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-family:'Cabinet Grotesk',sans-serif;font-size:100px;font-weight:500;color:var(--accent);letter-spacing:-.04em;background:var(--bg-2);user-select:none;transition:transform .6s var(--ease)}
 .proj-card:hover .card-img-placeholder{transform:scale(1.06)}
-.card-badge{position:absolute;top:16px;left:16px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;background:rgba(10,10,10,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line-2);border-radius:4px;color:var(--fg-dim);z-index:2}
+.card-badge{position:absolute;top:16px;left:16px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;background:rgba(10,10,10,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line-2);border-radius:999px;color:var(--fg-dim);z-index:2}
 .card-arrow-badge{position:absolute;top:16px;right:16px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:rgba(10,10,10,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line-2);border-radius:50%;font-size:14px;color:var(--fg-mute);z-index:2;opacity:0;transform:translate(4px,-4px);transition:opacity .3s var(--ease),transform .3s var(--ease),color .2s,border-color .2s}
 .proj-card:hover .card-arrow-badge{opacity:1;transform:translate(0,0);color:var(--accent);border-color:var(--accent)}
 .card-body{padding:28px 28px 32px;display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line);flex:1}
@@ -468,7 +468,7 @@ section{position:relative;padding:140px 0}
 @media(max-width:720px){.carousel-item{width:260px;}.carousel-btn{display:none;}}
 </style>
 <script async src="https://stats.matheuspadula.com.br/script.js" data-website-id="8c8a8c97-6407-4df7-857e-8631dd3a3922" data-exclude-hash="true" data-domains="matheuspadula.com.br,www.matheuspadula.com.br"></script>
-<link rel="stylesheet" href="/components/glass.css?v=1">
+<link rel="stylesheet" href="/components/glass.css?v=2">
 <script src="/components/glass.js?v=1" defer></script>
 <link rel="stylesheet" href="components/home.css?v=1">
 <link rel="stylesheet" href="components/cv.css?v=1">
@@ -548,7 +548,7 @@ section{position:relative;padding:140px 0}
     </div>
     <div class="exp-wrap">
       <div class="exp r">
-        <div class="exp-side"><span data-i18n="cv.e1d">JAN 2017 — </span><span style="color:var(--accent)" data-i18n="cv.now">ATUAL</span><span class="loc" data-i18n="cv.e1l">Autônomo · Remoto</span></div>
+        <div class="exp-side"><span data-i18n="cv.e1d">JAN 2017 - </span><span style="color:var(--accent)" data-i18n="cv.now">ATUAL</span><span class="loc" data-i18n="cv.e1l">Autônomo · Remoto</span></div>
         <div class="exp-body">
           <h5>Padula Design Studio</h5>
           <div class="role" data-i18n="cv.e1r">Fundador e Web Designer</div>
@@ -562,7 +562,7 @@ section{position:relative;padding:140px 0}
         </div>
       </div>
       <div class="exp r">
-        <div class="exp-side"><span data-i18n="cv.e2d">MAI 2023 — OUT 2025</span><span class="loc" data-i18n="cv.remote">Remoto</span></div>
+        <div class="exp-side"><span data-i18n="cv.e2d">MAI 2023 - OUT 2025</span><span class="loc" data-i18n="cv.remote">Remoto</span></div>
         <div class="exp-body">
           <h5>Fullzion</h5>
           <div class="role" data-i18n="cv.e2r">Web Designer Pleno</div>
@@ -576,7 +576,7 @@ section{position:relative;padding:140px 0}
         </div>
       </div>
       <div class="exp r">
-        <div class="exp-side"><span data-i18n="cv.e3d">ABR 2021 — AGO 2021</span></div>
+        <div class="exp-side"><span data-i18n="cv.e3d">ABR 2021 - AGO 2021</span></div>
         <div class="exp-body">
           <h5>Prod Agência</h5>
           <div class="role" data-i18n="cv.e3r">Assistente de Design</div>
@@ -587,7 +587,7 @@ section{position:relative;padding:140px 0}
         </div>
       </div>
       <div class="exp r">
-        <div class="exp-side"><span data-i18n="cv.e4d">NOV 2018 — MAR 2021</span><span class="loc" data-i18n="cv.remote2">Remoto</span></div>
+        <div class="exp-side"><span data-i18n="cv.e4d">NOV 2018 - MAR 2021</span><span class="loc" data-i18n="cv.remote2">Remoto</span></div>
         <div class="exp-body">
           <h5>OBF Negócios Digitais</h5>
           <div class="role" data-i18n="cv.e4r">Web Designer</div>
@@ -661,7 +661,6 @@ section{position:relative;padding:140px 0}
         </div>
         <div class="card-body">
           <div class="card-row-top">
-            <span class="card-num">01</span>
             <span class="card-name">Diálogos Estruturantes</span>
             <span class="card-yr">2026</span>
           </div>
@@ -682,7 +681,6 @@ section{position:relative;padding:140px 0}
         </div>
         <div class="card-body">
           <div class="card-row-top">
-            <span class="card-num">02</span>
             <span class="card-name">Agro Ribeiro</span>
             <span class="card-yr">2026</span>
           </div>
@@ -703,7 +701,6 @@ section{position:relative;padding:140px 0}
         </div>
         <div class="card-body">
           <div class="card-row-top">
-            <span class="card-num">03</span>
             <span class="card-name">HL Wallwonders</span>
             <span class="card-yr">2026</span>
           </div>
@@ -724,7 +721,6 @@ section{position:relative;padding:140px 0}
         </div>
         <div class="card-body">
           <div class="card-row-top">
-            <span class="card-num">04</span>
             <span class="card-name">IHS Advogados</span>
             <span class="card-yr">2026</span>
           </div>
@@ -745,7 +741,6 @@ section{position:relative;padding:140px 0}
         </div>
         <div class="card-body">
           <div class="card-row-top">
-            <span class="card-num">05</span>
             <span class="card-name">Menndel &amp; Melo</span>
             <span class="card-yr">2025</span>
           </div>
@@ -766,7 +761,6 @@ section{position:relative;padding:140px 0}
         </div>
         <div class="card-body">
           <div class="card-row-top">
-            <span class="card-num">06</span>
             <span class="card-name">Dr. Rafael Nora Resende</span>
             <span class="card-yr">2026</span>
           </div>
@@ -787,7 +781,6 @@ section{position:relative;padding:140px 0}
         </div>
         <div class="card-body">
           <div class="card-row-top">
-            <span class="card-num">07</span>
             <span class="card-name">Alligators</span>
             <span class="card-yr">2026</span>
           </div>
@@ -808,7 +801,6 @@ section{position:relative;padding:140px 0}
         </div>
         <div class="card-body">
           <div class="card-row-top">
-            <span class="card-num">08</span>
             <span class="card-name">JHS Studio</span>
             <span class="card-yr">2024</span>
           </div>
@@ -829,7 +821,6 @@ section{position:relative;padding:140px 0}
         </div>
         <div class="card-body">
           <div class="card-row-top">
-            <span class="card-num">09</span>
             <span class="card-name">Instituto Oka</span>
             <span class="card-yr">2025</span>
           </div>
@@ -850,7 +841,6 @@ section{position:relative;padding:140px 0}
         </div>
         <div class="card-body">
           <div class="card-row-top">
-            <span class="card-num">10</span>
             <span class="card-name">Blended</span>
             <span class="card-yr">2026</span>
           </div>
@@ -871,7 +861,6 @@ section{position:relative;padding:140px 0}
         </div>
         <div class="card-body">
           <div class="card-row-top">
-            <span class="card-num">11</span>
             <span class="card-name">Alpha Valle</span>
             <span class="card-yr">2025</span>
           </div>
@@ -892,7 +881,6 @@ section{position:relative;padding:140px 0}
         </div>
         <div class="card-body">
           <div class="card-row-top">
-            <span class="card-num">12</span>
             <span class="card-name">Amanda Mársico</span>
             <span class="card-yr">2025</span>
           </div>
@@ -913,7 +901,6 @@ section{position:relative;padding:140px 0}
         </div>
         <div class="card-body">
           <div class="card-row-top">
-            <span class="card-num">13</span>
             <span class="card-name">Rio Advocacia</span>
             <span class="card-yr">2024</span>
           </div>
@@ -934,7 +921,6 @@ section{position:relative;padding:140px 0}
         </div>
         <div class="card-body">
           <div class="card-row-top">
-            <span class="card-num">14</span>
             <span class="card-name">Barbosa Advogados</span>
             <span class="card-yr">2024</span>
           </div>
@@ -955,7 +941,6 @@ section{position:relative;padding:140px 0}
         </div>
         <div class="card-body">
           <div class="card-row-top">
-            <span class="card-num">15</span>
             <span class="card-name">Fire Art</span>
             <span class="card-yr">2026</span>
           </div>
@@ -970,13 +955,12 @@ section{position:relative;padding:140px 0}
       <!-- 16 AGRO RIBEIRO — IDENTIDADE VISUAL -->
       <a class="proj-card r" href="agroribeiro-marca" data-cat="branding">
         <div class="card-img">
-          <img src="assets/images/agroribeiro2-cover2.jpg" alt="Agro Ribeiro — Identidade Visual" loading="lazy">
+          <img src="assets/images/agroribeiro2-cover2.jpg" alt="Agro Ribeiro: Identidade Visual" loading="lazy">
           <span class="card-badge">Identidade Visual</span>
           <span class="card-arrow-badge">↗</span>
         </div>
         <div class="card-body">
           <div class="card-row-top">
-            <span class="card-num">16</span>
             <span class="card-name">Agro Ribeiro</span>
             <span class="card-yr">2026</span>
           </div>
@@ -1220,8 +1204,8 @@ const I18N = {
     "gr.drive": "Ver todos no Drive",
     "ex.label": "// trajetória",
     "ex.title": "Onde eu <em>trabalhei</em><br>e o que entreguei.",
-    "ex.d1": "MAI 2023 — OUT 2025",
-    "ex.d2": "ABR 2021 — AGO 2021",
+    "ex.d1": "MAI 2023 - OUT 2025",
+    "ex.d2": "ABR 2021 - AGO 2021",
     "ex.cur": "2+ anos",
     "ex.now": "ATUAL",
     "ex.free": "Freelancer",
@@ -1267,12 +1251,12 @@ const I18N = {
     "cv.f3t": "Inglês fluente",
     "cv.f3d": "Colaboração com equipes internacionais.",
     "cv.now": "ATUAL",
-    "cv.e1d": "JAN 2017 — ",
+    "cv.e1d": "JAN 2017 - ",
     "cv.e1l": "Autônomo · Remoto",
-    "cv.e2d": "MAI 2023 — OUT 2025",
+    "cv.e2d": "MAI 2023 - OUT 2025",
     "cv.remote": "Remoto",
-    "cv.e3d": "ABR 2021 — AGO 2021",
-    "cv.e4d": "NOV 2018 — MAR 2021",
+    "cv.e3d": "ABR 2021 - AGO 2021",
+    "cv.e4d": "NOV 2018 - MAR 2021",
     "cv.remote2": "Remoto",
     "cv.e1a": "Lidera projetos web e e-commerce de ponta a ponta para clientes como Diálogos Estruturantes, Agro Ribeiro, HL Wallwonders, IHS Advogados, Dr. Rafael Nora Resende, Alligators, Menndel & Melo e Instituto OKA, com alta taxa de retenção.",
     "cv.e1b": "Desenvolve sites com IA (Claude Code) e CMS headless, como Astro + Sanity e React/Vite + Sanity, com versionamento em Git e deploy automatizado (CI/CD).",
@@ -1399,8 +1383,8 @@ const I18N = {
     "gr.drive": "See all on Drive",
     "ex.label": "// timeline",
     "ex.title": "Where I <em>worked</em><br>and what I shipped.",
-    "ex.d1": "MAY 2023 — OCT 2025",
-    "ex.d2": "APR 2021 — AUG 2021",
+    "ex.d1": "MAY 2023 - OCT 2025",
+    "ex.d2": "APR 2021 - AUG 2021",
     "ex.cur": "2+ years",
     "ex.now": "NOW",
     "ex.free": "Freelance",
@@ -1446,12 +1430,12 @@ const I18N = {
     "cv.f3t": "Fluent English",
     "cv.f3d": "Collaboration with international teams.",
     "cv.now": "PRESENT",
-    "cv.e1d": "JAN 2017 — ",
+    "cv.e1d": "JAN 2017 - ",
     "cv.e1l": "Self-employed · Remote",
-    "cv.e2d": "MAY 2023 — OCT 2025",
+    "cv.e2d": "MAY 2023 - OCT 2025",
     "cv.remote": "Remote",
-    "cv.e3d": "APR 2021 — AUG 2021",
-    "cv.e4d": "NOV 2018 — MAR 2021",
+    "cv.e3d": "APR 2021 - AUG 2021",
+    "cv.e4d": "NOV 2018 - MAR 2021",
     "cv.remote2": "Remote",
     "cv.e1a": "Leads end-to-end web and e-commerce projects for clients such as Diálogos Estruturantes, Agro Ribeiro, HL Wallwonders, IHS Advogados, Dr. Rafael Nora Resende, Alligators, Menndel & Melo, and Instituto OKA, with high retention rates.",
     "cv.e1b": "Builds AI-assisted websites (Claude Code) on headless CMS stacks such as Astro + Sanity and React/Vite + Sanity, with Git versioning and automated deployment (CI/CD).",
@@ -1540,6 +1524,6 @@ setLang_home((function(){ try{ return localStorage.getItem('lang') || 'pt'; }cat
 })();
 </script>
 <script src="components/home.js?v=1" defer></script>
-<script src="components/layout.js?v=10"></script>
+<script src="components/layout.js?v=11"></script>
 </body>
 </html>

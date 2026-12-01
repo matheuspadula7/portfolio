@@ -158,3 +158,18 @@ html:not(.sem-vidro) .blog-page main::before{background:radial-gradient(620px 46
   html:not(.sem-vidro) .nav-links a{padding:9px 8px;font-size:13px}
   .nav .row{gap:14px}
 }
+
+/* ---------- grade de projetos (home e curriculo) ---------- */
+.featured-grid,.proj-grid{gap:16px}
+.proj-card{border-radius:24px;isolation:isolate}
+html:not(.sem-vidro) .proj-card{border:0;background-color:rgba(255,255,255,.015);
+  background-image:radial-gradient(260px circle at var(--mx,0%) var(--my,0%),rgba(255,255,255,var(--brilho,.06)),transparent 70%),var(--vidro-fundo);
+  box-shadow:var(--vidro-aresta),0 16px 36px rgba(0,0,0,.30);
+  transition:opacity .9s ease,transform .45s var(--mola),box-shadow .35s}
+html:not(.sem-vidro) .proj-card:hover{transform:translateY(-4px);--brilho:.13;
+  box-shadow:var(--vidro-aresta),inset 0 0 0 1px rgba(235,190,56,.42),0 22px 44px rgba(0,0,0,.40)}
+html:not(.sem-vidro) .proj-card .card-body{border-top:0}
+@media (prefers-reduced-motion:reduce){
+  html:not(.sem-vidro) .proj-card{transition:none}
+  html:not(.sem-vidro) .proj-card:hover{transform:none}
+}

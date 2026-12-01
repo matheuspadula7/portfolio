@@ -26,7 +26,7 @@ h1 em,h2 em{font-style:italic;font-weight:400;color:#EBBE38}
 .sv-lead{font-size:17px;line-height:1.65;color:#a8a8a0;max-width:62ch;margin-bottom:44px}
 
 .sv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.sv-card{background:#111;border:1px solid #1f1f1f;border-radius:14px;padding:30px 28px}
+.sv-card{background:#111;border:1px solid #1f1f1f;border-radius:24px;padding:30px 28px}
 .sv-card h3{font-size:24px;line-height:1.15;margin-bottom:12px}
 .sv-card p{font-size:16px;line-height:1.6;color:#a8a8a0}
 
@@ -41,7 +41,7 @@ h1 em,h2 em{font-style:italic;font-weight:400;color:#EBBE38}
 .sv-steps p{font-size:16px;line-height:1.6;color:#a8a8a0;max-width:56ch}
 
 .sv-cases{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.sv-case{background:#111;border:1px solid #1f1f1f;border-radius:14px;overflow:hidden;transition:border-color .3s}
+.sv-case{background:#111;border:1px solid #1f1f1f;border-radius:24px;overflow:hidden;transition:border-color .3s}
 .sv-case:hover{border-color:#EBBE38}
 .sv-case img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
 .sv-case div{padding:22px 24px 26px}
