@@ -86,7 +86,7 @@
 <link rel="preconnect" href="https://framerusercontent.com">
 <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@300,400,500,700,800&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="components/layout.css">
+<link rel="stylesheet" href="components/layout.css?v=6">
 <link rel="stylesheet" href="components/showcase.css?v=5">
 <style>
 :root{
@@ -97,7 +97,7 @@
   --accent-soft:rgba(235,190,56,.12);
   --fg:#F5F5F0;
   --fg-dim:#a8a8a0;
-  --fg-mute:#55554f;
+  --fg-mute:#8a8a82;
   --line:#1f1f1f;
   --line-2:#2a2a27;
   --radius:14px;
@@ -468,6 +468,7 @@ section{position:relative;padding:140px 0}
 <!-- NAV -->
 <div id="nav-root"></div>
 
+<main id="conteudo">
 <!-- HERO -->
 <header class="hero" id="top" data-variant="center">
   <div class="container hero-pin">
@@ -551,8 +552,8 @@ section{position:relative;padding:140px 0}
       <div class="l" data-i18n="stat.years">anos no mercado</div>
     </div>
     <div class="stat">
-      <div class="n"><span class="num" data-to="3">0</span><span class="suffix">sem</span></div>
-      <div class="l" data-i18n="stat.delivery">prazo médio de entrega</div>
+      <div class="n">2–3<span class="suffix" data-i18n="stat.wk">sem</span></div>
+      <div class="l" data-i18n="stat.delivery">prazo de um site completo</div>
     </div>
     <div class="stat">
       <div class="n"><span class="num" data-to="100">0</span><span class="suffix">%</span></div>
@@ -613,7 +614,7 @@ section{position:relative;padding:140px 0}
       <div class="service r">
         <div class="svc-num">01</div>
         <h3 class="svc-title" data-i18n="svc.t1">Design Estratégico + Implementação</h3>
-        <p class="svc-body" data-i18n="svc.b1">Pesquiso, prototipo em Figma e implemento em WordPress, Elementor ou Framer. Um processo único, sem handoff entre designer e dev — mais velocidade, menos ruído e custo menor para você.</p>
+        <p class="svc-body" data-i18n="svc.b1">Pesquiso, prototipo em Figma e implemento em WordPress, Elementor ou Framer. Um processo único, sem repasse entre designer e dev: mais velocidade, menos ruído e custo menor para você.</p>
         <div class="svc-tag" data-i18n="svc.tag1">→ Figma → Código</div>
       </div>
       <div class="service r">
@@ -658,7 +659,7 @@ section{position:relative;padding:140px 0}
       <div class="diff-item r">
         <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 3L4 14h7l-1 7 9-11h-7l1-7z"/></svg>
         <h4 data-i18n="diff.t2">Entrega rápida sem perder qualidade</h4>
-        <p data-i18n="diff.b2">A maioria dos projetos sai do ar em 2 a 3 semanas. Processo enxuto, sem reuniões infinitas, com você atualizado em cada etapa.</p>
+        <p data-i18n="diff.b2">Um site completo costuma ir ao ar em 2 a 3 semanas, e uma landing page em até 5 dias. Processo enxuto, com você atualizado em cada etapa.</p>
       </div>
       <div class="diff-item r">
         <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 8l-4 4 4 4M17 8l4 4-4 4M14 4l-4 16"/></svg>
@@ -1049,6 +1050,8 @@ section{position:relative;padding:140px 0}
   <div class="big" style="font-size: 200px">MATHEUS·PADULA</div>
 </div>
 
+</main>
+
 <div id="footer-root"></div>
 
 <!-- TWEAKS -->
@@ -1216,7 +1219,10 @@ const I18N = {
     "svc.label": "// o que eu faço",
     "svc.title": "o que posso<br><em>fazer por</em> você.",
     "svc.t1": "Design Estratégico + Implementação",
-    "svc.b1": "Pesquiso, prototipo em Figma e implemento em WordPress, Elementor ou Framer. Um processo único, sem handoff entre designer e dev — mais velocidade, menos ruído e custo menor para você.",
+    "stat.delivery": "prazo de um site completo",
+    "stat.wk": "sem",
+    "stat.solo": "do briefing ao ar, por conta própria",
+    "svc.b1": "Pesquiso, prototipo em Figma e implemento em WordPress, Elementor ou Framer. Um processo único, sem repasse entre designer e dev: mais velocidade, menos ruído e custo menor para você.",
     "svc.tag1": "→ Figma → Código",
     "svc.t2": "Performance & Conversão",
     "svc.b2": "Um site lento ou confuso perde cliente antes de qualquer venda. Trabalho com velocidade de carregamento, hierarquia visual clara e fluxo de conversão pensado para o seu público.",
@@ -1234,7 +1240,7 @@ const I18N = {
     "diff.t1": "Você não precisa de designer + dev separados",
     "diff.b1": "Faço design e implementação. Isso significa menos pessoas no projeto, menos custo, menos ruído e um resultado mais coeso do início ao fim.",
     "diff.t2": "Entrega rápida sem perder qualidade",
-    "diff.b2": "A maioria dos projetos sai do ar em 2 a 3 semanas. Processo enxuto, sem reuniões infinitas, com você atualizado em cada etapa.",
+    "diff.b2": "Um site completo costuma ir ao ar em 2 a 3 semanas, e uma landing page em até 5 dias. Processo enxuto, com você atualizado em cada etapa.",
     "diff.t3": "Comunicação direta, sem intermediários",
     "diff.b3": "Você fala comigo, não com uma agência que repassa para outro. Uma pessoa responsável pelo projeto inteiro, do início ao fim.",
     "diff.t4": "O site precisa trabalhar por você",
@@ -1313,7 +1319,8 @@ const I18N = {
     "hero.cta2": "Talk to me",
     "stat.years": "years in the market",
     "stat.projects": "projects shipped",
-    "stat.delivery": "average delivery time",
+    "stat.delivery": "for a full website",
+    "stat.wk": "wks",
     "stat.solo": "from brief to live, solo",
     "about.label": "// about me",
     "about.title": "9 years delivering<br>websites that <em>actually</em><br>work.",
@@ -1328,7 +1335,7 @@ const I18N = {
     "svc.label": "// what I do",
     "svc.title": "how<br>I <em>create value</em>.",
     "svc.t1": "Strategic Design + Implementation",
-    "svc.b1": "I research, prototype in Figma and implement in WordPress, Elementor or Framer. One process, no handoff between designer and dev — faster delivery and lower cost for you.",
+    "svc.b1": "I research, prototype in Figma and implement in WordPress, Elementor or Framer. One process, no handoff between designer and dev: faster delivery and lower cost for you.",
     "svc.tag1": "→ Figma → Code",
     "svc.t2": "Performance & Conversion",
     "svc.b2": "A slow or confusing website loses customers before any sale happens. I focus on load speed, clear visual hierarchy and conversion flow designed for your audience.",
@@ -1343,14 +1350,14 @@ const I18N = {
     "svc.l4": "Design implementation",
     "diff.label": "// the edge",
     "diff.title": "Refined design meets<br>technical depth.",
-    "diff.t1": "I prototype with AI + implementation in mind",
-    "diff.b1": "I use AI in research and prototyping. By the time I'm in code, everything has been tested. Less rework, faster shipping.",
-    "diff.t2": "I understand speed",
-    "diff.b2": "I know shortcuts between design, AI and code that save weeks of real project time.",
-    "diff.t3": "I translate between fields",
-    "diff.b3": "I speak designer and the technical team's language. Better handoffs and faster iteration.",
-    "diff.t4": "Design that converts",
-    "diff.b4": "I don't make pretty things that don't ship results. Metrics matter. Always. Design without numbers is ego.",
+    "diff.t1": "You don't need a separate designer and developer",
+    "diff.b1": "I do design and implementation. That means fewer people on the project, lower cost, less noise and a more cohesive result from start to finish.",
+    "diff.t2": "Fast delivery without losing quality",
+    "diff.b2": "A full website usually goes live in 2 to 3 weeks, and a landing page in up to 5 days. A lean process, keeping you updated at every step.",
+    "diff.t3": "Direct communication, no middlemen",
+    "diff.b3": "You talk to me, not to an agency that passes it on. One person responsible for the whole project, from start to finish.",
+    "diff.t4": "Your website has to work for you",
+    "diff.b4": "Looking good is not enough. Every visual decision has a purpose: helping visitors understand, trust and get in touch.",
     "sk.label": "// tech stack",
     "sk.title": "Tools I <em>actually</em><br>use.",
     "sk.g1": "Design & Prototyping",
@@ -1457,6 +1464,6 @@ document.querySelectorAll('.tweaks [data-hero]').forEach(s=>{
 });
 </script>
 <script src="components/showcase.js?v=5" defer></script>
-<script src="components/layout.js?v=8"></script>
+<script src="components/layout.js?v=9"></script>
 </body>
 </html>

@@ -59,7 +59,7 @@
       <a href="https://wa.me/5512974054956" target="_blank" rel="noopener noreferrer" class="cta-btn">
         <span data-i18n="nav.cta">Falar comigo</span> <span class="arrow">↗</span>
       </a>
-      <span class="burger" data-i18n="nav.menu">MENU</span>
+      <span class="burger" data-i18n="nav.menu" role="button" tabindex="0" aria-expanded="false">MENU</span>
     </div>
   </div>
 </nav>`;
@@ -113,6 +113,7 @@
     <div class="testi-marquee"><div class="testi-track" id="testiTrack">${testiCardsHTML}
     </div></div>
     <p class="testi-src" data-i18n="ts.src">Avaliações 5★ de clientes.</p>
+    <button type="button" class="testi-pause" aria-pressed="false"><span class="when-playing" data-i18n="ts.pause">Pausar depoimentos</span><span class="when-paused" data-i18n="ts.play">Continuar depoimentos</span></button>
   </div>
 </section>`;
 
@@ -125,6 +126,42 @@
       k.setAttribute('aria-hidden', 'true');
       t.appendChild(k);
     });
+  }
+
+  // ── ACESSIBILIDADE ────────────────────────────────────────────────────────
+  function initA11y() {
+    // Atalho para pular o menu.
+    const alvo = document.querySelector('main') || document.querySelector('header.hero, header, section');
+    if (alvo && !document.querySelector('.skip-link')) {
+      if (!alvo.id) alvo.id = 'conteudo';
+      alvo.setAttribute('tabindex', '-1');
+      const skip = document.createElement('a');
+      skip.className = 'skip-link';
+      skip.href = '#' + alvo.id;
+      skip.setAttribute('data-i18n', 'a11y.skip');
+      skip.textContent = 'Pular para o conteúdo';
+      document.body.insertBefore(skip, document.body.firstChild);
+    }
+    // Menu do celular pelo teclado.
+    const burger = document.querySelector('#nav .burger');
+    if (burger) {
+      burger.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); burger.click(); }
+      });
+      burger.addEventListener('click', () => {
+        const links = document.querySelector('#nav .nav-links');
+        burger.setAttribute('aria-expanded', String(!!(links && links.classList.contains('open'))));
+      });
+    }
+    // Botao para parar o carrossel de depoimentos.
+    const pause = document.querySelector('.testi-pause');
+    if (pause) {
+      pause.addEventListener('click', () => {
+        const parado = pause.getAttribute('aria-pressed') !== 'true';
+        pause.setAttribute('aria-pressed', String(parado));
+        document.querySelector('.testi-marquee').classList.toggle('paused', parado);
+      });
+    }
   }
 
   // ── INJECT ────────────────────────────────────────────────────────────────
@@ -171,6 +208,7 @@
       inject('footer-root', footerHTML);
       initNav();
       initTesti();
+      initA11y();
       initLang();
       initFitTitle();
     });
@@ -180,6 +218,7 @@
     inject('footer-root', footerHTML);
     initNav();
     initTesti();
+    initA11y();
     initLang();
     initFitTitle();
   }
@@ -583,6 +622,9 @@
       'ts.label': '// depoimentos',
       'ts.title': 'O que dizem <em>os clientes.</em>',
       'ts.src': 'Avaliações 5★ de clientes.',
+      'ts.pause': 'Pausar depoimentos',
+      'ts.play': 'Continuar depoimentos',
+      'a11y.skip': 'Pular para o conteúdo',
       'ts.q.t1': 'O melhor que tivemos! Além da entrega nos prazos estipulados, Matheus foi muito atencioso, e prestativo. Atendeu além das nossas expectativas no criativo como também na postura profissional. Recomendamos muito.',
       'ts.q.t2': 'Ele é o tipo de profissional que faz a diferença em qualquer projeto. As landing pages que ele cria são sempre de altíssima qualidade, com um design moderno e intuitivo. Além disso, o Matheus é super prestativo e sempre está pronto para ajudar, mesmo nas situações mais desafiadoras. Sinceramente, ele é o melhor designer com quem já tive o prazer de trabalhar. Recomendo de olhos fechados!',
       'ts.q.t3': 'Excelente profissional! Desenvolveu minha logo e meu site com muita qualidade, atenção aos detalhes e total comprometimento. Todo o trabalho foi entregue dentro do prazo combinado, com ótima comunicação durante o processo e sempre aberto a ajustes e sugestões. Fiquei muito satisfeito com o resultado final e recomendo para quem procura um serviço profissional, criativo e confiável.',
@@ -951,6 +993,9 @@
       'ts.label': '// testimonials',
       'ts.title': 'What <em>clients say.</em>',
       'ts.src': '5★ client reviews.',
+      'ts.pause': 'Pause reviews',
+      'ts.play': 'Resume reviews',
+      'a11y.skip': 'Skip to content',
       'ts.q.t1': "The best we've worked with! Besides delivering on the agreed deadlines, Matheus was very attentive and helpful. He exceeded our expectations both creatively and in professional conduct. We highly recommend him.",
       'ts.q.t2': "He's the kind of professional who makes a real difference on any project. The landing pages he builds are always top quality, with a modern, intuitive design. On top of that, Matheus is super helpful and always ready to assist, even in the most challenging situations. Honestly, he's the best designer I've ever had the pleasure of working with. I recommend him with my eyes closed!",
       'ts.q.t3': 'Excellent professional! He built my logo and website with great quality, attention to detail and full commitment. All the work was delivered within the agreed deadline, with great communication throughout the process and always open to adjustments and suggestions. I was very happy with the final result and recommend him to anyone looking for a professional, creative and reliable service.',

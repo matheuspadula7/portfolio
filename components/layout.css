@@ -7,7 +7,7 @@
   --bg-2: #161616;
   --fg: #F5F5F0;
   --fg-dim:#a8a8a0;
-  --fg-mute: #55554f;
+  --fg-mute: #8a8a82;
   --line: #1f1f1f;
   --line-2: #2a2a27;
   --accent: #ebbe38;
@@ -84,3 +84,27 @@ footer { padding: 40px 0 60px; border-top: 1px solid var(--line); }
 .foot .links { display: flex; gap: 20px; }
 .foot .links a { color: var(--fg-mute); text-decoration: none; }
 .foot .links a:hover { color: var(--accent); }
+
+/* ===== Acessibilidade ===== */
+/* Ponteiro do sistema sempre visivel (o cursor decorativo das paginas fica desligado). */
+.cursor, .cursor-ring { display: none !important; }
+html body { cursor: auto !important; }
+html body a, html body button, html body summary, html body label[for], html body .burger, html body .swatch, html body .opt { cursor: pointer !important; }
+:focus-visible { outline: 2px solid var(--accent, #ebbe38); outline-offset: 3px; }
+.skip-link { position: fixed; left: 16px; top: -80px; z-index: 10000; padding: 12px 18px; border-radius: 999px; background: #ebbe38; color: #0a0a0a; font: 600 14px/1 'Inter', sans-serif; text-decoration: none; }
+.skip-link:focus { top: 12px; }
+.testi-pause { display: block; margin: 16px auto 0; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--line-2, #2a2a27); background: transparent; color: var(--fg-dim, #a8a8a0); font: 500 13px 'Inter', sans-serif; }
+.testi-pause[aria-pressed="false"] .when-paused, .testi-pause[aria-pressed="true"] .when-playing { display: none; }
+.testi-marquee.paused .testi-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .testi-pause { display: none; } }
+/* Areas de toque no celular */
+@media (max-width: 900px) {
+  .nav .lang button { min-width: 40px; min-height: 38px; }
+  .nav .burger { min-height: 44px; min-width: 56px; align-items: center; justify-content: flex-end; }
+  .nav .logo { min-height: 44px; align-items: center; }
+  .nav-links a { padding: 10px 0; }
+  footer .links { flex-wrap: wrap; }
+  footer .links a { display: inline-flex; align-items: center; min-height: 44px; }
+  .contact-socials a, .hero-proof, .hs-all { min-height: 44px; display: inline-flex; align-items: center; }
+  .filter-btn { min-height: 44px; }
+}
