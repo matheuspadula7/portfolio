@@ -523,9 +523,9 @@
       'rio.logo.3': 'Sobre escuro',
 
       // Barbosa Advogados
-      'barbosa.ch.title': 'Modernizar quase vinte anos de tradição sem perder identidade',
-      'barbosa.ch.p1': 'Fundado há quase vinte anos pelo Dr. Júnior Barbosa, o escritório Barbosa Advogados atua nas áreas Cível, Previdenciária, Regularização Imobiliária, Recuperação de Créditos, Trabalhista e Holding, com atendimento individualizado para empresários e trabalhadores.',
-      'barbosa.ch.p2': 'O desafio foi atualizar a marca para um ambiente mais competitivo, tornando-a mais sofisticada e flexível sem romper com a tradição que o escritório construiu ao longo de quase duas décadas.',
+      'barbosa.ch.title': 'Modernizar mais de vinte anos de tradição sem perder identidade',
+      'barbosa.ch.p1': 'Fundado há mais de vinte anos pelo Dr. Júnior Barbosa, o escritório Barbosa Advogados atua nas áreas Cível, Previdenciária, Regularização Imobiliária, Recuperação de Créditos, Trabalhista e Holding, com atendimento individualizado para empresários e trabalhadores.',
+      'barbosa.ch.p2': 'O desafio foi atualizar a marca para um ambiente mais competitivo, tornando-a mais sofisticada e flexível sem romper com a tradição que o escritório construiu ao longo de mais de duas décadas.',
       'barbosa.co.title': 'Tradição aliada à modernidade',
       'barbosa.co.tag1': 'Rebranding',
       'barbosa.co.p1': 'O novo design é mais limpo e moderno, com formas geométricas que transmitem clareza e organização. O laranja traz vivacidade e dinamismo, enquanto o azul escuro reflete a confiança e a seriedade que os clientes esperam do escritório.',
@@ -536,7 +536,7 @@
       'barbosa.res.d1': 'De tradição do escritório agora representados por uma marca atualizada',
       'barbosa.res.d2': 'De atuação jurídica unificadas sob uma identidade visual consistente',
       'barbosa.res.d3': 'Versões de logotipo para aplicações claras, escuras e monocromáticas',
-      'barbosa.res.text': 'O Barbosa Advogados renovou sua imagem sem perder a tradição construída ao longo de quase vinte anos — uma marca mais limpa e moderna, pronta para papelaria, brindes e materiais de comunicação do dia a dia do escritório.',
+      'barbosa.res.text': 'O Barbosa Advogados renovou sua imagem sem perder a tradição construída ao longo de mais de vinte anos — uma marca mais limpa e moderna, pronta para papelaria, brindes e materiais de comunicação do dia a dia do escritório.',
       'barbosa.logo.1': 'Sobre claro',
       'barbosa.logo.2': 'Sobre escuro',
       'barbosa.logo.3': 'Monocromática',
@@ -891,9 +891,9 @@
       'rio.logo.3': 'On dark',
 
       // Barbosa Advogados
-      'barbosa.ch.title': 'Modernizing nearly twenty years of tradition without losing identity',
-      'barbosa.ch.p1': 'Founded almost twenty years ago by Dr. Júnior Barbosa, the Barbosa Advogados firm works in Civil, Social Security, Real Estate Regularization, Debt Recovery, Labor and Holding law, with individualized service for business owners and workers.',
-      'barbosa.ch.p2': 'The challenge was to update the brand for a more competitive environment, making it more sophisticated and flexible without breaking from the tradition the firm built over nearly two decades.',
+      'barbosa.ch.title': 'Modernizing more than twenty years of tradition without losing identity',
+      'barbosa.ch.p1': 'Founded more than twenty years ago by Dr. Júnior Barbosa, the Barbosa Advogados firm works in Civil, Social Security, Real Estate Regularization, Debt Recovery, Labor and Holding law, with individualized service for business owners and workers.',
+      'barbosa.ch.p2': 'The challenge was to update the brand for a more competitive environment, making it more sophisticated and flexible without breaking from the tradition the firm built over more than two decades.',
       'barbosa.co.title': 'Tradition paired with modernity',
       'barbosa.co.tag1': 'Rebranding',
       'barbosa.co.p1': 'The new design is cleaner and more modern, with geometric shapes that convey clarity and organization. The orange brings vivacity and dynamism, while the dark blue reflects the trust and seriousness clients expect from the firm.',
@@ -904,7 +904,7 @@
       'barbosa.res.d1': 'Years of the firm\'s tradition now represented by an updated brand',
       'barbosa.res.d2': 'Areas of legal practice unified under a consistent visual identity',
       'barbosa.res.d3': 'Logo versions for light, dark and monochrome applications',
-      'barbosa.res.text': 'Barbosa Advogados renewed its image without losing the tradition built over nearly twenty years — a cleaner, more modern brand, ready for stationery, giveaways and the firm\'s day-to-day communication materials.',
+      'barbosa.res.text': 'Barbosa Advogados renewed its image without losing the tradition built over more than twenty years — a cleaner, more modern brand, ready for stationery, giveaways and the firm\'s day-to-day communication materials.',
       'barbosa.logo.1': 'On light',
       'barbosa.logo.2': 'On dark',
       'barbosa.logo.3': 'Monochrome',
