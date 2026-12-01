@@ -135,7 +135,12 @@
 <!-- blog:inicio (gerado por scripts/build-blog.mjs, não edite) -->
   <url>
     <loc>https://matheuspadula.com.br/blog/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-01</lastmod>
+  </url>
+  <url>
+    <loc>https://matheuspadula.com.br/blog/atualizar-marca-sem-refazer-tudo/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://matheuspadula.com.br/blog/atualizar-marca-sem-refazer-tudo/"/>
   </url>
   <url>
     <loc>https://matheuspadula.com.br/blog/meu-portfolio-e-um-produto-em-evolucao/</loc>
