@@ -68,9 +68,15 @@ Em 1º de dezembro, o site ganhou uma nova página inicial e um novo acabamento,
 
 Há também um mapa que diz em qual arquivo cada coisa mora, e uma seção inteira sobre peças fora do site, como os carrosséis.
 
+![Quadro com as três fontes do design system: Cabinet Grotesk, Inter e JetBrains Mono](/assets/blog/ds-tipografia.jpg "As três fontes, cada uma com o seu papel.")
+
 ![Quadro com as oito cores do design system e a função de cada uma](/assets/blog/ds-cores.jpg "As cores e a função de cada uma, com os valores que estão no código do site.")
 
+![Quadro com os quatro tipos de canto do design system, de 999 a 22 pixels](/assets/blog/ds-formas.jpg "Os cantos definidos para cada tipo de peça.")
+
 ![Página de projeto do site, com título, ficha em uma linha, botão dourado e capa](/assets/blog/ds-projeto.jpg "Página de projeto seguindo as mesmas regras: título, ficha em uma linha e um botão principal.")
+
+![Página inicial do blog com filtros em vidro, o filtro ativo em dourado e o cartão do artigo em destaque](/assets/blog/ds-blog.jpg "No blog, os filtros são de vidro, e o ativo fica dourado.")
 
 ## Por que uma lista do que não fazer?
 
