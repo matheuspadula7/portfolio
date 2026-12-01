@@ -14,7 +14,7 @@ posts_relacionados:
   - documentacao-de-projeto-de-site
   - site-em-codigo-ou-wordpress
 data_publicacao: 2026-11-27
-capa: /assets/blog/meu-portfolio-e-um-produto-em-evolucao.jpg
+capa: /assets/blog/meu-portfolio-e-um-produto-em-evolucao-v2.jpg
 capa_alt: "Página inicial do site matheuspadula.com.br em uma janela de navegador sobre fundo escuro"
 capa_original: true
 data_atualizacao: 2026-11-27
