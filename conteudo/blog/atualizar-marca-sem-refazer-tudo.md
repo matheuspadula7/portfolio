@@ -2,8 +2,8 @@
 status: aprovado
 titulo: "Atualizar a marca sem refazer tudo: o caso Barbosa Advogados"
 slug: atualizar-marca-sem-refazer-tudo
-meta_description: "A marca do Barbosa Advogados parecia datada. Veja como atualizamos o símbolo, as cores e a tipografia sem jogar fora o que já era reconhecido."
-resposta_curta: "Atualizar uma marca sem refazer tudo é separar o que as pessoas reconhecem do que apenas envelheceu. No Barbosa Advogados, a ideia do símbolo ficou e o desenho dele mudou, junto com as cores, a tipografia e as aplicações."
+meta_description: "Nos 20 anos do Barbosa Advogados, a marca foi atualizada. Veja o que mudou no símbolo, nas cores e na tipografia, e o que foi preservado no redesenho."
+resposta_curta: "Atualizar uma marca sem refazer tudo é separar o que as pessoas reconhecem do que apenas envelheceu. No Barbosa Advogados, em um redesenho feito para comemorar os 20 anos do escritório, a ideia do símbolo ficou e o desenho dele mudou, junto com as cores, a tipografia e as aplicações."
 palavra_chave: "atualizar a marca"
 tipo: bastidor
 pilar: identidade-visual
@@ -32,20 +32,20 @@ revisao:
   cliente_autorizou: n/a
   sem_travessao_e_sem_cidade: true
   sem_valores_de_preco: true
-revisar: 'Aprovado pelo Matheus em 01/12/2026 para publicar sem a imagem da marca antiga. Pendente de confirmação: a etiqueta Naming na página do case.'
+revisar: 'Aprovado em 01/12/2026. Depois, o Matheus corrigiu: mais de 20 anos de atuação, redesenho feito para comemorar os 20 anos, e pediu mais imagens. As peças de cartão e papel timbrado mostram endereço e telefone do escritório, como na página do case. Pendente: etiqueta Naming na página do case.'
 ---
 
 ## Dá para atualizar uma marca sem começar de novo?
 
 Dá, e muitas vezes é o melhor caminho. Quem tem anos de estrada já é reconhecido por alguma coisa. Jogar tudo fora resolve o visual e cria outro problema: as pessoas deixam de ligar o novo desenho a quem já conheciam.
 
-Foi essa a situação do [Barbosa Advogados](/barbosa), escritório fundado há quase vinte anos pelo Dr. Júnior Barbosa, com atuação nas áreas Cível, Previdenciária, Regularização Imobiliária, Recuperação de Créditos, Trabalhista e Holding. O projeto foi uma atualização de marca.
+Foi essa a situação do [Barbosa Advogados](/barbosa), escritório fundado pelo Dr. Júnior Barbosa, com mais de 20 anos de atuação, com atuação nas áreas Cível, Previdenciária, Regularização Imobiliária, Recuperação de Créditos, Trabalhista e Holding. O projeto foi uma atualização de marca, feita justamente para comemorar os 20 anos do escritório.
 
-## Qual era o problema?
+## Por que atualizar agora?
 
-A marca parecia datada. O escritório seguia atual no atendimento, mas o visual contava uma história mais antiga.
+Um aniversário de 20 anos é um bom momento para olhar a própria marca. E ela parecia datada. O escritório seguia atual no atendimento, mas o visual contava uma história mais antiga.
 
-O desafio era deixar a marca mais sofisticada e flexível para um mercado competitivo, sem romper com a tradição construída em quase duas décadas.
+O desafio era deixar a marca mais sofisticada e flexível para um mercado competitivo, sem romper com a tradição construída em mais de duas décadas.
 
 ## O que ficou?
 
@@ -89,13 +89,19 @@ Na tipografia do sistema, a Sora aparece em títulos e destaques, e a Arsenal no
 
 ## Por que o logotipo precisa de versões?
 
+![Três versões do logotipo do Barbosa Advogados, sobre fundo bege, azul escuro e branco](/assets/blog/barbosa-versoes-logotipo.jpg "Versões do logotipo para fundo claro, fundo escuro e uma cor só.")
+
 Porque a marca não vive em um fundo só. A atualização entregou três versões do logotipo: para fundo claro, para fundo escuro e monocromática. Há também a composição com o símbolo acima do nome e a composição com o símbolo ao lado, para espaços de formatos diferentes.
 
 ## Como a marca funciona no dia a dia?
 
 É na aplicação que a atualização aparece. Um logotipo bonito em uma tela branca ainda não provou nada: ele precisa funcionar pequeno em um cartão, grande em uma capa e legível sobre as cores da própria marca. No Barbosa, a marca foi levada para cartões de visita, calendário de mesa, copos, envelope e papel timbrado.
 
-![Calendário de mesa com a marca atualizada do Barbosa Advogados](/assets/images/barbosa-app1.jpg "Aplicação da marca em um calendário de mesa.")
+![Cartões de visita do Barbosa Advogados em versão escura e versão clara](/assets/images/barbosa-cover.jpg "Cartões de visita, na versão escura e na clara.")
+
+![Envelope e papel timbrado com a marca atualizada do Barbosa Advogados](/assets/images/barbosa-app3.jpg "Envelope e papel timbrado.")
+
+![Calendário de mesa com a marca atualizada do Barbosa Advogados](/assets/images/barbosa-app1.jpg "Calendário de mesa.")
 
 O próprio símbolo virou textura de fundo, repetido de forma discreta. Isso ajuda o material a ser reconhecido mesmo antes de alguém ler o nome.
 
