@@ -29,3 +29,7 @@ html:not(.sem-vidro) .carousel-btn{border:0;background:var(--vidro-fundo),var(--
   .hf-cv .hf-base{flex-direction:column;align-items:flex-start;gap:14px}
   .exp{padding-left:0;padding-right:0}
 }
+
+/* numeros: legenda em frase, legivel de relance */
+.hero-stats .stat .l{font-family:'Inter',sans-serif;font-size:14.5px;line-height:1.45;letter-spacing:0;text-transform:none;color:var(--fg-dim,#a8a8a0);max-width:24ch;text-wrap:balance}
+@media (max-width:720px){.hero-stats .stat .l{font-size:13.5px}}
