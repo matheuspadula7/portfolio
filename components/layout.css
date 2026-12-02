@@ -34,6 +34,7 @@
 .cta-btn .arrow { transition: transform .2s; }
 .cta-btn:hover .arrow { transform: translate(2px, -2px); }
 .burger { display: none; cursor: pointer; }
+.nav-links .nav-cta-m { display: none; }
 
 /* LANG SWITCHER */
 .lang { display: flex; background: var(--bg-2); border: 1px solid var(--line); border-radius: 999px; padding: 3px; font-family: 'JetBrains Mono', monospace; font-size: 11px; }
@@ -44,18 +45,44 @@
   .nav-links {
     display: none;
     flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0;
     position: fixed;
     top: 0; left: 0; right: 0; bottom: 0;
-    background: var(--bg-0);
+    padding: 108px 20px calc(28px + env(safe-area-inset-bottom));
+    background: radial-gradient(520px 380px at 90% 8%, rgba(235,190,56,.14), transparent 70%), #0a0a0a;
     z-index: 99;
-    align-items: center;
-    justify-content: center;
-    gap: 32px;
+    overflow-y: auto;
   }
-  .nav-links.open { display: flex; }
-  .nav-links a { font-size: 28px; color: var(--fg); }
-  .nav-links a:hover { color: var(--accent); }
-  .burger { display: inline-flex; color: var(--fg-dim); font-size: 12px; font-family: 'JetBrains Mono', monospace; letter-spacing: .08em; }
+  .nav-links.open { display: flex; animation: menu-in .35s var(--ease); }
+  .nav-links a { font-family: 'Cabinet Grotesk', sans-serif; font-weight: 400; font-size: clamp(30px, 9vw, 40px); letter-spacing: -.02em; line-height: 1.1; color: var(--fg); display: flex; align-items: center; justify-content: space-between; min-height: 64px; padding: 6px 4px; border-bottom: 1px solid var(--line); }
+  .nav-links a:hover, .nav-links a:active { color: var(--accent); }
+  .nav-links .nav-cta-m { display: flex; justify-content: center; gap: 10px; margin-top: auto; border: 0; border-radius: 999px; min-height: 56px; font-family: 'Inter', sans-serif; font-size: 16px; font-weight: 500; letter-spacing: 0; color: #0a0a0a; background: var(--accent); }
+  .nav-links .nav-cta-m:hover { color: #0a0a0a; }
+  .nav-links.open a { animation: menu-item .5s var(--ease) both; }
+  .nav-links.open a:nth-child(2) { animation-delay: .04s; }
+  .nav-links.open a:nth-child(3) { animation-delay: .08s; }
+  .nav-links.open a:nth-child(4) { animation-delay: .12s; }
+  .nav-links.open a:nth-child(5) { animation-delay: .16s; }
+  .nav-links.open a:nth-child(6) { animation-delay: .20s; }
+  .nav-links.open a:nth-child(7) { animation-delay: .24s; }
+  .nav-links.open a:nth-child(8) { animation-delay: .28s; }
+  .burger { display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; margin: 0; border: 1px solid var(--line-2); border-radius: 50%; background: var(--bg-2); color: var(--fg); }
+}
+@keyframes menu-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes menu-item { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.burger-lines { position: relative; width: 18px; height: 12px; display: block; }
+.burger-lines i { position: absolute; left: 0; right: 0; height: 2px; border-radius: 2px; background: currentColor; transition: transform .45s cubic-bezier(.3,1.45,.5,1), opacity .2s; }
+.burger-lines i:nth-child(1) { top: 0; }
+.burger-lines i:nth-child(2) { top: 5px; }
+.burger-lines i:nth-child(3) { top: 10px; }
+.burger.is-open .burger-lines i:nth-child(1) { transform: translateY(5px) rotate(45deg); }
+.burger.is-open .burger-lines i:nth-child(2) { opacity: 0; }
+.burger.is-open .burger-lines i:nth-child(3) { transform: translateY(-5px) rotate(-45deg); }
+@media (prefers-reduced-motion: reduce) {
+  .nav-links.open, .nav-links.open a { animation: none; }
+  .burger-lines i { transition: none; }
 }
 
 /* TESTEMUNHOS — carrossel compartilhado entre todas as páginas */
@@ -100,9 +127,7 @@ html body a, html body button, html body summary, html body label[for], html bod
 /* Areas de toque no celular */
 @media (max-width: 900px) {
   .nav .lang button { min-width: 44px; min-height: 44px; }
-  .nav .burger { min-height: 44px; min-width: 56px; align-items: center; justify-content: flex-end; }
   .nav .logo { min-height: 44px; align-items: center; }
-  .nav-links a { padding: 10px 0; }
   footer .links { flex-wrap: wrap; }
   footer .links a { display: inline-flex; align-items: center; min-height: 44px; }
   .contact-socials a, .hero-proof, .hs-all { min-height: 44px; display: inline-flex; align-items: center; }

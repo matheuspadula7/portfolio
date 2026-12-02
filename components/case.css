@@ -62,3 +62,6 @@ body{--muted:#8a8a82}
 body .solution-tags .tag{color:#b8b8b0}
 body .logo-tile .logo-tile-label{color:rgba(232,230,224,.66)}
 body .logo-tile.tile-light .logo-tile-label{color:rgba(10,10,10,.62)}
+
+/* blocos de logotipo: respiro entre eles, como na galeria */
+body .logo-showcase{gap:12px}

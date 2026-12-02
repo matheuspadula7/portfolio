@@ -45,7 +45,7 @@
 <nav class="nav" id="nav">
   <div class="container row">
     <a href="${logoHref}" class="logo"><img src="/assets/logo.png" alt="Padula" style="height:28px;display:block;"></a>
-    <div class="nav-links">
+    <div class="nav-links" id="nav-menu">
       <a href="${base}#portfolio" data-i18n="nav.portfolio">Portfolio</a>
       ${servicos}
       <a href="${base}#sobre" data-i18n="nav.about">Sobre</a>
@@ -55,6 +55,7 @@
       ${fromCV
         ? '<a href="/" data-i18n="nav.forclients">Para clientes</a>'
         : '<a href="/curriculo" data-i18n="nav.resume">Currículo</a>'}
+      <a href="https://wa.me/5512974054956" target="_blank" rel="noopener noreferrer" class="nav-cta-m"><span data-i18n="nav.cta">Falar comigo</span> <span class="arrow">↗</span></a>
     </div>
     <div class="nav-right">
       <div class="lang" role="tablist">
@@ -64,7 +65,7 @@
       <a href="https://wa.me/5512974054956" target="_blank" rel="noopener noreferrer" class="cta-btn">
         <span data-i18n="nav.cta">Falar comigo</span> <span class="arrow">↗</span>
       </a>
-      <span class="burger" data-i18n="nav.menu" role="button" tabindex="0" aria-expanded="false">MENU</span>
+      <button type="button" class="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-menu"><span class="burger-lines" aria-hidden="true"><i></i><i></i><i></i></span></button>
     </div>
   </div>
 </nav>`;
@@ -148,17 +149,6 @@
       skip.textContent = 'Pular para o conteúdo';
       document.body.insertBefore(skip, document.body.firstChild);
     }
-    // Menu do celular pelo teclado.
-    const burger = document.querySelector('#nav .burger');
-    if (burger) {
-      burger.addEventListener('keydown', e => {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); burger.click(); }
-      });
-      burger.addEventListener('click', () => {
-        const links = document.querySelector('#nav .nav-links');
-        burger.setAttribute('aria-expanded', String(!!(links && links.classList.contains('open'))));
-      });
-    }
     // Botao para parar o carrossel de depoimentos.
     const pause = document.querySelector('.testi-pause');
     if (pause) {
@@ -241,20 +231,26 @@
     const burger = nav.querySelector('.burger');
     const navLinks = nav.querySelector('.nav-links');
     if (burger && navLinks) {
-      const burgerCloseLabel = () => (window.__currentLang === 'en' ? 'CLOSE' : 'FECHAR');
-      burger.addEventListener('click', () => {
-        const isOpen = navLinks.classList.contains('open');
-        navLinks.classList.toggle('open', !isOpen);
-        burger.textContent = isOpen ? 'MENU' : burgerCloseLabel();
-        document.body.style.overflow = isOpen ? '' : 'hidden';
+      const en = () => document.documentElement.lang === 'en' || window.__currentLang === 'en';
+      const rotulo = () => {
+        const aberto = navLinks.classList.contains('open');
+        burger.setAttribute('aria-label', aberto ? (en() ? 'Close menu' : 'Fechar menu') : (en() ? 'Open menu' : 'Abrir menu'));
+      };
+      const alterna = (abrir) => {
+        navLinks.classList.toggle('open', abrir);
+        burger.classList.toggle('is-open', abrir);
+        burger.setAttribute('aria-expanded', String(abrir));
+        document.body.style.overflow = abrir ? 'hidden' : '';
+        rotulo();
+      };
+      burger.addEventListener('click', () => alterna(!navLinks.classList.contains('open')));
+      navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => alterna(false)));
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && navLinks.classList.contains('open')) { alterna(false); burger.focus(); }
       });
-      navLinks.querySelectorAll('a').forEach(a => {
-        a.addEventListener('click', () => {
-          navLinks.classList.remove('open');
-          burger.textContent = 'MENU';
-          document.body.style.overflow = '';
-        });
-      });
+      window.matchMedia('(min-width: 901px)').addEventListener('change', e => { if (e.matches) alterna(false); });
+      new MutationObserver(rotulo).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+      rotulo();
     }
 
     // Cursor lg em links do nav

@@ -173,3 +173,31 @@ html:not(.sem-vidro) .proj-card .card-body{border-top:0}
   html:not(.sem-vidro) .proj-card{transition:none}
   html:not(.sem-vidro) .proj-card:hover{transform:none}
 }
+
+/* ---------- botao hamburguer (celular): vidro redondo ---------- */
+@media (max-width:900px){
+  html:not(.sem-vidro) .burger{border:0;background-color:var(--vidro-tinta);
+    background-image:radial-gradient(60px circle at var(--mx,30%) var(--my,0%),rgba(255,255,255,var(--brilho,.10)),transparent 70%),var(--vidro-fundo);
+    box-shadow:var(--vidro-aresta),0 8px 20px rgba(0,0,0,.3);transition:transform .4s var(--mola),box-shadow .3s}
+  html:not(.sem-vidro) .burger:active{transform:scale(.92);transition-duration:.08s}
+  html:not(.sem-vidro) .burger.is-open{background-color:rgba(235,190,56,.18);color:var(--accent)}
+  html:not(.sem-vidro) .nav-links .nav-cta-m{background-color:#ebbe38;
+    background-image:radial-gradient(140px circle at 30% 0%,rgba(255,255,255,.55),transparent 65%),linear-gradient(135deg,#f6d878 0%,#ebbe38 48%,#d9a822 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -2px 6px rgba(120,80,0,.25),0 14px 34px -10px rgba(235,190,56,.5)}
+}
+
+/* ---------- celular: lista de projetos em duas colunas compactas ---------- */
+@media (max-width:720px){
+  .proj-grid{grid-template-columns:1fr 1fr;gap:12px}
+  .proj-grid .proj-card{border-radius:20px}
+  .proj-grid .card-badge{top:10px;left:10px;padding:5px 9px}
+  .proj-grid .card-arrow-badge{display:none}
+  .proj-grid .card-body{padding:14px 14px 16px}
+  .proj-grid .card-row-top{flex-direction:column;gap:2px;margin-bottom:0}
+  .proj-grid .card-name{font-size:18px;line-height:1.1}
+  .proj-grid .card-yr{padding-top:0}
+  .proj-grid .card-desc{display:none}
+  .proj-grid .card-footer-row{margin-top:10px;padding-top:10px}
+  .proj-grid .card-cta{display:none}
+  .proj-grid .proj-card.full-row{grid-column:1/-1}
+}
