@@ -207,6 +207,7 @@
       initA11y();
       initLang();
       initFitTitle();
+      iniciaSemViuva();
     });
   } else {
     inject('nav-root', navHTML);
@@ -217,6 +218,32 @@
     initA11y();
     initLang();
     initFitTitle();
+    iniciaSemViuva();
+  }
+
+  // ── SEM PALAVRA SOZINHA NA ÚLTIMA LINHA ───────────────────────────────────
+  // Une as duas últimas palavras de cada bloco de texto com um espaço que não quebra.
+  // Roda de novo quando o texto muda (troca de idioma) e não mexe em código.
+  const BLOCOS = 'h1,h2,h3,h4,p,li,figcaption,blockquote,summary,.card-title,.card-desc,.sv-lead';
+  function semViuva(raiz) {
+    (raiz || document).querySelectorAll(BLOCOS).forEach(el => {
+      if (el.closest('pre,code,script,style,[data-sem-viuva="0"]')) return;
+      const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: n => (n.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT) });
+      let ultimo = null, anterior = null;
+      while (w.nextNode()) { anterior = ultimo; ultimo = w.currentNode; }
+      if (!ultimo || el.textContent.trim().split(/\s+/).length < 4) return;
+      const v = ultimo.nodeValue;
+      const novo = /\S\s+\S+\s*$/.test(v) ? v.replace(/(\S)\s+(\S+\s*)$/, '$1\u00a0$2')
+        : /^\s+\S+\s*$/.test(v) ? v.replace(/^\s+/, '\u00a0') : v;
+      if (novo !== v) ultimo.nodeValue = novo;
+      else if (anterior && /^\S+\s*$/.test(v) && /\S\s+$/.test(anterior.nodeValue)) anterior.nodeValue = anterior.nodeValue.replace(/\s+$/, '\u00a0');
+    });
+  }
+  function iniciaSemViuva() {
+    semViuva();
+    let t;
+    new MutationObserver(() => { cancelAnimationFrame(t); t = requestAnimationFrame(() => semViuva()); })
+      .observe(document.body, { childList: true, subtree: true });
   }
 
   // ── NAV SCROLL BEHAVIOR ───────────────────────────────────────────────────

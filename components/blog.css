@@ -18,7 +18,7 @@
 /* ── LISTAGEM ───────────────────────────────────────────── */
 .index-head { max-width: 860px; margin-bottom: 40px; }
 .eyebrow { display: block; font-size: 11.5px; letter-spacing: .08em; color: var(--fg-mute); margin-bottom: 18px; }
-.index-head h1 { font-family: 'Cabinet Grotesk', sans-serif; font-weight: 500; font-size: clamp(38px, 6vw, 84px); line-height: 1.02; letter-spacing: -.035em; }
+.index-head h1 { font-family: 'Cabinet Grotesk', sans-serif; font-weight: 400; font-size: clamp(38px, 6vw, 84px); line-height: 1.02; letter-spacing: -.035em; }
 .index-sub { margin-top: 20px; color: var(--fg-dim); font-size: 17px; line-height: 1.6; max-width: 560px; }
 
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 36px; }
@@ -76,7 +76,7 @@
 .crumbs { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; color: var(--fg-mute); margin-bottom: 26px; }
 .crumbs a { color: var(--fg-dim); transition: color .2s; }
 .crumbs a:hover { color: var(--accent); }
-.post-head h1 { font-family: 'Cabinet Grotesk', sans-serif; font-weight: 500; font-size: clamp(34px, 5.2vw, 68px); line-height: 1.04; letter-spacing: -.03em; text-wrap: balance; }
+.post-head h1 { font-family: 'Cabinet Grotesk', sans-serif; font-weight: 400; font-size: clamp(34px, 5.2vw, 68px); line-height: 1.04; letter-spacing: -.03em; text-wrap: balance; }
 .lede { margin-top: 22px; color: var(--fg-dim); font-size: clamp(17px, 1.6vw, 20px); line-height: 1.6; max-width: 720px; }
 .byline { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 30px 0 40px; font-size: 14px; color: var(--fg-dim); }
 .byline img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; object-position: center; border: 1px solid var(--line-2); background: var(--bg-2); }
@@ -189,3 +189,4 @@
   .blog-page .chip, .share a, .share button { display: inline-flex; align-items: center; }
   .toc li a { align-items: center; }
 }
+.index-head h1 em { font-style: normal; }

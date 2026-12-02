@@ -346,7 +346,7 @@ ${extra}<link rel="icon" type="image/png" href="/assets/favicon.png">
 <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@300,400,500,700,800&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/components/layout.css?v=9">
-<link rel="stylesheet" href="/components/blog.css?v=5">
+<link rel="stylesheet" href="/components/blog.css?v=6">
 <script async src="https://stats.matheuspadula.com.br/script.js" data-website-id="8c8a8c97-6407-4df7-857e-8631dd3a3922" data-exclude-hash="true" data-domains="matheuspadula.com.br,www.matheuspadula.com.br"></script>
 <link rel="stylesheet" href="/components/glass.css?v=4">
 <script src="/components/glass.js?v=1" defer></script>
@@ -356,7 +356,7 @@ ${extra}<link rel="icon" type="image/png" href="/assets/favicon.png">
 function tail(lang, altMap) {
   return `<div id="footer-root"></div>
 <script>window.__BLOG = ${JSON.stringify({ lang, alt: altMap })};</script>
-<script src="/components/layout.js?v=12"></script>
+<script src="/components/layout.js?v=14"></script>
 <script src="/components/blog.js?v=1"></script>
 </body>
 </html>

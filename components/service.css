@@ -11,8 +11,8 @@ h1 em,h2 em{font-style:italic;font-weight:400;color:#EBBE38}
 
 .sv-wrap{max-width:1160px;margin:0 auto;padding:0 32px}
 .sv-hero{padding:168px 0 96px}
-.sv-eyebrow{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#EBBE38;border:1px solid #2a2a27;border-radius:999px;padding:7px 14px;margin-bottom:28px}
-.sv-hero h1{font-size:clamp(40px,6vw,76px);line-height:1.03;max-width:17ch}
+.sv-hero h1{font-size:clamp(40px,6vw,76px);line-height:1.03;max-width:17ch;font-weight:400}
+.sv-hero h1 em{font-style:normal}
 .sv-hero p{margin-top:28px;font-size:18px;line-height:1.6;color:#a8a8a0;max-width:58ch}
 .sv-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
 .sv-btn{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border-radius:999px;font-size:15px;font-weight:500;border:1px solid transparent;transition:transform .25s,border-color .25s}
