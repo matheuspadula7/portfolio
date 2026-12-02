@@ -56,11 +56,6 @@ html:not(.sem-vidro) .card-arrow-badge{transition:opacity .3s,transform .5s var(
 html:not(.sem-vidro) .testi{--brilho:.08}
 html:not(.sem-vidro) .testi:hover{--brilho:.18}
 
-/* brilho dourado difuso para o vidro ter o que refratar */
-html:not(.sem-vidro) :is(#portfolio,#sobre,#depoimentos){position:relative;isolation:isolate}
-html:not(.sem-vidro) :is(#portfolio,#sobre,#depoimentos)::before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;
-  background:radial-gradient(520px 380px at 12% 14%,rgba(235,190,56,.17),transparent 70%),radial-gradient(600px 420px at 88% 70%,rgba(235,190,56,.09),transparent 70%)}
-
 html:not(.sem-vidro) .stats{border-radius:28px;overflow:hidden}
 html:not(.sem-vidro) .sx-why>div{padding:24px 26px;border-radius:24px}
 html:not(.sem-vidro) .sx-row{border-radius:18px;padding-left:18px;padding-right:18px;transition:background .35s,box-shadow .35s}
@@ -138,11 +133,32 @@ html:not(.sem-vidro) :is(.sv-btn,.hero-cta,.btn-cta,.blog-page .chip,.blog-page 
 html:not(.sem-vidro) :is(.sv-btn,.hero-cta,.btn-cta,.btn-primary,.blog-page .chip,.blog-page .share a,.blog-page .share button,.chip-group .chip):active{transform:scale(.95);transition-duration:.08s}
 html:not(.sem-vidro) .btn:disabled{transform:none}
 
-/* ---------- brilho difuso atras do vidro ---------- */
-html:not(.sem-vidro) :is(.sv-hero,.sv-sec,.solution-section,.results-section,.blog-page main,#experiencia,#skills){position:relative;isolation:isolate}
-html:not(.sem-vidro) :is(.sv-hero,.sv-sec,.solution-section,.results-section,.blog-page main,#experiencia,#skills)::before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;
-  background:radial-gradient(520px 380px at 12% 14%,rgba(235,190,56,.15),transparent 70%),radial-gradient(600px 420px at 88% 70%,rgba(235,190,56,.08),transparent 70%)}
-html:not(.sem-vidro) .blog-page main::before{background:radial-gradient(620px 460px at 10% 220px,rgba(235,190,56,.14),transparent 70%),radial-gradient(600px 420px at 92% 900px,rgba(235,190,56,.07),transparent 70%)}
+/* ---------- brilho dourado: uma camada unica para a pagina inteira ----------
+   Nunca por secao: o degrade seria cortado na borda e marcaria a divisao.
+   O ladrilho de 1800px repete para baixo e cada mancha cabe inteira nele,
+   entao tambem nao aparece emenda. */
+html:not(.sem-vidro) body:has(#portfolio,#sobre,#depoimentos,#experiencia,#skills,.sv-hero,.sv-sec,.solution-section,.results-section),
+html:not(.sem-vidro) body.blog-page{position:relative;isolation:isolate}
+html:not(.sem-vidro) body:has(#portfolio,#sobre,#depoimentos,#experiencia,#skills,.sv-hero,.sv-sec,.solution-section,.results-section)::before,
+html:not(.sem-vidro) body.blog-page::before{content:"";position:absolute;z-index:-1;top:0;left:0;right:0;bottom:0;pointer-events:none;
+  background-image:
+    radial-gradient(900px 640px at 6% 460px,rgba(235,190,56,.13),rgba(235,190,56,.07) 25%,rgba(235,190,56,.022) 48%,transparent 70%),
+    radial-gradient(900px 620px at 94% 1360px,rgba(235,190,56,.085),rgba(235,190,56,.046) 25%,rgba(235,190,56,.015) 48%,transparent 70%);
+  background-size:100% 1800px;background-repeat:repeat-y}
+/* com fundo no html, o body pinta o proprio fundo e o grao mistura igual em toda a pagina */
+html:not(.sem-vidro){background:#0a0a0a}
+/* a abertura em tela cheia e opaca: o brilho comeca logo abaixo dela */
+html:not(.sem-vidro) body:has(.hf):has(#portfolio)::before{top:max(100svh,640px)}
+/* brilhos que eram presos a um bloco saem de cena */
+html:not(.sem-vidro) .hero-bg{display:none}
+/* faixa de contato entra em degrade, sem corte reto sobre o brilho */
+html:not(.sem-vidro) body .contact{background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.028) 55%);border-top:0}
+@media (max-width:720px){
+  html:not(.sem-vidro) body:has(#portfolio,#sobre,#depoimentos,#experiencia,#skills,.sv-hero,.sv-sec,.solution-section,.results-section)::before,
+  html:not(.sem-vidro) body.blog-page::before{background-image:
+    radial-gradient(520px 640px at 0% 460px,rgba(235,190,56,.12),rgba(235,190,56,.064) 25%,rgba(235,190,56,.02) 48%,transparent 70%),
+    radial-gradient(520px 620px at 100% 1360px,rgba(235,190,56,.08),rgba(235,190,56,.043) 25%,rgba(235,190,56,.014) 48%,transparent 70%)}
+}
 
 @media (max-width:900px){
   html:not(.sem-vidro) :is(.sv-faq,.blog-page .faq) details{padding:0 12px}
