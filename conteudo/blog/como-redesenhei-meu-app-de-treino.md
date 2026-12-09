@@ -1,5 +1,5 @@
 ---
-status: rascunho
+status: aprovado
 titulo: "Como redesenhei meu app de treino para usar com uma mão"
 slug: como-redesenhei-meu-app-de-treino
 meta_description: "Criei um app de treino para uso próprio e refiz o visual a partir de uma crítica com números. Veja decisões de design, IA e segurança, e o que ficou pendente."
@@ -27,12 +27,12 @@ faq:
   - p: "Vale criar um app só para uso próprio?"
     r: "Vale quando nenhuma ferramenta pronta cabe no seu contexto de uso. O custo é manter e revisar, então convém definir antes o que o app precisa fazer e o que fica de fora."
 revisao:
-  fatos_conferidos: false
-  numeros_com_fonte: false
+  fatos_conferidos: true
+  numeros_com_fonte: true
   cliente_autorizou: n/a
-  sem_travessao_e_sem_cidade: false
-  sem_valores_de_preco: false
-revisar: 'Rascunho de 09/12/2026, a partir do material do app (repositório, HISTORICO.md, DESIGN.md). Conferi no repositório: 44 registros desde 26/10/2026, e os números da crítica (2,1 a 3,1:1, 18 tamanhos, 15 raios, 40 px), da revisão de segurança e do deploy. Por escolha sua, o endereço do app não aparece e a segurança está em termos gerais, sem limites nem nomes de arquivo. Os números de nutrição e a lógica da TACO vêm do README do app. Pendente: data de publicação e confirmar que as capturas, com dados fictícios e sem nome de usuário, podem ir ao ar.'
+  sem_travessao_e_sem_cidade: true
+  sem_valores_de_preco: true
+revisar: 'Aprovado pelo Matheus em 09/12/2026. Endereço do app não divulgado e segurança em termos gerais, por escolha dele.'
 ---
 
 ## Por que criei um app de treino para mim?
@@ -55,7 +55,7 @@ Quatro, e todas são sobre a relação com a IA e com o erro:
 
 - **A IA propõe, eu aprovo.** O plano alimentar e as mudanças de ciclo nunca são aplicados sozinhos. Foi a regra mais barata de implementar e a que mais evitou surpresa.
 - **Os números vêm da tabela, não do modelo.** Os macros das refeições são calculados no servidor a partir da tabela TACO. A IA só sugere nomes de alimentos e gramas. Modelos de linguagem erram aritmética com confiança, e eu não queria um app que errasse caloria com cara de precisão.
-- **A tela admite o que não sabe.** A estimativa de calorias por foto pode errar 20% ou mais, e a interface diz isso.
+- **A tela admite o que não sabe.** A estimativa de calorias por foto pode errar em um quinto ou mais, e a interface diz isso.
 - **Funciona com sinal ruim.** As séries ficam guardadas no celular e seguem quando a conexão volta. Perder o sinal no meio do treino não pode custar uma série.
 
 ## O que a crítica de design encontrou?

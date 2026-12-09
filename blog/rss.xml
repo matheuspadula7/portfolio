@@ -7,6 +7,14 @@
     <language>pt-BR</language>
     <atom:link href="https://matheuspadula.com.br/blog/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>Como redesenhei meu app de treino para usar com uma mão</title>
+      <link>https://matheuspadula.com.br/blog/como-redesenhei-meu-app-de-treino/</link>
+      <guid isPermaLink="true">https://matheuspadula.com.br/blog/como-redesenhei-meu-app-de-treino/</guid>
+      <pubDate>Wed, 09 Dec 2026 12:00:00 GMT</pubDate>
+      <category>Web e desenvolvimento</category>
+      <description>Criei um app de treino para uso próprio e refiz o visual a partir de uma crítica com números. Veja decisões de design, IA e segurança, e o que ficou pendente.</description>
+    </item>
+    <item>
       <title>Atualizar a marca sem refazer tudo: o caso Barbosa Advogados</title>
       <link>https://matheuspadula.com.br/blog/atualizar-marca-sem-refazer-tudo/</link>
       <guid isPermaLink="true">https://matheuspadula.com.br/blog/atualizar-marca-sem-refazer-tudo/</guid>
