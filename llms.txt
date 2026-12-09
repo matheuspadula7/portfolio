@@ -41,6 +41,7 @@ Idioma principal do site: português do Brasil, com versão em inglês nas pági
 - [Alligators](https://matheuspadula.com.br/alligators): e-commerce completo, com foco em performance e experiência de compra.
 - [JHS Studio](https://matheuspadula.com.br/jhs): site para estúdio de audiovisual, com linguagem visual editorial.
 - [Instituto Oka](https://matheuspadula.com.br/oka): site institucional para instituto de conservação ambiental.
+- [Treino](https://matheuspadula.com.br/treino): app pessoal de treino e alimentação, projeto próprio com produto, design e desenvolvimento com IA.
 
 ## Projetos de identidade visual
 
