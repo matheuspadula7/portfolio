@@ -425,6 +425,16 @@ section{position:relative;padding:140px 0}
 .filter-count{font-size:11px;background:var(--bg-2);padding:1px 5px;border-radius:99px;color:var(--fg-mute)}
 .filter-btn.on .filter-count{background:rgba(235,190,56,.15);color:var(--accent)}
 .proj-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+.proj-card.destaque{grid-column:1 / -1;flex-direction:row}
+.proj-card.destaque .card-img{width:38%;aspect-ratio:auto;min-height:380px;flex-shrink:0}
+.proj-card.destaque .card-body{width:62%;justify-content:center}
+.proj-card.destaque .card-name{font-size:clamp(28px,3vw,44px)}
+.proj-card.destaque .card-desc{font-size:17px;max-width:640px}
+@media (max-width:720px){
+  .proj-card.destaque{flex-direction:column}
+  .proj-card.destaque .card-img{width:100%;aspect-ratio:4/3}
+  .proj-card.destaque .card-body{width:100%}
+}
 @media (max-width:1100px){.proj-grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:720px){.proj-grid{grid-template-columns:1fr}}
 .proj-card{position:relative;background:var(--bg-1);overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line);transition:border-color .3s var(--ease);text-decoration:none;color:inherit}
@@ -605,6 +615,26 @@ section{position:relative;padding:140px 0}
     <!-- GRID -->
     <div class="proj-grid" id="projGrid">
 
+      <!-- 16 TREINO -->
+      <a class="proj-card r destaque" href="/treino" data-cat="web">
+        <div class="card-img">
+          <img src="assets/images/treino-thumb.jpg" alt="Treino" loading="lazy">
+          <span class="card-badge">Web App</span>
+          <span class="card-arrow-badge">↗</span>
+        </div>
+        <div class="card-body">
+          <div class="card-row-top">
+            <span class="card-name">Treino</span>
+            <span class="card-yr">2026</span>
+          </div>
+          <p class="card-desc" data-i18n="pc.15">App pessoal de treino e alimentação para usar com uma mão, com IA que sugere e código que garante os números</p>
+          <div class="card-footer-row">
+            <span class="card-tag-sm">PWA · PHP</span>
+            <span class="card-cta"><span data-i18n="pc.cta">Ver case</span> <span class="arr">↗</span></span>
+          </div>
+        </div>
+      </a>
+
       <!-- 02 DR. RAFAEL NORA RESENDE -->
       <a class="proj-card r" href="/drrafael" data-cat="web">
         <div class="card-img">
@@ -680,26 +710,6 @@ section{position:relative;padding:140px 0}
           <p class="card-desc" data-i18n="pc.7">Site institucional para instituto de conservação ambiental na Serra da Mantiqueira</p>
           <div class="card-footer-row">
             <span class="card-tag-sm">Figma · Framer</span>
-            <span class="card-cta"><span data-i18n="pc.cta">Ver case</span> <span class="arr">↗</span></span>
-          </div>
-        </div>
-      </a>
-
-      <!-- 16 TREINO -->
-      <a class="proj-card r" href="/treino" data-cat="web">
-        <div class="card-img">
-          <img src="assets/images/treino-thumb.jpg" alt="Treino" loading="lazy">
-          <span class="card-badge">Web App</span>
-          <span class="card-arrow-badge">↗</span>
-        </div>
-        <div class="card-body">
-          <div class="card-row-top">
-            <span class="card-name">Treino</span>
-            <span class="card-yr">2026</span>
-          </div>
-          <p class="card-desc" data-i18n="pc.15">App pessoal de treino e alimentação para usar com uma mão, com IA que sugere e código que garante os números</p>
-          <div class="card-footer-row">
-            <span class="card-tag-sm">PWA · PHP</span>
             <span class="card-cta"><span data-i18n="pc.cta">Ver case</span> <span class="arr">↗</span></span>
           </div>
         </div>

@@ -437,6 +437,16 @@ section{position:relative;padding:140px 0}
 .card-cta .arr{display:inline-block;transition:transform .25s var(--ease)}
 .proj-card:hover .card-cta .arr{transform:translate(3px,-3px)}
 .proj-card.hidden{display:none}
+.proj-card.destaque{grid-column:1 / -1;flex-direction:row}
+.proj-card.destaque .card-img{width:38%;aspect-ratio:auto;min-height:380px;flex-shrink:0}
+.proj-card.destaque .card-body{width:62%;justify-content:center}
+.proj-card.destaque .card-name{font-size:clamp(28px,3vw,44px)}
+.proj-card.destaque .card-desc{font-size:17px;max-width:640px}
+@media (max-width:720px){
+  .proj-card.destaque{flex-direction:column}
+  .proj-card.destaque .card-img{width:100%;aspect-ratio:4/3}
+  .proj-card.destaque .card-body{width:100%}
+}
 .proj-card.full-row{grid-column:1 / -1;flex-direction:row}
 .proj-card.full-row .card-img{width:38%;aspect-ratio:auto;flex-shrink:0}
 .proj-card.full-row .card-body{width:62%}
@@ -643,14 +653,34 @@ section{position:relative;padding:140px 0}
 
     <!-- FILTER -->
     <div class="filter-bar r">
-      <button class="filter-btn on" data-filter="all"><span data-i18n="pf.filter.all">Todos</span> <span class="filter-count">16</span></button>
-      <button class="filter-btn" data-filter="web">Web Design <span class="filter-count">9</span></button>
+      <button class="filter-btn on" data-filter="all"><span data-i18n="pf.filter.all">Todos</span> <span class="filter-count">17</span></button>
+      <button class="filter-btn" data-filter="web">Web Design <span class="filter-count">10</span></button>
       <button class="filter-btn" data-filter="branding">Branding <span class="filter-count">8</span></button>
       <button class="filter-btn" data-filter="ecommerce">E-commerce <span class="filter-count">1</span></button>
     </div>
 
     <!-- GRID -->
     <div class="proj-grid" id="projGrid">
+
+      <!-- 10 TREINO -->
+      <a class="proj-card r destaque" href="treino" data-cat="web">
+        <div class="card-img">
+          <img src="assets/images/treino-thumb.jpg" alt="Treino" loading="lazy">
+          <span class="card-badge">Web App</span>
+          <span class="card-arrow-badge">↗</span>
+        </div>
+        <div class="card-body">
+          <div class="card-row-top">
+            <span class="card-name">Treino</span>
+            <span class="card-yr">2026</span>
+          </div>
+          <p class="card-desc" data-i18n="pf.d10">App pessoal de treino e alimentação para usar com uma mão, com IA que sugere e código que garante os números</p>
+          <div class="card-footer-row">
+            <span class="card-tag-sm">PWA · PHP</span>
+            <span class="card-cta"><span data-i18n="pf.cta">Ver case</span> <span class="arr">↗</span></span>
+          </div>
+        </div>
+      </a>
 
       <!-- 01 DIÁLOGOS ESTRUTURANTES -->
       <a class="proj-card r" href="dialogos" data-cat="web">
@@ -1095,7 +1125,7 @@ const portfolioGrids = [document.getElementById('projGrid')].filter(Boolean);
 
 function fixOrphanRows(){
   portfolioGrids.forEach(grid=>{
-    const visible = Array.from(grid.children).filter(c=>!c.classList.contains('hidden'));
+    const visible = Array.from(grid.children).filter(c=>!c.classList.contains('hidden') && !c.classList.contains('destaque'));
     visible.forEach(c=>{ c.classList.remove('full-row'); });
     const cols = getComputedStyle(grid).gridTemplateColumns.split(' ').length;
     if (cols > 1 && visible.length > cols){
@@ -1199,6 +1229,7 @@ const I18N = {
     "pf.d7": "Website para estúdio de audiovisual com linguagem visual editorial e experiência imersiva",
     "pf.d8": "Site institucional para instituto de conservação ambiental na Serra da Mantiqueira",
     "pf.d9": "Landing page de lançamento para plataforma de conexão dos setores de agro, infraestrutura e portos",
+    "pf.d10": "App pessoal de treino e alimentação para usar com uma mão, com IA que sugere e código que garante os números",
     "gr.label": "// além do web design",
     "gr.title": "Gráfico <em>&</em> Motion.",
     "gr.drive": "Ver todos no Drive",
@@ -1378,6 +1409,7 @@ const I18N = {
     "pf.d7": "Website for an audiovisual studio with an editorial visual language and immersive experience",
     "pf.d8": "Institutional website for an environmental conservation institute in the Serra da Mantiqueira",
     "pf.d9": "Launch landing page for a platform connecting the agribusiness, infrastructure and ports sectors",
+    "pf.d10": "Personal workout and nutrition app for one-handed use, with AI that suggests and code that guarantees the numbers",
     "gr.label": "// beyond web design",
     "gr.title": "Graphic <em>&</em> Motion.",
     "gr.drive": "See all on Drive",
