@@ -32,7 +32,7 @@ revisao:
   cliente_autorizou: n/a
   sem_travessao_e_sem_cidade: false
   sem_valores_de_preco: false
-revisar: 'Rascunho de 09/12/2026, a partir do material do app (repositório, HISTORICO.md, DESIGN.md). Conferi no repositório: 44 registros desde 26/10/2026, e os números da crítica (2,1 a 3,1:1, 18 tamanhos, 15 raios, 40 px), da revisão de segurança e do deploy. Por escolha sua, o endereço do app não aparece e a segurança está em termos gerais, sem limites nem nomes de arquivo. Os números de nutrição e a lógica da TACO vêm do README do app. Pendente: data de publicação e confirmar que as capturas, com o usuário fictício Alex, podem ir ao ar.'
+revisar: 'Rascunho de 09/12/2026, a partir do material do app (repositório, HISTORICO.md, DESIGN.md). Conferi no repositório: 44 registros desde 26/10/2026, e os números da crítica (2,1 a 3,1:1, 18 tamanhos, 15 raios, 40 px), da revisão de segurança e do deploy. Por escolha sua, o endereço do app não aparece e a segurança está em termos gerais, sem limites nem nomes de arquivo. Os números de nutrição e a lógica da TACO vêm do README do app. Pendente: data de publicação e confirmar que as capturas, com dados fictícios e sem nome de usuário, podem ir ao ar.'
 ---
 
 ## Por que criei um app de treino para mim?
