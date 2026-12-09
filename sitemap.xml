@@ -49,6 +49,12 @@
 <priority>0.7</priority>
 </url>
 <url>
+<loc>https://matheuspadula.com.br/treino</loc>
+<lastmod>2026-12-09</lastmod>
+<changefreq>yearly</changefreq>
+<priority>0.7</priority>
+</url>
+<url>
 <loc>https://matheuspadula.com.br/menndel</loc>
 <lastmod>2026-09-04</lastmod>
 <changefreq>yearly</changefreq>
@@ -135,7 +141,12 @@
 <!-- blog:inicio (gerado por scripts/build-blog.mjs, não edite) -->
   <url>
     <loc>https://matheuspadula.com.br/blog/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-09</lastmod>
+  </url>
+  <url>
+    <loc>https://matheuspadula.com.br/blog/como-redesenhei-meu-app-de-treino/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://matheuspadula.com.br/blog/como-redesenhei-meu-app-de-treino/"/>
   </url>
   <url>
     <loc>https://matheuspadula.com.br/blog/atualizar-marca-sem-refazer-tudo/</loc>

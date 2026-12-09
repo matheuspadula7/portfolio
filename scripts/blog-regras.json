@@ -4,7 +4,7 @@
   "cases": {
     "b2b": ["menndel", "agroribeiro", "hlwallwonders"],
     "identidade": ["agroribeiro-marca", "blended", "alphavalle", "amandamarsico", "raphaelrio", "fireart", "barbosa"],
-    "livres": ["ihs", "drrafael", "dialogos", "alligators", "jhs", "oka"],
+    "livres": ["ihs", "drrafael", "dialogos", "alligators", "jhs", "oka", "treino"],
     "bloqueados": ["essentia"]
   },
   "termosProibidos": ["vibecoding", "R$"],

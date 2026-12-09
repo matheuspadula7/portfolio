@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<script src="/tracking.js"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-CSJHZ8GRJ0"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-CSJHZ8GRJ0', window.padulaInternal ? { traffic_type: 'internal' } : {});
+</script>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "yiovw00pqz");
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Treino | Padula Design Studio</title>
+<meta name="description" content="App de treino e alimentação que criei para uso próprio: PWA que funciona sem sinal, nutrição calculada pela tabela TACO e design em tokens.">
+<meta name="author" content="Matheus Padula">
+<link rel="canonical" href="https://matheuspadula.com.br/treino">
+<meta property="og:site_name" content="Padula Design Studio">
+<meta property="og:title" content="Treino | Padula Design Studio">
+<meta property="og:description" content="App de treino e alimentação que criei para uso próprio: PWA que funciona sem sinal, nutrição calculada pela tabela TACO e design em tokens.">
+<meta property="og:image" content="https://matheuspadula.com.br/assets/social_preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:url" content="https://matheuspadula.com.br/treino">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Treino | Padula Design Studio">
+<meta name="twitter:description" content="App de treino e alimentação que criei para uso próprio: PWA que funciona sem sinal, nutrição calculada pela tabela TACO e design em tokens.">
+<meta name="twitter:image" content="https://matheuspadula.com.br/assets/social_preview.jpg">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="shortcut icon" href="/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@300,400,500,700,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0a0a0a; --surface: #111111; --border: #1e1e1e;
+    --text: #e8e6e0; --muted: #6b6862; --accent: #ebbe38;
+    --accent-dim: rgba(235,190,56,0.08);
+    --font-display: 'Cabinet Grotesk', sans-serif; --font-body: 'Inter', sans-serif;
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; cursor: none; }
+  .cursor { width:10px;height:10px;background:var(--accent);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .2s,height .2s; }
+  .cursor-ring { width:36px;height:36px;border:1px solid rgba(235,190,56,.4);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transition:transform .08s ease;transform:translate(-50%,-50%); }
+  body:has(a:hover) .cursor,body:has(button:hover) .cursor { width:6px;height:6px;background:#fff; }
+  body:has(a:hover) .cursor-ring,body:has(button:hover) .cursor-ring { width:52px;height:52px;border-color:rgba(235,190,56,.7); }
+  @media (max-width:900px){ .cursor, .cursor-ring { display:none !important; } body { cursor:auto !important; } }
+  .progress-bar { position:fixed;top:0;left:0;height:2px;background:var(--accent);z-index:1000;width:0%;transition:width .1s linear; }
+  nav { position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:24px 48px;background:rgba(10,10,10,.85);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s; }
+  nav.scrolled { border-color:var(--border); }
+  .nav-logo { font-family:var(--font-display);font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text);text-decoration:none; }
+  .nav-links { display:flex;gap:32px;list-style:none; }
+  .nav-links a { font-size:14px;color:var(--muted);text-decoration:none;letter-spacing:.04em;transition:color .2s; }
+  .nav-links a:hover { color:var(--text); }
+  .hero { min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 48px 80px;position:relative;overflow:hidden; }
+  .hero-bg { position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 70% 40%,rgba(235,190,56,.06) 0%,transparent 70%);pointer-events:none; }
+  .hero-label { font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:20px;display:flex;align-items:center;gap:12px; }
+  .hero-label::before { content:'';display:block;width:32px;height:1px;background:var(--muted); }
+  .hero-title { font-family:var(--font-display);font-size:clamp(52px,9vw,120px);font-weight:800;line-height:.92;letter-spacing:-.03em;margin-bottom:48px;overflow-wrap:anywhere;word-break:break-word; }
+  .hero-title span { color:var(--accent); }
+  .hero-meta { display:grid;grid-template-columns:repeat(4,auto) minmax(180px,1fr);gap:0;border-top:1px solid var(--border);padding-top:32px;max-width:1100px; }
+  .meta-item { padding-right:48px;border-right:1px solid var(--border);margin-right:48px; }
+  .meta-item:last-child { border:none;margin:0;padding:0; }
+  .meta-label { font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px; }
+  .meta-value { font-family:var(--font-display);font-size:15px;font-weight:600;color:var(--text);white-space:nowrap; }
+  .hero-cta { display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#0a0a0a;font-family:var(--font-display);font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:14px 24px;text-decoration:none;margin-top:12px;transition:transform .2s,box-shadow .2s;white-space:nowrap; }
+  .hero-cta:hover { transform:translateY(-2px);box-shadow:0 8px 24px rgba(235,190,56,.25); }
+  .hero-cta svg { transition:transform .2s; }
+  .hero-cta:hover svg { transform:translateX(4px); }
+  section { padding:120px 48px; }
+  .section-number { font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-family:var(--font-display);margin-bottom:16px; }
+  .section-title { font-family:var(--font-display);font-size:clamp(32px,4vw,52px);font-weight:700;line-height:1.1;letter-spacing:-.02em;margin-bottom:32px; }
+  .section-body { font-size:17px;line-height:1.75;color:#b0aea8;max-width:640px; }
+  .hero-image-section { padding:0 48px 120px; }
+  .hero-image-wrap { width:100%;aspect-ratio:16/9;overflow:hidden;position:relative;background:var(--surface); }
+  .hero-image-wrap img { width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.92);transition:filter .6s,transform .6s; }
+  .hero-image-wrap:hover img { filter:brightness(1);transform:scale(1.01); }
+  .hero-image-placeholder { width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:160px;font-weight:800;color:var(--border);letter-spacing:-.06em; }
+  .image-caption { font-size:13px;color:var(--muted);letter-spacing:.06em;margin-top:12px; }
+  .challenge-section { display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;border-top:1px solid var(--border); }
+  .solution-section { background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border); }
+  .solution-inner { display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start; }
+  .solution-tags { display:flex;flex-wrap:wrap;gap:8px;margin-top:32px; }
+  .tag { font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;padding:6px 14px;border:1px solid var(--border);color:var(--muted);font-family:var(--font-display); }
+  .gallery-section { border-top:1px solid var(--border); }
+  .gallery-grid { display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:64px; }
+  .gallery-item { position:relative;overflow:hidden;background:var(--surface); }
+  .gallery-item.full { grid-column:1 / -1; }
+  .gallery-item img { width:100%;display:block;aspect-ratio:4/3;object-fit:cover;filter:brightness(.9);transition:filter .5s,transform .5s; }
+  .gallery-item.full img { aspect-ratio:16/7; }
+  .gallery-item:hover img { filter:brightness(1);transform:scale(1.02); }
+  .gallery-placeholder { width:100%;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:80px;font-weight:800;color:var(--border); }
+  .gallery-item.full .gallery-placeholder { aspect-ratio:16/7; }
+  .gallery-label { position:absolute;bottom:16px;left:20px;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.5);background:rgba(0,0,0,.5);padding:4px 10px;backdrop-filter:blur(6px); }
+  .results-section { border-top:1px solid var(--border); }
+  .results-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin:64px 0; }
+  .result-card { background:var(--surface);padding:48px 40px;border:1px solid var(--border);position:relative;overflow:hidden;transition:border-color .3s; }
+  .result-card:hover { border-color:rgba(235,190,56,.3); }
+  .result-card::before { content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .4s; }
+  .result-card:hover::before { transform:scaleX(1); }
+  .result-number { font-family:var(--font-display);font-size:clamp(48px,5vw,72px);font-weight:800;color:var(--accent);line-height:1;margin-bottom:12px;letter-spacing:-.03em; }
+  .result-desc { font-size:15px;color:var(--muted);line-height:1.5; }
+  .results-text { font-size:17px;line-height:1.75;color:#b0aea8;max-width:640px; }
+  .next-project { display:block;padding:80px 48px;background:var(--surface);border-top:1px solid var(--border);text-decoration:none;position:relative;overflow:hidden;transition:background .4s; }
+  .next-project:hover { background:#161616; }
+  .next-project::after { content:'';position:absolute;inset:0;background:radial-gradient(ellipse 40% 60% at 80% 50%,rgba(235,190,56,.04) 0%,transparent 70%);opacity:0;transition:opacity .4s; }
+  .next-project:hover::after { opacity:1; }
+  .next-label { font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:20px;display:flex;align-items:center;gap:12px; }
+  .next-title { font-family:var(--font-display);font-size:clamp(36px,6vw,80px);font-weight:800;color:var(--text);line-height:1;letter-spacing:-.03em;display:flex;align-items:center;gap:24px;transition:gap .3s; }
+  .next-project:hover .next-title { gap:36px; }
+  .next-arrow { font-size:.6em;color:var(--accent);transition:transform .3s; }
+  .next-project:hover .next-arrow { transform:translateX(8px); }
+  footer { padding:40px 48px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center; }
+  .footer-brand { font-family:var(--font-display);font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted); }
+  .footer-copy { font-size:13px;color:var(--muted); }
+  .fade-up { opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s ease; }
+  .fade-up.visible { opacity:1;transform:translateY(0); }
+  @media (max-width:768px) {
+    nav { padding:20px 24px; } .nav-links { display:none; }
+    section,.hero-image-section { padding-left:24px;padding-right:24px; }
+    .hero { padding:0 24px 60px; }
+    .hero-title { font-size:clamp(34px,11vw,72px); }
+    .hero-meta { grid-template-columns:1fr 1fr;gap:24px; }
+    .meta-item { border:none;margin:0;padding:0; }
+    .challenge-section,.solution-inner { grid-template-columns:1fr;gap:40px; }
+    .results-grid { grid-template-columns:1fr; }
+    .gallery-grid { grid-template-columns:1fr; }
+    .gallery-item.full { grid-column:1; }
+    footer { flex-direction:column;gap:12px;text-align:center; }
+    .next-project { padding:60px 24px; }
+  }
+</style>
+<link rel="stylesheet" href="components/layout.css?v=9">
+<link rel="stylesheet" href="components/case-mobile.css?v=1">
+<link rel="stylesheet" href="components/case-layout.css?v=2">
+<script async src="https://stats.matheuspadula.com.br/script.js" data-website-id="8c8a8c97-6407-4df7-857e-8631dd3a3922" data-exclude-hash="true" data-domains="matheuspadula.com.br,www.matheuspadula.com.br"></script>
+<link rel="stylesheet" href="/components/glass.css?v=5">
+<script src="/components/glass.js?v=1" defer></script>
+<link rel="stylesheet" href="/components/case.css?v=3">
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="progress-bar" id="progressBar"></div>
+
+<div id="nav-root"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-label" data-i18n="case.label.personal">Case Study: Projeto pessoal</div>
+  <h1 class="hero-title">Treino</h1>
+  <div class="hero-meta">
+    <div class="meta-item">
+      <div class="meta-label" data-i18n="case.client">Cliente</div>
+      <div class="meta-value" data-i18n="treino.client">Projeto pessoal</div>
+    </div>
+    <div class="meta-item">
+      <div class="meta-label" data-i18n="case.year">Ano</div>
+      <div class="meta-value">2026</div>
+    </div>
+    <div class="meta-item">
+      <div class="meta-label" data-i18n="case.scope">Escopo</div>
+      <div class="meta-value" data-i18n="treino.scope">Produto, design e dev</div>
+    </div>
+    <div class="meta-item">
+      <div class="meta-label" data-i18n="case.stack">Stack</div>
+      <div class="meta-value">JavaScript / PHP / MySQL</div>
+    </div>
+    <div class="meta-item" style="display:flex;align-items:flex-end;">
+      <a href="/blog/como-redesenhei-meu-app-de-treino/" class="hero-cta">
+        <span data-i18n="treino.cta">Ler o bastidor</span>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- HERO IMAGE -->
+<div class="hero-image-section">
+  <div class="hero-image-wrap">
+    <img src="/assets/images/treino-hero.jpg" alt="Três telas do app Treino: início, treino em andamento e alimentação" fetchpriority="high">
+  </div>
+  <p class="image-caption" data-i18n="treino.caption">Visão geral: telas do app Treino</p>
+</div>
+
+<!-- CHALLENGE -->
+<section class="challenge-section fade-up">
+  <div>
+    <div class="section-number" data-i18n="s01">O desafio</div>
+    <h2 class="section-title" data-i18n="treino.ch.title">Um app para usar com uma mão, no meio da série</h2>
+  </div>
+  <div>
+    <p class="section-body" data-i18n="treino.ch.p1">O Treino é um app que criei para mim, para registrar treino e alimentação pelo celular. Ele é usado entre uma série e outra, com uma mão e com pressa. Os apps que testei pediam atenção demais para tarefas pequenas, ou traziam recursos que eu nunca usaria.</p>
+    <p class="section-body" style="margin-top:20px;" data-i18n="treino.ch.p2">O desafio foi desenhar para esse contexto: contraste e alvos de toque adequados, números de nutrição confiáveis sem depender da aritmética de uma IA, e dados pessoais protegidos em hospedagem compartilhada. É um projeto pessoal, sem cliente: uma ferramenta que construí para uso próprio.</p>
+      <p class="section-body" style="margin-top:20px;" data-i18n="treino.ch.p3">Três restrições guiaram o projeto: usar com uma mão e com pressa, funcionar com sinal ruim, porque nem toda academia tem boa conexão, e tratar os dados de saúde como sensíveis, mesmo com um único usuário.</p>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section class="solution-section">
+  <div class="solution-inner fade-up">
+    <div>
+      <div class="section-number" data-i18n="s02">A solução</div>
+      <h2 class="section-title" data-i18n="treino.sol.title">Produto, design e código de ponta a ponta, com a IA no que ela faz bem</h2>
+      <div class="solution-tags">
+        <span class="tag">PWA</span>
+        <span class="tag">Design system</span>
+        <span class="tag" data-i18n="treino.sol.tag3">Desenvolvimento com IA</span>
+        <span class="tag" data-i18n="treino.sol.tag4">Funciona sem sinal</span>
+      </div>
+    </div>
+    <div>
+      <p class="section-body" data-i18n="treino.sol.p6">No treino, o app mostra um exercício por vez, com a carga do último treino e uma sugestão de progressão. Os ciclos duram quatro semanas, com uma semana mais leve, e a mudança de ciclo só vale depois da minha aprovação. Na alimentação, registro por foto ou texto, e o app acompanha o plano, a lista de compras e a meta do dia.</p>
+      <p class="section-body" style="margin-top:20px;" data-i18n="treino.sol.p1">Fiz o produto, o design e o desenvolvimento, com apoio de IA para código e revisão. Em 3 de dezembro de 2026, fiz uma crítica do próprio app com números: contraste de 2,1 a 3,1:1 no texto sobre laranja, 18 tamanhos de fonte, 15 raios de borda e botões de 40 px. O CSS foi reescrito em tokens, com 6 tamanhos de fonte, 3 raios, alvo de toque de 48 px e foco de teclado. Cada tela tem uma ação principal.</p>
+      <p class="section-body" style="margin-top:20px;" data-i18n="treino.sol.p2">Foram três rodadas visuais: da base grafite ao fundo escuro com medidor em arco, e depois à troca do laranja pelo verde-limão, que mudou em um único valor de cor.</p>
+      <p class="section-body" style="margin-top:20px;" data-i18n="treino.sol.p3">Os números de nutrição vêm da tabela TACO e são calculados no servidor. A IA só sugere nomes e gramas, e o plano nunca muda sem a minha aprovação. A tela avisa que a estimativa por foto pode errar 20% ou mais. As séries ficam guardadas no celular e são enviadas quando o sinal volta.</p>
+      <p class="section-body" style="margin-top:20px;" data-i18n="treino.sol.p5">Depois de semanas de uso, o app pediu o que eu não tinha previsto: ajustar o descanso de 15 em 15 segundos, um botão de editar em cada treino do histórico e a opção de mudar a data de um treino já finalizado. Nenhuma estava no plano inicial. Todas vieram de uma frustração real.</p>
+      <p class="section-body" style="margin-top:20px;" data-i18n="treino.sol.p7">Por baixo, é JavaScript puro, sem etapa de build, instalável como PWA, com PHP e MySQL no servidor. Um service worker guarda os arquivos e a fila de séries para o uso sem sinal. Testes automáticos de PHP e de interface rodam antes de cada publicação, e o envio automático leva menos de um minuto.</p>
+      <p class="section-body" style="margin-top:20px;" data-i18n="treino.sol.p4">Uma revisão de segurança do código resultou em limite de tentativas no login, proteção contra requisições forjadas, recuperação de senha por link de uso único e mensagens de erro genéricas. A chave da IA fica só no servidor.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-section">
+  <div class="section-number fade-up" data-i18n="s03">Capturas do projeto</div>
+  <div class="gallery-grid">
+    <div class="gallery-item fade-up">
+      <img src="/assets/images/treino-antes-depois.jpg" alt="Tela inicial do Treino em três versões: original em laranja, rodada em grafite e resultado final em verde-limão" loading="lazy">
+      <span class="gallery-label" data-i18n="treino.g1">Três rodadas do visual</span>
+    </div>
+    <div class="gallery-item fade-up">
+      <img src="/assets/images/treino-antes-uso.jpg" alt="Tela de série em andamento do Treino, antes em laranja e depois em verde-limão" loading="lazy">
+      <span class="gallery-label" data-i18n="treino.g2">Série em andamento: antes e depois</span>
+    </div>
+    <div class="gallery-item fade-up">
+      <img src="/assets/images/treino-rolagem.jpg" alt="Treino: semana do ciclo, check-in semanal, exercícios parados e histórico de treinos" loading="lazy">
+      <span class="gallery-label" data-i18n="treino.g3">Mais abaixo na tela: ciclo, check-in e histórico</span>
+    </div>
+    <div class="gallery-item fade-up">
+      <img src="/assets/images/treino-uso.jpg" alt="Treino: série em andamento e histórico de treinos" loading="lazy">
+      <span class="gallery-label" data-i18n="treino.g4">Série e histórico</span>
+    </div>
+    <div class="gallery-item full fade-up">
+      <img src="/assets/images/treino-telas.jpg" alt="Treino: início, treino em andamento, alimentação e histórico" loading="lazy">
+      <span class="gallery-label" data-i18n="treino.g5">As quatro abas do app</span>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="results-section">
+  <div class="section-number fade-up" data-i18n="s04">O resultado</div>
+  <h2 class="section-title fade-up" data-i18n="treino.res.title">Um app de uso diário, mais claro de usar e rápido de atualizar</h2>
+  <div class="results-grid">
+    <div class="result-card fade-up">
+      <div class="result-number">48<span style="font-size:clamp(20px,2.4vw,32px);color:var(--muted)">px</span></div>
+      <div class="result-desc" data-i18n="treino.res.d1">Alvo de toque mínimo, no lugar de 40 px, para acertar com uma mão e com pressa</div>
+    </div>
+    <div class="result-card fade-up">
+      <div class="result-number">6<span style="font-size:clamp(20px,2.4vw,32px);color:var(--muted)" data-i18n="treino.res.n2">tamanhos</span></div>
+      <div class="result-desc" data-i18n="treino.res.d2">De fonte, no lugar de 18, junto com 3 raios de borda no lugar de 15</div>
+    </div>
+    <div class="result-card fade-up">
+      <div class="result-number">&lt;1<span style="font-size:clamp(20px,2.4vw,32px);color:var(--muted)">min</span></div>
+      <div class="result-desc" data-i18n="treino.res.d3">Da publicação ao site na primeira vez que o envio automático rodou, com os testes antes</div>
+    </div>
+  </div>
+  <p class="results-text fade-up" data-i18n="treino.res.text">O Treino está no ar para uso pessoal e não tem métrica de adoção, porque tem um único usuário. O que o projeto mostra é o processo: critério numérico de design, a separação entre o que a IA faz e o que o código garante, e uma publicação rápida com testes antes. O bastidor completo está no blog.</p>
+  <p class="results-text fade-up" style="margin-top:20px;" data-i18n="treino.res.pend">O que ficou pendente: não há banco de dados local, então parte da conferência acontece no servidor real. Os testes ainda não cobrem a meta calórica nem as regras da tabela. E há um plano escrito, ainda não implementado, para suportar uma segunda pessoa.</p>
+</section>
+
+<!-- NEXT PROJECT -->
+<a href="drrafael" class="next-project">
+  <div class="next-label" data-i18n="case.next">Próximo projeto</div>
+  <div class="next-title">
+    Dr. Rafael Nora Resende
+    <span class="next-arrow">→</span>
+  </div>
+</a>
+
+<div id="testi-root"></div>
+
+<div id="footer-root"></div>
+
+<script src="components/layout.js?v=15"></script>
+<script>
+  // Cursor
+  const cursor = document.getElementById('cursor');
+  const cursorRing = document.getElementById('cursorRing');
+  if (cursor && cursorRing && window.matchMedia('(min-width: 900px)').matches) {
+    let mx=0, my=0, rx=0, ry=0;
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      cursor.style.left = mx + 'px';
+      cursor.style.top = my + 'px';
+    });
+    function animateRing() {
+      rx += (mx - rx) * 0.12;
+      ry += (my - ry) * 0.12;
+      cursorRing.style.left = rx + 'px';
+      cursorRing.style.top = ry + 'px';
+      requestAnimationFrame(animateRing);
+    }
+    animateRing();
+    document.querySelectorAll('a, button').forEach(el => {
+      el.addEventListener('mouseenter', () => cursor.classList.add('lg'));
+      el.addEventListener('mouseleave', () => cursor.classList.remove('lg'));
+    });
+  }
+
+  // Progress bar
+  const bar = document.getElementById('progressBar');
+  if (bar) {
+    window.addEventListener('scroll', () => {
+      const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
+      bar.style.width = pct + '%';
+    });
+  }
+
+  // Fade up on scroll
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
