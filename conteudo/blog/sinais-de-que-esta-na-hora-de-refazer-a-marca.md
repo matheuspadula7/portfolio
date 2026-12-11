@@ -13,8 +13,8 @@ case_relacionado: alphavalle
 posts_relacionados:
   - atualizar-marca-sem-refazer-tudo
   - logo-nao-e-marca
-data_publicacao: 2026-12-14
-data_atualizacao: 2026-12-14
+data_publicacao: 2026-12-11
+data_atualizacao: 2026-12-11
 fontes: []
 faq:
   - p: "Quanto tempo dura uma identidade visual?"
@@ -31,7 +31,7 @@ revisao:
   cliente_autorizou: n/a
   sem_travessao_e_sem_cidade: true
   sem_valores_de_preco: true
-revisar: 'Aprovado pelo Matheus em 11/12/2026. Publicação agendada para segunda, 14/12/2026 (o deploy diário das 08:00 coloca no ar).'
+revisar: 'Aprovado pelo Matheus em 11/12/2026 e publicado no mesmo dia.'
 ---
 
 ## Como saber se é hora de refazer a marca?

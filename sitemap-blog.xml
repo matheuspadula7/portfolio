@@ -2,7 +2,12 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://matheuspadula.com.br/blog/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <url>
+    <loc>https://matheuspadula.com.br/blog/sinais-de-que-esta-na-hora-de-refazer-a-marca/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://matheuspadula.com.br/blog/sinais-de-que-esta-na-hora-de-refazer-a-marca/"/>
   </url>
   <url>
     <loc>https://matheuspadula.com.br/blog/como-redesenhei-meu-app-de-treino/</loc>
