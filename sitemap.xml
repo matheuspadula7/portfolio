@@ -141,7 +141,12 @@
 <!-- blog:inicio (gerado por scripts/build-blog.mjs, não edite) -->
   <url>
     <loc>https://matheuspadula.com.br/blog/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
+    <loc>https://matheuspadula.com.br/blog/quem-vai-aprender-se-a-ia-faz-a-rotina/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://matheuspadula.com.br/blog/quem-vai-aprender-se-a-ia-faz-a-rotina/"/>
   </url>
   <url>
     <loc>https://matheuspadula.com.br/blog/sinais-de-que-esta-na-hora-de-refazer-a-marca/</loc>
