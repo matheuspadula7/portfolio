@@ -5,6 +5,10 @@ slug: sinais-de-que-esta-na-hora-de-refazer-a-marca
 meta_description: "Marca parece antiga, some em fundo escuro ou não combina mais com o negócio? Veja 6 sinais de que é hora de mudar e como decidir entre atualizar e refazer."
 resposta_curta: "É hora de mexer na marca quando ela deixou de representar o que o negócio é, não funciona onde aparece ou faz o negócio parecer menor do que é. Antes de refazer tudo, vale testar se uma atualização resolve: ela serve quando ainda há algo que as pessoas reconhecem."
 palavra_chave: "quando refazer a marca"
+capa: /assets/blog/sinais-de-que-esta-na-hora-de-refazer-a-marca.jpg
+capa_alt: "Dois carimbos, um antigo e um novo, sobre papéis com formas impressas com falhas, ao lado de uma almofada de tinta e amostras de cores, com a pergunta Está na hora de refazer a marca?"
+capa_original: true
+capa_foco: esquerda
 tipo: sintoma
 pilar: identidade-visual
 publico: identidade
