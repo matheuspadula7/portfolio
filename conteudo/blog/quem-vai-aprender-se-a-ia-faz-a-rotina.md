@@ -5,6 +5,10 @@ slug: quem-vai-aprender-se-a-ia-faz-a-rotina
 meta_description: "A IA está pegando a rotina que ensinava quem começa. Veja o que os dados de Stanford e da PwC mostram e como treinar um iniciante revisando o que ela faz."
 resposta_curta: "Se a IA faz a rotina, o aprendizado precisa mudar de lugar. Na minha visão, o caminho é deixar a tarefa repetitiva com a IA e colocar quem está começando para revisar o que ela entrega, com critério escrito e alguém experiente por perto."
 palavra_chave: "IA e início de carreira"
+capa: /assets/blog/quem-vai-aprender-se-a-ia-faz-a-rotina.jpg
+capa_alt: "Relógio de bolso aberto e desmontado sobre um couro em uma bancada, com pinça e chave de relojoeiro, e a pergunta Quem vai aprender, se a IA faz a rotina?"
+capa_original: true
+capa_foco: esquerda
 tipo: tese
 pilar: automacao-e-ia
 publico: b2b-dono
