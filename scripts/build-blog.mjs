@@ -655,6 +655,34 @@ function write(rel, content) {
   writeFileSync(file, content);
 }
 
+// ── área de blog na home ────────────────────────────────────────────────────
+// Carrossel com os 6 artigos mais recentes de cada idioma, entre os marcadores do index.html.
+// Só entra o que já pode ir ao ar (nunca rascunho nem agendado, nem no preview).
+function injectBlogIntoHome(posts) {
+  const file = join(ROOT, 'index.html');
+  const raw = readFileSync(file, 'utf8');
+  const crlf = raw.includes('\r\n');
+  const html = raw.replace(/\r\n/g, '\n');
+  const marks = /(<!-- BLOG:HOME[^>]*-->\n)[\s\S]*?(<!-- \/BLOG:HOME -->)/;
+  if (!marks.test(html)) return;
+  const grids = ['pt', 'en'].map((lang) => {
+    const list = posts.filter((p) => p.lang === lang && !p.flag).slice(0, 6);
+    if (!list.length) return '';
+    const items = list.map((p) => `      <a class="bh-card" href="${p.url}">
+        ${cover(p, 'card')}
+        <div class="bh-body">
+          <span class="bh-tag">${esc(T[lang].cats[p.cat])}</span>
+          <h3>${esc(p.title)}</h3>
+          <span class="bh-meta"><time datetime="${p.date}">${fmtDate(p.date, lang)}</time> · ${p.minutes} ${T[lang].min}</span>
+        </div>
+      </a>`).join('\n');
+    const [ant, prox] = lang === 'pt' ? ['Artigos anteriores', 'Próximos artigos'] : ['Previous articles', 'Next articles'];
+    return `    <div class="bh-car r" data-blog-lang="${lang}">\n    <div class="bh-track">\n${items}\n    </div>\n    <div class="bh-nav"><button type="button" class="bh-arrow" data-dir="-1" aria-label="${ant}">←</button><button type="button" class="bh-arrow" data-dir="1" aria-label="${prox}">→</button></div>\n    </div>\n`;
+  }).join('');
+  const out = html.replace(marks, (_, a, b) => a + grids + b);
+  writeFileSync(file, crlf ? out.split('\n').join('\r\n') : out);
+}
+
 const posts = loadPosts();
 rmSync(join(ROOT, 'blog'), { recursive: true, force: true });
 rmSync(join(ROOT, 'en', 'blog'), { recursive: true, force: true });
@@ -672,6 +700,7 @@ for (const lang of ['pt', 'en']) {
 const sitemapPosts = WITH_DRAFTS ? posts.filter((p) => !p.flag) : posts;
 write('sitemap-blog.xml', sitemap(sitemapPosts));
 injectBlogIntoSitemap(sitemapPosts);
+injectBlogIntoHome(posts);
 
 const n = (l) => posts.filter((p) => p.lang === l).length;
 console.log(`blog: ${posts.length} post(s) (${n('pt')} PT, ${n('en')} EN)${WITH_DRAFTS ? ', incluindo rascunhos/agendados' : ''}`);

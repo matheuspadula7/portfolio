@@ -53,3 +53,20 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(pronto, 0); });
   else setTimeout(pronto, 0);
 })();
+
+// carrossel do blog: as setas andam um cartao e apagam nas pontas
+document.querySelectorAll('.bh-car').forEach(car => {
+  const trilho = car.querySelector('.bh-track');
+  const [ant, prox] = car.querySelectorAll('.bh-arrow');
+  const atualiza = () => {
+    ant.disabled = trilho.scrollLeft < 4;
+    prox.disabled = trilho.scrollLeft > trilho.scrollWidth - trilho.clientWidth - 4;
+  };
+  car.querySelectorAll('.bh-arrow').forEach(b => b.addEventListener('click', () => {
+    const card = trilho.querySelector('.bh-card');
+    const passo = card.offsetWidth + parseFloat(getComputedStyle(trilho).columnGap || 0);
+    trilho.scrollBy({ left: passo * Number(b.dataset.dir) });
+  }));
+  trilho.addEventListener('scroll', atualiza, { passive: true });
+  new ResizeObserver(atualiza).observe(trilho);
+});
