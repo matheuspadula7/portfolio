@@ -158,6 +158,7 @@ function readPosts() {
       revisao: fm.revisao || {}, par: fm.par ? String(fm.par) : '',
       cover: fm.capa || '', coverAlt: fm.capa_alt || '', coverCredit: fm.capa_credito || '',
       stock: fm.capa_original !== true,
+      coverFocus: fm.capa_foco === 'esquerda' ? 'left' : '',
       url: '', minutes: 1, md: null, alt: null, flag: '', errors: [], warnings: [],
     });
   }
@@ -366,7 +367,7 @@ function tail(lang, altMap) {
 const cover = (p, size) => {
   const t = T[p.lang];
   if (p.cover) {
-    return `<div class="cover cover-${size}${p.stock ? ' cover-stock' : ''}"><img src="${esc(p.cover)}" alt="${esc(p.coverAlt)}"${size === 'hero' ? '' : ' loading="lazy"'} decoding="async"></div>`;
+    return `<div class="cover cover-${size}${p.stock ? ' cover-stock' : ''}"><img src="${esc(p.cover)}" alt="${esc(p.coverAlt)}"${size === 'hero' ? '' : ' loading="lazy"'} decoding="async"${p.coverFocus ? ` style="object-position:${p.coverFocus}"` : ''}></div>`;
   }
   return `<div class="cover cover-${size} cover-type" aria-hidden="true"><span class="cover-cat">// ${esc(t.cats[p.cat])}</span><span class="cover-brand">Padula<i>.</i></span></div>`;
 };
