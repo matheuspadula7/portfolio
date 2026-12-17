@@ -141,7 +141,12 @@
 <!-- blog:inicio (gerado por scripts/build-blog.mjs, não edite) -->
   <url>
     <loc>https://matheuspadula.com.br/blog/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://matheuspadula.com.br/blog/por-que-sua-marca-nao-pode-ter-medo-de-soar-artificial/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://matheuspadula.com.br/blog/por-que-sua-marca-nao-pode-ter-medo-de-soar-artificial/"/>
   </url>
   <url>
     <loc>https://matheuspadula.com.br/blog/quem-vai-aprender-se-a-ia-faz-a-rotina/</loc>
