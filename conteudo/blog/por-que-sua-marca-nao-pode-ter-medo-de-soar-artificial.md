@@ -5,6 +5,9 @@ slug: por-que-sua-marca-nao-pode-ter-medo-de-soar-artificial
 meta_description: "34% dos profissionais temem soar artificiais, diz o LinkedIn. Veja por que esse medo faz adiar a identidade visual e como começar sem parecer forçado."
 resposta_curta: "Soar artificial é o medo de parecer que você finge ser mais do que é. Ele faz muita gente adiar a identidade visual, mas o risco real é o contrário: sem uma marca definida, você precisa improvisar a cada peça. Uma identidade simples, feita a partir do que já é verdade, dá menos trabalho de parecer do que de ser."
 palavra_chave: "medo de soar artificial"
+capa: /assets/blog/por-que-sua-marca-nao-pode-ter-medo-de-soar-artificial.jpg
+capa_alt: "Moldura dourada ornamentada com uma tela em branco dentro, sobre uma bancada de madeira escura, com um pincel ao lado e um único risco de lápis na tela"
+capa_original: true
 tipo: tese
 pilar: identidade-visual
 publico: identidade
