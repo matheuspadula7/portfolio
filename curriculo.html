@@ -1510,7 +1510,7 @@ const I18N = {
 };
 function setLang_home(lang){
   window.__currentLang = lang;
-  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on', b.dataset.lang===lang));
+  document.querySelectorAll('.lang button').forEach(b=>{b.classList.toggle('on', b.dataset.lang===lang);b.setAttribute('aria-pressed', String(b.dataset.lang===lang));});
   document.querySelectorAll('[data-i18n]').forEach(el=>{
     const k = el.dataset.i18n;
     if(I18N[lang] && I18N[lang][k]) el.innerHTML = I18N[lang][k];
@@ -1542,6 +1542,6 @@ setLang_home((function(){ try{ return localStorage.getItem('lang') || 'pt'; }cat
 })();
 </script>
 <script src="components/home.js?v=1" defer></script>
-<script src="components/layout.js?v=16"></script>
+<script src="components/layout.js?v=17"></script>
 </body>
 </html>

@@ -470,11 +470,11 @@ section{position:relative;padding:140px 0}
 <!-- HERO -->
 <header class="hf" id="top">
   <div class="hf-tira">
-      <a href="/ihs"><img src="assets/images/hero/ihs.jpg" alt="IHS Advogados" draggable="false" fetchpriority="high"><span class="hf-nome">IHS Advogados</span></a>
-      <a href="/drrafael"><img src="assets/images/hero/drrafael.jpg" alt="Dr. Rafael Nora Resende" draggable="false"><span class="hf-nome">Dr. Rafael Nora Resende</span></a>
-      <a href="/blended"><img src="assets/images/blended-cover.jpg" alt="Blended" draggable="false"><span class="hf-nome">Blended</span></a>
-      <a href="/dialogos"><img src="assets/images/hero/dialogos.jpg" alt="Diálogos Estruturantes" draggable="false" loading="lazy"><span class="hf-nome">Diálogos Estruturantes</span></a>
-      <a href="/agroribeiro"><img src="assets/images/hero/ribeiro.jpg" alt="Agro Ribeiro" draggable="false" loading="lazy"><span class="hf-nome">Agro Ribeiro</span></a>
+      <a href="/ihs"><img src="assets/images/hero/ihs.jpg" alt="" draggable="false" fetchpriority="high"><span class="hf-nome">IHS Advogados</span></a>
+      <a href="/drrafael"><img src="assets/images/hero/drrafael.jpg" alt="" draggable="false"><span class="hf-nome">Dr. Rafael Nora Resende</span></a>
+      <a href="/blended"><img src="assets/images/blended-cover.jpg" alt="" draggable="false"><span class="hf-nome">Blended</span></a>
+      <a href="/dialogos"><img src="assets/images/hero/dialogos.jpg" alt="" draggable="false" loading="lazy"><span class="hf-nome">Diálogos Estruturantes</span></a>
+      <a href="/agroribeiro"><img src="assets/images/hero/ribeiro.jpg" alt="" draggable="false" loading="lazy"><span class="hf-nome">Agro Ribeiro</span></a>
       <a href="/ihs" aria-hidden="true" tabindex="-1"><img src="assets/images/hero/ihs.jpg" alt="" draggable="false" loading="lazy"><span class="hf-nome">IHS Advogados</span></a>
       <a href="/drrafael" aria-hidden="true" tabindex="-1"><img src="assets/images/hero/drrafael.jpg" alt="" draggable="false" loading="lazy"><span class="hf-nome">Dr. Rafael Nora Resende</span></a>
       <a href="/blended" aria-hidden="true" tabindex="-1"><img src="assets/images/blended-cover.jpg" alt="" draggable="false" loading="lazy"><span class="hf-nome">Blended</span></a>
@@ -1387,7 +1387,7 @@ const I18N = {
   }
 };
 function setLang(lang){
-  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on', b.dataset.lang===lang));
+  document.querySelectorAll('.lang button').forEach(b=>{b.classList.toggle('on', b.dataset.lang===lang);b.setAttribute('aria-pressed', String(b.dataset.lang===lang));});
   document.querySelectorAll('[data-i18n]').forEach(el=>{
     const k = el.dataset.i18n;
     if(I18N[lang] && I18N[lang][k]) el.innerHTML = I18N[lang][k];
@@ -1402,6 +1402,6 @@ document.addEventListener('click', e=>{
 </script>
 <script src="components/home.js?v=3" defer></script>
 <script src="components/glass.js?v=1" defer></script>
-<script src="components/layout.js?v=16"></script>
+<script src="components/layout.js?v=17"></script>
 </body>
 </html>

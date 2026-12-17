@@ -65,9 +65,9 @@
       <a href="https://wa.me/5512974054956" target="_blank" rel="noopener noreferrer" class="nav-cta-m"><span data-i18n="nav.cta">Falar comigo</span> <span class="arrow">↗</span></a>
     </div>
     <div class="nav-right">
-      <div class="lang" role="tablist">
-        <button class="on" data-lang="pt">PT</button>
-        <button data-lang="en">EN</button>
+      <div class="lang" role="group" aria-label="Idioma / Language">
+        <button class="on" data-lang="pt" aria-pressed="true">PT</button>
+        <button data-lang="en" aria-pressed="false">EN</button>
       </div>
       <a href="https://wa.me/5512974054956" target="_blank" rel="noopener noreferrer" class="cta-btn">
         <span data-i18n="nav.cta">Falar comigo</span> <span class="arrow">↗</span>
@@ -1124,6 +1124,7 @@
     });
     document.querySelectorAll('.lang button').forEach(b => {
       b.classList.toggle('on', b.dataset.lang === lang);
+      b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
     });
     document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
     document.querySelectorAll('[data-blog-link]').forEach(a => {
