@@ -448,6 +448,14 @@ section{position:relative;padding:140px 0}
 .card-cta .arr{display:inline-block;transition:transform .25s var(--ease)}
 .proj-card:hover .card-cta .arr{transform:translate(3px,-3px)}
 .proj-card.hidden{display:none}
+
+/* projetos: card enxuto (imagem, nome, categoria e ano) */
+#portfolio .card-footer-row{display:none}
+#portfolio .proj-grid .card-desc{display:none}
+#portfolio .card-row-top{flex-direction:column;gap:8px;margin-bottom:0}
+#portfolio .featured-grid .card-row-top{margin-bottom:10px}
+#portfolio .card-yr{padding-top:0;order:2}
+#portfolio .proj-grid .card-body{padding:18px 20px 22px}
 @media (min-width:1101px){
   .proj-grid .card-body{padding:20px 20px 24px}
   .proj-grid .card-row-top{margin-bottom:6px}
@@ -457,7 +465,7 @@ section{position:relative;padding:140px 0}
 }
 </style>
 <script async src="https://stats.matheuspadula.com.br/script.js" data-website-id="8c8a8c97-6407-4df7-857e-8631dd3a3922" data-exclude-hash="true" data-domains="matheuspadula.com.br,www.matheuspadula.com.br"></script>
-<link rel="stylesheet" href="components/home.css?v=5">
+<link rel="stylesheet" href="components/home.css?v=7">
 <link rel="stylesheet" href="components/glass.css?v=5">
 </head>
 <body>
@@ -507,19 +515,18 @@ section{position:relative;padding:140px 0}
     </div>
 
     <!-- FEATURED -->
-    <div class="featured-grid" id="featuredGrid">
+    <div class="bh-car pf-car">
+    <div class="bh-track pf-track" id="featuredGrid">
 
       <!-- 01 IHS ADVOGADOS -->
       <a class="proj-card r" href="/ihs" data-cat="web">
         <div class="card-img">
           <img src="assets/images/ihs-laptop.jpg" alt="IHS Advogados" loading="lazy">
-          <span class="card-badge">Web Design</span>
-          <span class="card-arrow-badge">↗</span>
         </div>
         <div class="card-body">
           <div class="card-row-top">
             <span class="card-name">IHS Advogados</span>
-            <span class="card-yr">2026</span>
+            <span class="card-yr">Web Design · 2026</span>
           </div>
           <p class="card-desc" data-i18n="pc.0">Site institucional para escritório de advocacia, desenvolvido com Claude Code</p>
           <div class="card-footer-row">
@@ -533,13 +540,11 @@ section{position:relative;padding:140px 0}
       <a class="proj-card r" href="/hlwallwonders" data-cat="web">
         <div class="card-img">
           <img src="assets/images/hl-thumb.jpg" alt="HL Wallwonders" loading="lazy">
-          <span class="card-badge">Web Design</span>
-          <span class="card-arrow-badge">↗</span>
         </div>
         <div class="card-body">
           <div class="card-row-top">
             <span class="card-name">HL Wallwonders</span>
-            <span class="card-yr">2026</span>
+            <span class="card-yr">Web Design · 2026</span>
           </div>
           <p class="card-desc" data-i18n="pc.1">Desenvolvimento WordPress em parceria com a Vitrine Digital, com SEO técnico completo</p>
           <div class="card-footer-row">
@@ -553,13 +558,11 @@ section{position:relative;padding:140px 0}
       <a class="proj-card r" href="/agroribeiro" data-cat="web branding">
         <div class="card-img">
           <img src="assets/images/ribeiro-desktop.jpg" alt="Agro Ribeiro" loading="lazy">
-          <span class="card-badge">Branding + Web</span>
-          <span class="card-arrow-badge">↗</span>
         </div>
         <div class="card-body">
           <div class="card-row-top">
             <span class="card-name">Agro Ribeiro</span>
-            <span class="card-yr">2026</span>
+            <span class="card-yr">Branding + Web · 2026</span>
           </div>
           <p class="card-desc" data-i18n="pc.2">Identidade visual e site com CMS headless para corretora de fazendas de alto padrão</p>
           <div class="card-footer-row">
@@ -573,13 +576,11 @@ section{position:relative;padding:140px 0}
       <a class="proj-card r" href="/menndel" data-cat="web">
         <div class="card-img">
           <img src="https://framerusercontent.com/images/Q1ppDX5PUWT36ixaXQzQwJ6vU.png?width=800" alt="Menndel & Melo" loading="lazy">
-          <span class="card-badge">Web Design</span>
-          <span class="card-arrow-badge">↗</span>
         </div>
         <div class="card-body">
           <div class="card-row-top">
             <span class="card-name">Menndel &amp; Melo</span>
-            <span class="card-yr">2025</span>
+            <span class="card-yr">Web Design · 2025</span>
           </div>
           <p class="card-desc" data-i18n="pc.3">Site institucional para escritório de advocacia com foco em autoridade e conversão</p>
           <div class="card-footer-row">
@@ -590,29 +591,29 @@ section{position:relative;padding:140px 0}
       </a>
 
     </div>
+      <div class="bh-nav"><button type="button" class="bh-arrow" data-dir="-1" aria-label="Projetos anteriores">←</button><button type="button" class="bh-arrow" data-dir="1" aria-label="Próximos projetos">→</button></div>
+    </div>
 
     <!-- FILTER -->
     <div class="filter-bar r">
-      <button class="filter-btn on" data-filter="all"><span data-i18n="pc.all">Todos</span> <span class="filter-count">16</span></button>
-      <button class="filter-btn" data-filter="web">Web Design <span class="filter-count">9</span></button>
-      <button class="filter-btn" data-filter="branding">Branding <span class="filter-count">9</span></button>
-      <button class="filter-btn" data-filter="ecommerce">E-commerce <span class="filter-count">1</span></button>
+      <button class="filter-btn on" data-filter="all"><span data-i18n="pc.all">Todos</span></button>
+      <button class="filter-btn" data-filter="web">Web Design</button>
+      <button class="filter-btn" data-filter="branding">Branding</button>
+      <button class="filter-btn" data-filter="ecommerce">E-commerce</button>
     </div>
 
     <!-- GRID -->
     <div class="proj-grid" id="projGrid">
 
       <!-- 16 TREINO -->
-      <a class="proj-card r destaque" href="/treino" data-cat="web">
+      <a class="proj-card r" href="/treino" data-cat="web">
         <div class="card-img">
           <img src="assets/images/treino-thumb.jpg" alt="Treino" loading="lazy">
-          <span class="card-badge">Web App</span>
-          <span class="card-arrow-badge">↗</span>
         </div>
         <div class="card-body">
           <div class="card-row-top">
             <span class="card-name">Treino</span>
-            <span class="card-yr">2026</span>
+            <span class="card-yr">Web App · 2026</span>
           </div>
           <p class="card-desc" data-i18n="pc.15">App pessoal de treino e alimentação para usar com uma mão, com IA que sugere e código que garante os números</p>
           <div class="card-footer-row">
@@ -626,13 +627,11 @@ section{position:relative;padding:140px 0}
       <a class="proj-card r" href="/drrafael" data-cat="web">
         <div class="card-img">
           <img src="assets/images/drrafael-laptop.jpg" alt="Dr. Rafael Nora Resende" loading="lazy">
-          <span class="card-badge">Web Design</span>
-          <span class="card-arrow-badge">↗</span>
         </div>
         <div class="card-body">
           <div class="card-row-top">
             <span class="card-name">Dr. Rafael Nora Resende</span>
-            <span class="card-yr">2026</span>
+            <span class="card-yr">Web Design · 2026</span>
           </div>
           <p class="card-desc" data-i18n="pc.4">Site institucional para cirurgião do aparelho digestivo, desenvolvido com Claude Code</p>
           <div class="card-footer-row">
@@ -646,13 +645,11 @@ section{position:relative;padding:140px 0}
       <a class="proj-card r" href="/alligators" data-cat="ecommerce web">
         <div class="card-img">
           <img src="https://framerusercontent.com/images/i6tHqOw6mB4vfbIZJWxXqMWFPDQ.png?width=800" alt="Alligators" loading="lazy">
-          <span class="card-badge">E-commerce</span>
-          <span class="card-arrow-badge">↗</span>
         </div>
         <div class="card-body">
           <div class="card-row-top">
             <span class="card-name">Alligators</span>
-            <span class="card-yr">2026</span>
+            <span class="card-yr">E-commerce · 2026</span>
           </div>
           <p class="card-desc" data-i18n="pc.5">Ecommerce completo com foco em performance, UX de compra e identidade visual forte</p>
           <div class="card-footer-row">
@@ -666,13 +663,11 @@ section{position:relative;padding:140px 0}
       <a class="proj-card r" href="/jhs" data-cat="web">
         <div class="card-img">
           <img src="assets/images/laptop_jhs.jpg" alt="JHS Studio" loading="lazy">
-          <span class="card-badge">Web Design</span>
-          <span class="card-arrow-badge">↗</span>
         </div>
         <div class="card-body">
           <div class="card-row-top">
             <span class="card-name">JHS Studio</span>
-            <span class="card-yr">2024</span>
+            <span class="card-yr">Web Design · 2024</span>
           </div>
           <p class="card-desc" data-i18n="pc.6">Website para estúdio de audiovisual com linguagem visual editorial e experiência imersiva</p>
           <div class="card-footer-row">
@@ -683,16 +678,14 @@ section{position:relative;padding:140px 0}
       </a>
 
       <!-- 05 INSTITUTO OKA -->
-      <a class="proj-card r" href="/oka" data-cat="web branding">
+      <a class="proj-card r" href="/oka" data-cat="web">
         <div class="card-img">
           <img src="https://framerusercontent.com/images/ZpDTH5gU953HOyXIXFwDZi9NJg.png?width=800" alt="Instituto Oka" loading="lazy">
-          <span class="card-badge">Branding + Web</span>
-          <span class="card-arrow-badge">↗</span>
         </div>
         <div class="card-body">
           <div class="card-row-top">
             <span class="card-name">Instituto Oka</span>
-            <span class="card-yr">2025</span>
+            <span class="card-yr">Web Design · 2025</span>
           </div>
           <p class="card-desc" data-i18n="pc.7">Site institucional para instituto de conservação ambiental na Serra da Mantiqueira</p>
           <div class="card-footer-row">
@@ -706,13 +699,11 @@ section{position:relative;padding:140px 0}
       <a class="proj-card r" href="/blended" data-cat="branding">
         <div class="card-img">
           <img src="assets/images/blended-cover.jpg" alt="Blended" loading="lazy">
-          <span class="card-badge" data-i18n="pc.id">Identidade Visual</span>
-          <span class="card-arrow-badge">↗</span>
         </div>
         <div class="card-body">
           <div class="card-row-top">
             <span class="card-name">Blended</span>
-            <span class="card-yr">2026</span>
+            <span class="card-yr"><span data-i18n="pc.id">Identidade Visual</span> · 2026</span>
           </div>
           <p class="card-desc" data-i18n="pc.8">Identidade visual para assessoria de marketing, do conceito à papelaria</p>
           <div class="card-footer-row">
@@ -726,13 +717,11 @@ section{position:relative;padding:140px 0}
       <a class="proj-card r" href="/alphavalle" data-cat="branding">
         <div class="card-img">
           <img src="assets/images/alphavalle-cover.jpg" alt="Alpha Valle" loading="lazy">
-          <span class="card-badge" data-i18n="pc.id">Identidade Visual</span>
-          <span class="card-arrow-badge">↗</span>
         </div>
         <div class="card-body">
           <div class="card-row-top">
             <span class="card-name">Alpha Valle</span>
-            <span class="card-yr">2025</span>
+            <span class="card-yr"><span data-i18n="pc.id">Identidade Visual</span> · 2025</span>
           </div>
           <p class="card-desc" data-i18n="pc.9">Identidade visual para empreendimentos imobiliários no Vale do Paraíba</p>
           <div class="card-footer-row">
@@ -746,13 +735,11 @@ section{position:relative;padding:140px 0}
       <a class="proj-card r" href="/amandamarsico" data-cat="branding">
         <div class="card-img">
           <img src="assets/images/amandamarsico-cover.jpg" alt="Drª Amanda Mársico" loading="lazy">
-          <span class="card-badge" data-i18n="pc.id">Identidade Visual</span>
-          <span class="card-arrow-badge">↗</span>
         </div>
         <div class="card-body">
           <div class="card-row-top">
             <span class="card-name">Amanda Mársico</span>
-            <span class="card-yr">2025</span>
+            <span class="card-yr"><span data-i18n="pc.id">Identidade Visual</span> · 2025</span>
           </div>
           <p class="card-desc" data-i18n="pc.10">Identidade visual para cirurgiã-dentista, sofisticada e acolhedora</p>
           <div class="card-footer-row">
@@ -766,13 +753,11 @@ section{position:relative;padding:140px 0}
       <a class="proj-card r" href="/raphaelrio" data-cat="branding">
         <div class="card-img">
           <img src="assets/images/raphaelrio-cover.jpg" alt="Rio Advocacia" loading="lazy">
-          <span class="card-badge" data-i18n="pc.id">Identidade Visual</span>
-          <span class="card-arrow-badge">↗</span>
         </div>
         <div class="card-body">
           <div class="card-row-top">
             <span class="card-name">Rio Advocacia</span>
-            <span class="card-yr">2024</span>
+            <span class="card-yr"><span data-i18n="pc.id">Identidade Visual</span> · 2024</span>
           </div>
           <p class="card-desc" data-i18n="pc.11">Identidade visual para advogado especializado em Direito Cível</p>
           <div class="card-footer-row">
@@ -786,13 +771,11 @@ section{position:relative;padding:140px 0}
       <a class="proj-card r" href="/barbosa" data-cat="branding">
         <div class="card-img">
           <img src="assets/images/barbosa-cover.jpg" alt="Barbosa Advogados" loading="lazy">
-          <span class="card-badge" data-i18n="pc.id">Identidade Visual</span>
-          <span class="card-arrow-badge">↗</span>
         </div>
         <div class="card-body">
           <div class="card-row-top">
             <span class="card-name">Barbosa Advogados</span>
-            <span class="card-yr">2024</span>
+            <span class="card-yr"><span data-i18n="pc.id">Identidade Visual</span> · 2024</span>
           </div>
           <p class="card-desc" data-i18n="pc.12">Atualização de identidade visual para escritório de advocacia</p>
           <div class="card-footer-row">
@@ -806,13 +789,11 @@ section{position:relative;padding:140px 0}
       <a class="proj-card r" href="/fireart" data-cat="branding">
         <div class="card-img">
           <img src="assets/images/fireart-cover.jpg" alt="Fire Art Galeria" loading="lazy">
-          <span class="card-badge" data-i18n="pc.id">Identidade Visual</span>
-          <span class="card-arrow-badge">↗</span>
         </div>
         <div class="card-body">
           <div class="card-row-top">
             <span class="card-name">Fire Art</span>
-            <span class="card-yr">2026</span>
+            <span class="card-yr"><span data-i18n="pc.id">Identidade Visual</span> · 2026</span>
           </div>
           <p class="card-desc" data-i18n="pc.13">Identidade visual para galeria de arte online, minimalista e fluida</p>
           <div class="card-footer-row">
@@ -826,13 +807,11 @@ section{position:relative;padding:140px 0}
       <a class="proj-card r" href="/agroribeiro-marca" data-cat="branding">
         <div class="card-img">
           <img src="assets/images/agroribeiro2-cover2.jpg" alt="Agro Ribeiro: Identidade Visual" loading="lazy">
-          <span class="card-badge" data-i18n="pc.id">Identidade Visual</span>
-          <span class="card-arrow-badge">↗</span>
         </div>
         <div class="card-body">
           <div class="card-row-top">
             <span class="card-name">Agro Ribeiro</span>
-            <span class="card-yr">2026</span>
+            <span class="card-yr"><span data-i18n="pc.id">Identidade Visual</span> · 2026</span>
           </div>
           <p class="card-desc" data-i18n="pc.14">Identidade visual premium para corretora de fazendas de alto padrão</p>
           <div class="card-footer-row">
@@ -1048,7 +1027,7 @@ document.querySelectorAll('.r, .stats').forEach(el=>io.observe(el));
 
 // Portfolio grid filter
 const filterBtns = document.querySelectorAll('.filter-btn');
-const allCards = document.querySelectorAll('.proj-card');
+const allCards = document.querySelectorAll('#projGrid .proj-card');
 filterBtns.forEach(btn=>{
   btn.addEventListener('click',()=>{
     filterBtns.forEach(b=>b.classList.remove('on'));
@@ -1058,6 +1037,9 @@ filterBtns.forEach(btn=>{
       const cats = card.dataset.cat || '';
       card.classList.toggle('hidden', !(f==='all' || cats.includes(f)));
     });
+    // mantem a barra de filtros a vista, sem a pagina pular para a secao seguinte
+    const barra = document.querySelector('.filter-bar').getBoundingClientRect();
+    if (barra.top < 100 || barra.top > innerHeight * .5) window.scrollBy({ top: barra.top - 110, behavior: 'auto' });
   });
 });
 
@@ -1400,7 +1382,7 @@ document.addEventListener('click', e=>{
 });
 
 </script>
-<script src="components/home.js?v=3" defer></script>
+<script src="components/home.js?v=4" defer></script>
 <script src="components/glass.js?v=1" defer></script>
 <script src="components/layout.js?v=17"></script>
 </body>

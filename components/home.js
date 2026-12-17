@@ -63,7 +63,7 @@ document.querySelectorAll('.bh-car').forEach(car => {
     prox.disabled = trilho.scrollLeft > trilho.scrollWidth - trilho.clientWidth - 4;
   };
   car.querySelectorAll('.bh-arrow').forEach(b => b.addEventListener('click', () => {
-    const card = trilho.querySelector('.bh-card');
+    const card = trilho.firstElementChild;
     const passo = card.offsetWidth + parseFloat(getComputedStyle(trilho).columnGap || 0);
     trilho.scrollBy({ left: passo * Number(b.dataset.dir) });
   }));

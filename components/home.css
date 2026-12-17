@@ -55,6 +55,10 @@
 .bh-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;margin:0 -16px;padding:8px 16px 44px;scroll-padding-inline:16px}
 .bh-track::-webkit-scrollbar{display:none}
 .bh-track>.bh-card{flex:0 0 calc((100% - 32px) / 3);scroll-snap-align:start}
+.pf-car{margin-bottom:28px}
+.pf-track>.proj-card{flex:0 0 calc((100% - 16px) / 2);scroll-snap-align:start}
+@media (max-width:600px){.pf-track>.proj-card{flex-basis:84%}}
+#projGrid{overflow-anchor:none}
 .bh-nav{display:flex;justify-content:flex-end;gap:12px;margin-top:-12px}
 .bh-arrow{width:48px;height:48px;border-radius:999px;border:1px solid var(--line-2);background:transparent;color:var(--fg);font-size:18px;cursor:pointer;transition:transform .4s cubic-bezier(.3,1.45,.5,1),opacity .25s,color .25s}
 html:not(.sem-vidro) .bh-arrow{border:0;background:var(--vidro-fundo),var(--vidro-tinta);box-shadow:var(--vidro-aresta),0 8px 20px rgba(0,0,0,.3)}
