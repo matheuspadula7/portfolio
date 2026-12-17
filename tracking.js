@@ -10,8 +10,9 @@
  *                    ou case-<pagina>)
  *      page_path     caminho da página
  *
- * Este arquivo roda ANTES do gtag('config') de cada página (sem defer) de propósito:
- * o flag de tráfego interno precisa existir quando o primeiro page_view é enviado.
+ * 3) Carrega o GA4 e o Clarity depois do load (ou na primeira interação), fora do caminho
+ *    crítico. O <head> de cada página só traz o stub do gtag e este arquivo com defer; o
+ *    gtag('config') é chamado aqui, já com o flag de tráfego interno definido.
  */
 (function () {
   var KEY = 'padula_internal';
@@ -87,4 +88,36 @@
 
   // Exposto para a página /whatsapp, que envia o lead sem um clique real.
   window.padulaSendLead = sendLead;
+
+  // GA4 e Clarity saem do caminho critico de carregamento: entram logo depois do load
+  // ou na primeira interacao (o que vier antes). Os eventos chamados ate la ficam na fila
+  // do dataLayer e do clarity e sao enviados assim que os scripts chegam.
+  var GA_ID = 'G-CSJHZ8GRJ0';
+  var CLARITY_ID = 'yiovw00pqz';
+  var carregado = false;
+  var gatilhos = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
+
+  function carregaTags() {
+    if (carregado) { return; }
+    carregado = true;
+    gatilhos.forEach(function (nome) { window.removeEventListener(nome, carregaTags); });
+
+    window.gtag('js', new Date());
+    window.gtag('config', GA_ID, internal ? { traffic_type: 'internal' } : {});
+    var g = document.createElement('script');
+    g.async = true;
+    g.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(g);
+
+    window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+    var c = document.createElement('script');
+    c.async = true;
+    c.src = 'https://www.clarity.ms/tag/' + CLARITY_ID;
+    document.head.appendChild(c);
+  }
+
+  gatilhos.forEach(function (nome) { window.addEventListener(nome, carregaTags, { passive: true }); });
+  function depoisDoLoad() { setTimeout(carregaTags, 1500); }
+  if (document.readyState === 'complete') { depoisDoLoad(); }
+  else { window.addEventListener('load', depoisDoLoad); }
 })();

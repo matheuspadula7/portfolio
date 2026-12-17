@@ -7,6 +7,20 @@
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
 </IfModule>
 
+# Cache de arquivos estaticos (30 dias). CSS e JS levam ?v=N na URL, entao uma troca de versao
+# chega na hora; imagens trocadas pelo mesmo nome podem demorar ate 30 dias para atualizar.
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType text/css "access plus 30 days"
+  ExpiresByType text/javascript "access plus 30 days"
+  ExpiresByType application/javascript "access plus 30 days"
+</IfModule>
+
 RewriteEngine On
 
 # Pagina removida (410 Gone)

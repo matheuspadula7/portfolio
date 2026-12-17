@@ -13,6 +13,13 @@
     f.href = 'https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@300,400,500,700,800&display=swap';
     document.head.appendChild(f);
   }
+  // JetBrains Mono (rotulos e datas): as paginas de case nao a declaram no <head>.
+  if (!document.querySelector('link[href*="JetBrains"]')) {
+    const m = document.createElement('link');
+    m.rel = 'stylesheet';
+    m.href = 'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap';
+    document.head.appendChild(m);
+  }
   const path = window.location.pathname;
   const isCV = /^\/curriculo(\.html)?\/?$/.test(path);
   const isMainHome = ['/', '/index.html', ''].some(p => path === p) || path.endsWith('/index.html');
@@ -44,7 +51,7 @@
   const navHTML = `
 <nav class="nav" id="nav">
   <div class="container row">
-    <a href="${logoHref}" class="logo"><img src="/assets/logo.png" alt="Padula" style="height:28px;display:block;"></a>
+    <a href="${logoHref}" class="logo"><img src="/assets/logo.png" alt="Padula" width="104" height="28" style="height:28px;width:auto;display:block;"></a>
     <div class="nav-links" id="nav-menu">
       <a href="${base}#portfolio" data-i18n="nav.portfolio">Portfolio</a>
       ${servicos}

@@ -35,7 +35,7 @@
     });
     if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { visivel = e[0].isIntersecting; }).observe(tira);
     addEventListener('resize', mede);
-    mede(); desenha(); requestAnimationFrame(laco);
+    mede(); desenha(); tira.classList.add('on'); requestAnimationFrame(laco);
   }
 
   function pronto() {

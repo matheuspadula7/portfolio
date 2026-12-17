@@ -305,22 +305,8 @@ function head({ lang, title, desc, canonical, alternates, ogImage, ogType, extra
   return `<!doctype html>
 <html lang="${t.htmlLang}">
 <head>
-<script src="/tracking.js"></script>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-CSJHZ8GRJ0"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-CSJHZ8GRJ0', window.padulaInternal ? { traffic_type: 'internal' } : {});
-</script>
-<script type="text/javascript">
-    (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "yiovw00pqz");
-</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}</script>
+<script src="/tracking.js?v=2" defer></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
@@ -346,7 +332,7 @@ ${extra}<link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@300,400,500,700,800&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/components/layout.css?v=9">
+<link rel="stylesheet" href="/components/layout.css?v=10">
 <link rel="stylesheet" href="/components/blog.css?v=6">
 <script async src="https://stats.matheuspadula.com.br/script.js" data-website-id="8c8a8c97-6407-4df7-857e-8631dd3a3922" data-exclude-hash="true" data-domains="matheuspadula.com.br,www.matheuspadula.com.br"></script>
 <link rel="stylesheet" href="/components/glass.css?v=5">
@@ -357,7 +343,7 @@ ${extra}<link rel="icon" type="image/png" href="/assets/favicon.png">
 function tail(lang, altMap) {
   return `<div id="footer-root"></div>
 <script>window.__BLOG = ${JSON.stringify({ lang, alt: altMap })};</script>
-<script src="/components/layout.js?v=14"></script>
+<script src="/components/layout.js?v=16"></script>
 <script src="/components/blog.js?v=1"></script>
 </body>
 </html>

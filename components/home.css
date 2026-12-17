@@ -1,8 +1,11 @@
 /* Home: hero com faixa de projetos em curva e lista de servicos. */
 
-.hf{position:relative;height:100svh;min-height:640px;overflow:hidden;background:#0a0a0a}
+.hf{position:relative;height:100svh;min-height:640px;overflow:hidden;background:#0a0a0a;--cw:min(calc(max(100svh,640px) * .6071),620px,72vw)}
 .hf-tira{position:absolute;inset:76px 0 22% 0;z-index:1}
-.hf-tira a{position:absolute;left:0;top:50%;display:block;border-radius:22px;overflow:hidden;will-change:transform;backface-visibility:hidden}
+/* tamanho e posicao iniciais no CSS (mesma conta do home.js): o cartao central ja nasce no lugar e nada pula quando o script chega */
+.hf-tira a{position:absolute;left:0;top:50%;display:block;width:var(--cw);height:calc(var(--cw) * 1.12);border-radius:22px;overflow:hidden;will-change:transform;backface-visibility:hidden;opacity:0;transition:opacity .6s}
+.hf-tira a:first-child{opacity:1;transform:translate(calc(50vw - var(--cw) / 2),-50%) scale(.9)}
+.hf-tira.on a{opacity:1}
 .hf-tira img{width:100%;height:100%;object-fit:cover}
 .hf-nome{position:absolute;left:16px;top:16px;padding:8px 14px;border-radius:999px;font-size:13px;background:rgba(10,10,10,.6);opacity:0;transform:translateY(-6px);transition:opacity .3s,transform .4s cubic-bezier(.3,1.45,.5,1)}
 .hf-tira a:hover .hf-nome,.hf-tira a:focus-visible .hf-nome{opacity:1;transform:none}
