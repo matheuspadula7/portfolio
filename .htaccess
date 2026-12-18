@@ -31,6 +31,10 @@ RewriteRule ^essentia/?$ - [G,L]
 RewriteCond %{REQUEST_URI} !^/\.well-known/
 RewriteRule (^|/)\. - [F,L]
 
+# O curriculo mudou para o subdominio. Os PDFs ja enviados apontam para /curriculo.
+# 302 (temporario) para poder desfazer.
+RewriteRule ^curriculo(\.html)?/?$ https://curriculo.matheuspadula.com.br/ [R=302,L]
+
 # /clientes agora e a home
 RewriteRule ^clientes/?$ / [R=301,L]
 

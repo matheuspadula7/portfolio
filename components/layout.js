@@ -61,7 +61,7 @@
       <a href="/blog/" data-blog-link data-i18n="nav.blog">Blog</a>
       ${fromCV
         ? '<a href="/" data-i18n="nav.forclients">Para clientes</a>'
-        : '<a href="/curriculo" data-i18n="nav.resume">Currículo</a>'}
+        : '<a href="https://curriculo.matheuspadula.com.br/" data-i18n="nav.resume">Currículo</a>'}
       <a href="https://wa.me/5512974054956" target="_blank" rel="noopener noreferrer" class="nav-cta-m"><span data-i18n="nav.cta">Falar comigo</span> <span class="arrow">↗</span></a>
     </div>
     <div class="nav-right">
