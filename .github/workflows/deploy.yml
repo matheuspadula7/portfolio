@@ -81,4 +81,5 @@ jobs:
             package-lock.json
             idv/**
             Claude outputs/**
+            subdominio-curriculo/**
             **/node_modules/**

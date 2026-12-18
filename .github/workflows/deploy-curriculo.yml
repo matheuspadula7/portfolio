@@ -1,0 +1,53 @@
+name: Deploy do subdominio de curriculo (FTP)
+
+# Publica subdominio-curriculo/publico em curriculo.matheuspadula.com.br a cada push na main.
+# Segredos (Settings > Secrets and variables > Actions):
+#   FTP_CURRICULO_USERNAME  usuario FTP do site curriculo.matheuspadula.com.br
+#   FTP_CURRICULO_PASSWORD  senha dessa conta
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'subdominio-curriculo/publico/**'
+      - '.github/workflows/deploy-curriculo.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-curriculo
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verificar segredos
+        id: secrets
+        env:
+          FTP_USERNAME: ${{ secrets.FTP_CURRICULO_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_CURRICULO_PASSWORD }}
+        run: |
+          if [ -z "$FTP_USERNAME" ] || [ -z "$FTP_PASSWORD" ]; then
+            echo "::warning::Segredos FTP_CURRICULO_USERNAME e FTP_CURRICULO_PASSWORD ainda nao configurados. Deploy pulado."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Apontar nome do certificado para o IP do servidor
+        if: steps.secrets.outputs.ready == 'true'
+        run: echo "77.37.127.224 deploy.hstgr.io" | sudo tee -a /etc/hosts
+
+      - name: Enviar por FTP
+        if: steps.secrets.outputs.ready == 'true'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: deploy.hstgr.io
+          username: ${{ secrets.FTP_CURRICULO_USERNAME }}
+          password: ${{ secrets.FTP_CURRICULO_PASSWORD }}
+          protocol: ftps
+          local-dir: subdominio-curriculo/publico/
+          server-dir: ${{ vars.FTP_CURRICULO_DIR || './' }}
