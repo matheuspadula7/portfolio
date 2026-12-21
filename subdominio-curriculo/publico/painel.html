@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}</script>
+<script src="https://matheuspadula.com.br/tracking.js?v=2" defer></script>
+<link rel="canonical" href="https://curriculo.matheuspadula.com.br/painel">
+<link rel="alternate" hreflang="pt-BR" href="https://curriculo.matheuspadula.com.br/painel">
+<link rel="alternate" hreflang="en" href="https://curriculo.matheuspadula.com.br/en/painel">
+<link rel="alternate" hreflang="x-default" href="https://curriculo.matheuspadula.com.br/painel">
+<title>Painel | Matheus Padula</title>
+<meta name="description" content="Gerenciador de tarefas pessoal que concebi, desenhei e desenvolvi, com quadro Kanban, lembretes e sincronização com o Google Agenda.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Matheus Padula">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://curriculo.matheuspadula.com.br/painel.html">
+<meta property="og:title" content="Painel | Matheus Padula">
+<meta property="og:description" content="Gerenciador de tarefas pessoal que concebi, desenhei e desenvolvi, com quadro Kanban, lembretes e sincronização com o Google Agenda.">
+<meta property="og:image" content="https://curriculo.matheuspadula.com.br/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="img/a-favicon.png">
+<style>*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#F7F6F1;--sup:#FFFFFF;--elev:#EEECE4;--fg:#141412;--dim:#4a4a44;--mute:#66665e;--line:#dedbd0;--ouro:#EBBE38;--destaque:#7a5b00;--ease:cubic-bezier(.16,1,.3,1)}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:16px/1.65 Inter,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+.c{max-width:1360px;margin:0 auto;padding-left:32px;padding-right:32px}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--destaque);outline-offset:4px}
+h1,h2,h3{font-family:'Cabinet Grotesk',sans-serif;text-wrap:balance}
+h1{font-weight:400;font-size:clamp(42px,5.4vw,76px);line-height:1.02;letter-spacing:-.028em}
+h1 em{font-style:normal;color:var(--destaque)}
+h2{font-weight:500;font-size:clamp(32px,4.2vw,52px);line-height:1.08;letter-spacing:-.025em}
+h2 em{font-style:italic;font-weight:400;color:var(--destaque)}
+h3{font-weight:500;font-size:clamp(26px,2.6vw,36px);line-height:1.12;letter-spacing:-.015em}
+p{text-wrap:pretty}
+.mono{font:400 12px/1.5 'JetBrains Mono',monospace;color:var(--mute);letter-spacing:.02em}
+.dim{color:var(--dim)}
+.barra{position:sticky;top:16px;z-index:5;margin:16px auto 0;max-width:1296px;width:calc(100% - 32px);display:flex;justify-content:space-between;align-items:center;gap:16px;padding:10px 10px 10px 14px;border-radius:999px;background:rgba(255,255,255,.72);backdrop-filter:blur(14px) saturate(1.6);box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(20,20,18,.06),0 12px 30px -14px rgba(60,50,20,.25)}
+.marca{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:500;white-space:nowrap}
+.marca img{width:36px;height:36px;border-radius:50%}
+.barra nav{display:flex;align-items:center;gap:24px;font-size:14px;color:var(--dim)}
+.barra nav a{text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;text-decoration:none;font-weight:500;font-size:15px;background:var(--sup);box-shadow:inset 0 0 0 1px var(--line);transition:transform .3s var(--ease)}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(0) scale(.98)}
+.btn.ouro{background:linear-gradient(135deg,#f6d878,#ebbe38 48%,#d9a822);color:#0a0a0a;box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 14px 30px -14px rgba(150,110,0,.55)}
+.barra .btn{min-height:40px;padding:0 18px;font-size:14px;color:#0a0a0a}
+.abre{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:center;padding-top:72px;padding-bottom:96px}
+.abre .lead{font-size:18px;color:var(--dim);max-width:46ch;margin-top:28px}
+.acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+section{padding-top:96px;padding-bottom:96px}
+.cab{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:end;margin-bottom:64px}
+.cab p{color:var(--dim);max-width:52ch}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tags span{padding:5px 12px;border-radius:999px;background:var(--sup);box-shadow:inset 0 0 0 1px var(--line);font:400 12px 'JetBrains Mono',monospace;color:var(--dim)}
+.cx{background:var(--sup);border-radius:24px;padding:32px;box-shadow:0 0 0 1px rgba(20,20,18,.05),0 18px 40px -30px rgba(60,50,20,.35)}
+.cx .mono{display:block;margin-bottom:20px}
+.linha{display:grid;grid-template-columns:220px 1fr;gap:32px;padding:28px 0;border-top:1px solid var(--line)}
+.linha p{color:var(--dim);max-width:70ch}
+.linha b{font-weight:500;color:var(--fg)}
+blockquote p{font-size:17px;color:var(--dim)}
+blockquote footer{margin-top:20px;font-weight:500}
+blockquote footer span{display:block}
+.fim{display:grid;grid-template-columns:7fr 5fr;gap:48px;align-items:end;border-top:1px solid var(--line);padding-top:96px;padding-bottom:64px}
+.rodape{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;color:var(--mute);padding-bottom:40px}
+.caso-topo{padding-top:80px;padding-bottom:48px;display:grid;grid-template-columns:8fr 4fr;gap:48px;align-items:end}
+.ficha div{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.capa{width:100%;border-radius:28px;background:var(--elev)}
+.bloco{display:grid;grid-template-columns:4fr 8fr;gap:48px;padding-top:80px;padding-bottom:0}
+.bloco .texto p{color:var(--dim);margin-bottom:18px;max-width:66ch;font-size:17px}
+.galeria{display:grid;grid-template-columns:repeat(12,1fr);gap:20px;padding-top:64px;align-items:start}
+.galeria figure{grid-column:span 6}
+.galeria figure.tudo{grid-column:1/-1}
+.galeria img{width:100%;border-radius:22px;background:var(--elev)}
+figcaption{margin-top:10px}
+.prox{display:block;margin-top:96px;padding:64px 0;border-top:1px solid var(--line);text-decoration:none}
+.sobe{opacity:0;transform:translateY(28px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.sobe.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.sobe{opacity:1;transform:none}}
+@media(max-width:900px){
+.abre,.cab,.proj,.proj:nth-of-type(even),.deps,.fim,.caso-topo,.bloco,.linha{grid-template-columns:1fr}
+.galeria figure{grid-column:1/-1}
+.linha{gap:8px}
+}
+@media(max-width:760px){.c{padding-left:20px;padding-right:20px}section{padding-top:56px;padding-bottom:56px}.abre{padding-top:48px;padding-bottom:40px}.barra nav a:not(.btn){display:none}.cab{margin-bottom:36px}.fim{padding-top:56px}.bloco{gap:16px;padding-top:56px}.cx{padding:24px}}
+
+/* rodada 2 */
+.abre2{padding-top:72px;padding-bottom:56px;display:grid;grid-template-columns:8fr 4fr;gap:48px;align-items:end}
+.abre2 h1{font-size:clamp(52px,8.4vw,128px);line-height:.95;letter-spacing:-.04em}
+.abre2 p{font-size:18px;color:var(--dim)}
+.abre2 .acoes{margin-top:24px}
+.quem{display:flex;gap:14px;align-items:center;margin-bottom:24px}
+.quem img{width:56px;height:56px;border-radius:50%;object-fit:cover}
+.quem b{display:block;font-weight:500}
+.capa2{position:relative;aspect-ratio:16/11;border-radius:28px;overflow:hidden;background:var(--c,#141412)}
+.capa2 .janela{position:absolute;left:7%;top:12%;width:78%;border-radius:14px;overflow:hidden;box-shadow:0 40px 70px -30px rgba(0,0,0,.6);background:#fff}
+.capa2 .janela::before{content:'';display:block;height:22px;background:#ecebe6 radial-gradient(circle,#bdbab0 4px,transparent 5px) 6px 50%/16px 16px no-repeat}
+.capa2 .fone{position:absolute;right:6%;bottom:-6%;width:22%;border-radius:24px;border:6px solid #141412;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.capa2 img{width:100%;display:block;transition:transform .9s var(--ease)}
+.capa2.cheia>img{height:100%;object-fit:cover}
+a:hover>.capa2 .janela,a:hover>.capa2 .fone{transform:translateY(-8px)}
+.capa2 .janela,.capa2 .fone{transition:transform .7s var(--ease)}
+.grade{display:grid;grid-template-columns:repeat(12,1fr);gap:56px 24px}
+.item{grid-column:span 6;text-decoration:none;display:block}
+.item.maior{grid-column:1/-1}
+.item.maior .capa2{aspect-ratio:21/10}
+.item .leg{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;margin-top:20px}
+.item h3{margin-bottom:6px}
+.item p{color:var(--dim);max-width:52ch}
+.seta{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--sup);box-shadow:inset 0 0 0 1px var(--line);transition:background .3s}
+.item:hover .seta{background:var(--ouro)}
+.sobre{display:grid;grid-template-columns:5fr 7fr;gap:64px;align-items:center}
+.sobre>img{width:100%;border-radius:28px;background:var(--elev)}
+.sobre p{color:var(--dim);font-size:18px;margin-top:20px;max-width:60ch}
+@media(max-width:900px){.abre2,.sobre{grid-template-columns:1fr}.item{grid-column:1/-1}.item.maior .capa2{aspect-ratio:16/11}.passos{grid-template-columns:1fr}.passos .cx{transform:none!important}.telas-app{grid-template-columns:1fr}}
+
+/* rodada 3 */
+@view-transition{navigation:auto}
+.progresso{position:fixed;top:0;left:0;right:0;height:3px;background:var(--ouro);transform-origin:left;transform:scaleX(0);z-index:9}
+.marca img{width:32px;height:32px;border-radius:0}
+.idioma{font:500 12px "JetBrains Mono",monospace;padding:6px 10px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line)}
+.abre2{align-items:end}
+.abre2 h1{font-size:clamp(48px,7.2vw,112px)}
+.abre2 p b{color:var(--fg);font-weight:500}
+.mural{overflow:hidden;padding:8px 0 24px;display:grid;gap:20px}
+.fileira{display:flex;gap:20px;width:max-content;will-change:transform}
+.fileira img{height:300px;width:auto;border-radius:22px;box-shadow:0 0 0 1px rgba(20,20,18,.08),0 24px 40px -28px rgba(60,50,20,.5)}
+.capa2 .janela{transform:translate(calc(var(--x,0)*-14px),calc(var(--y,0)*-12px))}
+.capa2 .fone{transform:translate(calc(var(--x,0)*26px),calc(var(--y,0)*20px))}
+.capa2 .janela,.capa2 .fone{transition:transform .5s var(--ease)}
+.btn{transition:translate .3s var(--ease),transform .3s var(--ease)}
+.solta{padding-left:0;padding-right:0}
+.solta>.c.cab{margin-bottom:40px}
+.arrasta{display:flex;gap:20px;overflow-x:auto;scroll-padding-inline:max(32px,calc((100vw - 1296px)/2));padding:4px max(32px,calc((100vw - 1296px)/2)) 24px;cursor:grab;scrollbar-width:none;scroll-snap-type:x mandatory}
+.arrasta::-webkit-scrollbar{display:none}
+.arrasta.puxando{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.arrasta>*{flex:none;scroll-snap-align:start}
+.pecas img{width:280px;aspect-ratio:4/5;object-fit:cover;border-radius:22px}
+.deps blockquote{width:min(420px,82vw);display:flex;flex-direction:column;justify-content:space-between}
+.deps p{color:var(--dim)}
+.controles{display:flex;align-items:center;justify-content:flex-end;gap:16px;flex-wrap:wrap}
+.controles .btn{width:48px;padding:0;border:0;cursor:pointer;font-size:18px}
+.amplia{cursor:zoom-in}
+.lente{margin:auto;border:0;border-radius:24px;padding:12px;background:var(--bg);max-width:min(94vw,1200px)}
+.lente::backdrop{background:rgba(20,20,18,.7);backdrop-filter:blur(6px)}
+.lente img{max-height:80vh;width:auto;margin:auto;border-radius:14px}
+.lente form{display:flex;justify-content:center;margin-top:12px}
+.lente .btn{border:0;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.painel{animation:none}.mural{overflow-x:auto}}
+@media(max-width:900px){.painel{grid-template-columns:1fr;gap:20px;padding:28px}.painel .exemplo{border-left:0;border-top:1px solid var(--line);padding:20px 0 0}.controles{justify-content:flex-start}}
+@media(max-width:760px){.barra nav{gap:8px}.barra nav a.some{display:none}.marca{font-size:14px;gap:8px}.fileira img{height:200px}.etapas{grid-template-columns:repeat(2,1fr)}.etapas button{font-size:18px;min-height:56px;gap:10px}.pecas img{width:220px}.arrasta{padding-left:20px;padding-right:20px;scroll-padding-inline:20px}}
+
+.cenas{padding-top:112px}
+.cenas>h2{margin-bottom:48px}
+.cena{display:grid;grid-template-columns:8fr 4fr;gap:48px;align-items:center;margin-bottom:72px}
+.cena>img{width:100%;border-radius:22px;background:var(--elev);box-shadow:0 0 0 1px rgba(20,20,18,.08),0 30px 50px -36px rgba(60,50,20,.5)}
+.cena h3{font-size:clamp(22px,2.2vw,28px);margin-bottom:12px}
+.cena p{color:var(--dim);font-size:17px}
+.cena:nth-of-type(even){grid-template-columns:4fr 8fr}
+.cena:nth-of-type(even)>img{order:2}
+@media(max-width:900px){.cena,.cena:nth-of-type(even){grid-template-columns:1fr;gap:18px;margin-bottom:48px}.cena:nth-of-type(even)>img{order:0}.cenas{padding-top:64px}}
+/* rodada 4 */
+.abre2{padding-top:144px;padding-bottom:128px}
+.status{display:block;margin-top:20px;font-size:14px;color:var(--mute)}
+.barra,.marca,.barra nav a{transition:background-color .35s var(--ease),color .35s var(--ease),box-shadow .35s var(--ease)}
+.barra.rolou{background:rgba(20,20,18,.94);color:#F7F6F1;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 0 1px rgba(20,20,18,.2),0 16px 34px -16px rgba(20,20,18,.55)}
+.barra.rolou nav a:not(.btn){color:#dedbd0}
+.barra.rolou nav a:not(.btn):hover{color:#fff}
+.barra.rolou .idioma{box-shadow:inset 0 0 0 1px rgba(255,255,255,.45)}
+.barra.rolou a:focus-visible{outline-color:var(--ouro)}
+@media(prefers-reduced-motion:reduce){.barra,.marca,.barra nav a{transition:none}}
+@media(max-width:900px){.abre2{padding-top:88px;padding-bottom:80px}}
+.barra{background:rgba(255,255,255,.92)}
+.barra nav{color:#2f2f2a}
+
+/* rodada 5 */
+.marca span{font:700 20px/1 'Cabinet Grotesk',sans-serif;letter-spacing:-.01em}
+.barra{transition:max-width .45s var(--ease),width .45s var(--ease),padding .45s var(--ease),background-color .35s,color .35s,box-shadow .35s}
+.marca img,.barra .btn,.barra nav,.marca span{transition:all .45s var(--ease)}
+.barra.rolou{max-width:880px;padding:6px 6px 6px 12px}
+.barra.rolou .marca img{width:28px;height:28px}
+.barra.rolou .marca span{font-size:18px}
+.barra.rolou nav{gap:18px}
+.barra.rolou .btn{min-height:36px;padding:0 16px;font-size:13px}
+.hab{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.hab .larga{grid-column:1/-1}
+.hab h3{font-size:24px;margin-bottom:16px}
+.hab p{color:var(--dim);margin-bottom:18px;max-width:60ch}
+.hab .larga{box-shadow:inset 0 0 0 2px var(--ouro),0 24px 50px -36px rgba(60,50,20,.45)}
+@media(max-width:760px){.hab{grid-template-columns:1fr}.marca span,.barra.rolou .marca span{font-size:17px}.barra.rolou{width:calc(100% - 44px)}.barra.rolou nav{gap:8px}}
+@media(prefers-reduced-motion:reduce){.barra,.marca img,.barra .btn,.barra nav,.marca span{transition:none}}
+.abre2 h1 em{display:block}
+@media(max-width:760px){.barra nav a.idioma{display:inline-block}.barra .btn{padding:0 14px;white-space:nowrap}}
+
+/* rodada 6 */
+.barra{padding:16px 18px 16px 24px}
+.barra.rolou{max-width:980px;padding:12px 14px 12px 20px}
+.barra.rolou .marca img{width:30px;height:30px}
+.barra.rolou .btn{min-height:40px;padding:0 18px;font-size:14px}
+.barra nav .links{display:flex;gap:24px}
+.barra.rolou nav .links{gap:20px}
+.menu{display:none}
+.processo{display:grid;grid-template-columns:4fr 8fr;gap:64px;align-items:start}
+.proc-titulo{position:sticky;top:120px}
+.proc-titulo p{color:var(--dim);font-size:18px;margin-top:18px}
+.fluxo{list-style:none;padding:0;margin:0;position:relative;display:grid;gap:24px}
+.fluxo::before,.fluxo::after{content:"";position:absolute;left:23px;top:24px;bottom:24px;width:2px;background:var(--line)}
+.fluxo::after{background:var(--ouro);transform-origin:top;transform:scaleY(var(--p,0))}
+.fluxo li{display:grid;grid-template-columns:48px 1fr;gap:24px;align-items:start}
+.num{position:relative;z-index:1;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font:700 20px 'Cabinet Grotesk',sans-serif;background:var(--bg);box-shadow:inset 0 0 0 2px var(--line)}
+.fluxo li.on .num{background:var(--ouro);box-shadow:none}
+.fluxo h3{font-size:28px;margin-bottom:10px}
+.fluxo .oque{font-size:18px}
+.fluxo .exemplo{margin-top:18px;padding-top:18px;border-top:1px solid var(--line);color:var(--dim)}
+.fluxo .exemplo span{display:block;margin-bottom:6px}
+.tit{margin-bottom:48px}
+.tit p{font-size:clamp(20px,2.2vw,28px);line-height:1.35;color:var(--dim);margin-top:14px;max-width:34ch}
+.sub{font-size:clamp(28px,3vw,40px);margin:72px 0 24px}
+.formacao{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.formacao h4{font:500 24px/1.2 'Cabinet Grotesk',sans-serif;margin:0 0 8px}
+.formacao p{color:var(--dim)}
+.formacao .destaque{box-shadow:inset 0 0 0 2px var(--ouro),0 24px 50px -36px rgba(60,50,20,.45)}
+.formacao .destaque h4{font-size:clamp(26px,2.6vw,34px);margin-top:12px}
+.formacao ul{list-style:none;padding:0;margin:8px 0 0}
+.formacao li{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;padding:12px 0;border-top:1px solid var(--line);color:var(--dim)}
+.formacao li b{color:var(--fg);font-weight:500}
+.formacao li .mono{margin-left:auto}
+.controles-txt{display:flex;flex-direction:column;align-items:flex-end;gap:14px}
+.controles .conta{min-width:52px;text-align:center}
+@media(max-width:900px){.processo{grid-template-columns:1fr;gap:32px}.proc-titulo{position:static}.formacao{grid-template-columns:1fr}.controles-txt{align-items:flex-start}}
+@media(max-width:760px){
+.barra,.barra.rolou{padding:10px 10px 10px 16px;border-radius:999px}
+.barra nav .links{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;flex-direction:column;gap:0;padding:10px;border-radius:24px;background:#fff;box-shadow:0 0 0 1px rgba(20,20,18,.08),0 24px 40px -20px rgba(20,20,18,.35)}
+.barra.rolou nav .links{background:#141412}
+.barra.aberta nav .links{display:flex}
+.barra nav .links a,.barra nav .links a.some{display:block;padding:14px 16px;font-size:17px}
+.barra .menu{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;width:40px;height:40px;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer;box-shadow:inset 0 0 0 1px var(--line)}
+.barra.rolou .menu{box-shadow:inset 0 0 0 1px rgba(255,255,255,.45)}
+.menu span{width:16px;height:2px;border-radius:2px;background:currentColor;transition:transform .3s var(--ease),opacity .2s}
+.barra.aberta .menu span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.barra.aberta .menu span:nth-child(2){opacity:0}
+.barra.aberta .menu span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.barra .btn{font-size:12.5px!important;padding:0 12px!important}
+.marca span,.barra.rolou .marca span{font-size:16px}
+.fluxo li{grid-template-columns:36px 1fr;gap:14px}.num{width:36px;height:36px;font-size:16px}.fluxo::before,.fluxo::after{left:17px}
+}
+.links .contato{display:none}
+@media(max-width:760px){.barra nav>.btn{display:none}.links .contato{display:block}.barra nav .links a.contato{color:#7a5b00;font-weight:500}.barra.rolou nav .links a.contato{color:var(--ouro)}.barra,.barra.rolou{padding-top:12px;padding-bottom:12px}.marca span,.barra.rolou .marca span{font-size:18px}}
+.barra.rolou .menu{color:#F7F6F1}
+.barra.rolou .btn.ouro{box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 8px 18px -10px rgba(0,0,0,.7)}
+
+/* rodada 7 */
+.arrasta{padding:4px 0 28px;scroll-snap-type:none;scroll-padding:0}
+.controles .pausa{font-size:12px}
+.zap{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:6;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#167a42;color:#fff;box-shadow:0 0 0 2px #fff,0 12px 26px -10px rgba(0,0,0,.5);transition:transform .3s var(--ease)}
+.zap:hover{transform:translateY(-3px)}
+.zap svg{width:30px;height:30px}
+.rodape{padding-bottom:96px}
+@media(min-width:901px){
+.fluxo{display:block}
+.fluxo::before,.fluxo::after{display:none}
+.fluxo li{position:sticky;top:calc(120px + var(--i)*22px);display:block;margin-bottom:calc((3 - var(--i))*22px + 56px)}
+.fluxo li:last-child{margin-bottom:0}
+.fluxo .cx{min-height:300px;padding:36px 36px 36px 112px;box-shadow:0 0 0 1px rgba(20,20,18,.08),0 -14px 34px -22px rgba(20,20,18,.45)}
+.fluxo .num{position:absolute;left:36px;top:32px}
+}
+@media(min-width:901px){.fluxo::after{display:block;content:"";position:static;width:auto;height:56px;background:none;transform:none}}
+
+/* rodada 8 */
+.abre2 h1{font-size:clamp(40px,4.9vw,72px);line-height:1.06;letter-spacing:-.03em}
+.abre2{align-items:center}
+.zap{width:62px;height:62px;background:#25D366;box-shadow:0 10px 24px -8px rgba(0,0,0,.4)}
+.zap svg{width:36px;height:36px}
+
+/* rodada 9 */
+.caso-topo .lead{margin-top:36px}
+@media(max-width:760px){.caso-topo .lead{margin-top:28px}}
+
+/* rodada 10 */
+.controles-cel{padding-top:28px;padding-bottom:20px}
+.cel figure{width:250px;margin:0}
+.cel img{width:100%;aspect-ratio:390/844;object-fit:cover;border-radius:22px;border:1px solid rgba(20,20,18,.14);background:var(--sup);box-shadow:0 24px 40px -30px rgba(60,50,20,.5)}
+.cel figcaption{margin-top:14px;text-align:center}
+@media(max-width:760px){.cel figure{width:232px}}
+.cel.baixa img{aspect-ratio:521/822}
+:where(img){height:auto}
+/* rodada 11 */
+.controles{gap:10px}
+.controles .btn{width:48px;height:48px;min-height:48px;flex:none;color:var(--fg)}
+.controles svg{display:block}
+/* rodada 12 */
+.no-ar{margin-top:28px}
+.abre2 h1{font-size:clamp(40px,4.6vw,68px)}
+</style>
+</head>
+<body>
+<div class="progresso" aria-hidden="true"></div>
+<header class="barra">
+  <a class="marca" href="./"><img width="128" height="128" src="img/a-favicon.png" alt=""><span>Matheus Padula</span></a>
+  <nav>
+    <div class="links" id="links"><a class="some" href="./#projetos">Projetos</a><a class="some" href="./#sobre">Sobre</a><a class="some" href="./#habilidades">Habilidades</a><a class="some" href="./#trajetoria">Trajetória</a><a class="contato" href="#contato">Falar comigo</a></div>
+    <a class="idioma" href="en/painel" hreflang="en" aria-label="View in English">EN</a>
+    <a class="btn ouro ima" href="#contato">Falar comigo</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="links" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+<main>
+
+<div class="c caso-topo">
+  <div><h1>Painel, tarefas <em>sem o excesso.</em></h1><p class="lead">Gerenciador de tarefas pessoal que concebi, desenhei e desenvolvi, com quadro Kanban, lembretes e sincronização com o Google Agenda.</p></div>
+  <div class="ficha"><div><span class="mono">Meu papel</span>Produto, UI e desenvolvimento com IA</div><div><span class="mono">Ferramentas</span>Claude Code, Next.js, React, TypeScript, MySQL</div><div><span class="mono">Ano</span>2026</div></div>
+</div>
+<div class="c"><div class="capa2 cheia" style="background:#0d0d0b;view-transition-name:capa-painel"><img width="1600" height="900" src="img/a-painel-hero.webp" alt="Painel" style="object-fit:contain"></div></div>
+<div class="c bloco sobe"><h2>O problema</h2><div class="texto"><p>Eu queria um gerenciador de tarefas só para mim, nos moldes de um ClickUp simplificado: quadro Kanban com quatro colunas, etiquetas, arrastar e soltar e uma área de lembretes.</p><p>O desafio era decidir o que deixar de fora. O app tem um único usuário e não precisava de um assistente que gerasse custo de API de IA.</p></div></div>
+<div class="c bloco sobe"><h2>O que é o Painel</h2><div class="texto"><p>É um app web só para mim, tipo um ClickUp simplificado. O quadro tem quatro colunas, A fazer, Fazendo, Em revisão e Concluído, com etiquetas e arrastar e soltar. Abaixo fica a área de lembretes.</p></div></div><div class="c bloco sobe"><h2>A decisão que mais pesou</h2><div class="texto"><p>A ideia inicial era ter um chat de IA dentro do app. Troquei por algo mais simples: o Claude Code cria as tarefas chamando a API do app com um token. O app não tem chat e o custo de API de IA é zero.</p></div></div><div class="c bloco sobe"><h2>Sóbrio e plano</h2><div class="texto"><p>O visual é sóbrio, no estilo Notion, com superfícies planas e o dourado #EBBE38 como cor de destaque. As fontes são Cabinet Grotesk e Inter, e o vidro aparece só em detalhes pequenos.</p><p>No celular, refinei dois pontos: as abas de filtro ficam sem barra de rolagem e um indicador discreto da agenda fica ao lado de Nova tarefa.</p></div></div><div class="c bloco sobe"><h2>Construído em conversa</h2><div class="texto"><p>Construí o Painel em conversa com o Claude Code, do zero até o deploy em produção. Eu decido o que o app faz e o que fica de fora, e reviso o que a IA entrega.</p><p>Por baixo, é Next.js (App Router), React, TypeScript e MySQL, hospedado na Hostinger em um subdomínio próprio. O repositório é privado, e cada push no GitHub faz o deploy automático.</p></div></div>
+<div class="c cenas"><h2 class="sobe">Tela a tela</h2><div class="cena sobe"><img class="amplia" width="1600" height="900" src="img/a-painel-hero.webp" alt="O quadro e o celular juntos" loading="lazy"><div><h3>O quadro e o celular juntos</h3><p>A mesma lista no computador e no celular. Quatro colunas, etiquetas coloridas e, à direita de cada cartão, o prazo: atrasada, hoje, amanhã ou a data.</p></div></div><div class="cena sobe"><img class="amplia" width="1600" height="1200" src="img/a-painel-lista.webp" alt="A mesma informação, mais densa" loading="lazy"><div><h3>A mesma informação, mais densa</h3><p>Alterno entre Quadro e Lista. As abas filtram por Todas, Abertas, Atrasadas, Vencem hoje e Sem prazo, com a contagem de cada uma, e a busca tem o atalho Ctrl K.</p></div></div><div class="cena sobe"><img class="amplia" width="1600" height="1200" src="img/a-painel-dialogo.webp" alt="Editar sem sair do quadro" loading="lazy"><div><h3>Editar sem sair do quadro</h3><p>A edição abre em um diálogo, com título, descrição, coluna, prazo e etiquetas.</p></div></div></div>
+<div class="c bloco sobe"><h2>Decisões</h2><div><div class="linha"><div class="mono">Assistente</div><div><p><b>Sem chat de IA dentro do app.</b> O Claude Code cria as tarefas chamando a API do app com um token, então o custo de API de IA é zero. Isso substituiu a ideia inicial de um chat embutido.</p></div></div><div class="linha"><div class="mono">Agenda</div><div><p><b>Google Agenda em mão única.</b> Tarefas com prazo viram eventos de dia inteiro e lembretes viram eventos de 30 minutos, com aviso 10 minutos antes. Concluir remove o evento, e uma falha de sincronização nunca quebra o painel.</p></div></div><div class="linha"><div class="mono">Permissão</div><div><p><b>O mínimo de acesso ao Google.</b> O escopo é o calendar.app.created, e o app cria um calendário próprio, chamado Painel.</p></div></div><div class="linha"><div class="mono">Limite</div><div><p><b>Um limite que o app admite.</b> O app do Google ficou em modo de teste, e a conexão com a agenda expira a cada 7 dias. Como o botão de publicar ficou bloqueado, o app avisa a expiração, oferece reconectar e reaproveita o calendário existente, sem duplicar.</p></div></div><div class="linha"><div class="mono">Login</div><div><p><b>Entrada só para mim.</b> O login principal é o do Google, e só o meu e-mail é aceito. A senha é uma alternativa opcional, escondida, com mostrar e ocultar e limite de tentativas. O token da agenda é guardado criptografado (AES-256-GCM).</p></div></div><div class="linha"><div class="mono">Instalação</div><div><p><b>Instalável, sem cache offline.</b> O app é um PWA instalável, com manifest e ícone, e fica sem service worker de propósito, para não guardar dados privados em cache no aparelho.</p></div></div></div></div>
+<div class="c galeria"><figure class="sobe tudo"><img class="amplia" width="1600" height="700" src="img/a-painel-celular.webp" alt="No celular: quadro e lembretes" loading="lazy"><figcaption class="mono">No celular: quadro e lembretes</figcaption></figure></div>
+
+<div class="c bloco sobe"><h2>Como ficou</h2><div class="texto"><p>O Painel está em produção, atrás de login, e tem um único usuário, eu. Por isso não há métrica de adoção para mostrar, e este case não traz link de acesso. As telas usam dados de exemplo.</p><p>O que ficou pendente é o limite da agenda: enquanto o app do Google estiver em modo de teste, a conexão precisa ser refeita a cada 7 dias.</p></div></div>
+<div class="c"><a class="prox" href="agroribeiro"><span class="mono">Próximo projeto</span><h2>Agro Ribeiro →</h2></a></div>
+</main>
+<div class="c fim" id="contato">
+  <div><h2>Tem uma vaga de UI? <em>Vamos conversar.</em></h2></div>
+  <div><p class="dim">Respondo por e-mail e pelo LinkedIn.</p><div class="acoes"><a class="btn ouro ima" href="mailto:matheuspadula7@gmail.com">Enviar e-mail</a><a class="btn ima" href="https://www.linkedin.com/in/matheus-padula/">Abrir LinkedIn</a></div></div>
+</div>
+<div class="c rodape"><span>Matheus Padula, UI Designer</span><span>Trabalhos para clientes: <a href="http://matheuspadula.com.br/">matheuspadula.com.br</a></span></div>
+<a class="zap" href="https://wa.me/5512974054956?text=Ol%C3%A1%2C%20Matheus!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20conversar%20sobre%20uma%20vaga." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.13c-1.52 0-3-.41-4.29-1.18l-.31-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.35c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.42-.14 0-.31-.02-.48-.02s-.43.06-.66.31c-.23.25-.86.85-.86 2.07s.89 2.4 1.01 2.56c.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg></a>
+<dialog class="lente"><form method="dialog"><button class="btn">Fechar</button></form></dialog>
+<script src="app.js?v=28"></script>
+</body>
+</html>

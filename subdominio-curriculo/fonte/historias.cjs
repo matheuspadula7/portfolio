@@ -28,6 +28,25 @@ module.exports = {
       c('treino-uso.jpg', 'Corrigir também é uma função', 'Editing is a feature too', 'O botão de editar ficou visível em cada treino do histórico, um pedido que só apareceu com o uso.', 'An edit button is visible on every past workout, a need that only showed up through use.'),
     ],
   },
+  painel: {
+    capitulos: [
+      cap('O que é o Painel', 'What Painel is',
+        ['É um app web só para mim, tipo um ClickUp simplificado. O quadro tem quatro colunas, A fazer, Fazendo, Em revisão e Concluído, com etiquetas e arrastar e soltar. Abaixo fica a área de lembretes.', 'It is a web app just for me, like a simplified ClickUp. The board has four columns, To do, Doing, In review and Done, with labels and drag and drop. Below it sits the reminders area.']),
+      cap('A decisão que mais pesou', 'The decision that weighed most',
+        ['A ideia inicial era ter um chat de IA dentro do app. Troquei por algo mais simples: o Claude Code cria as tarefas chamando a API do app com um token. O app não tem chat e o custo de API de IA é zero.', 'The initial idea was an AI chat inside the app. I swapped it for something simpler: Claude Code creates tasks by calling the app’s API with a token. The app has no chat and the AI API cost is zero.']),
+      cap('Sóbrio e plano', 'Calm and flat',
+        ['O visual é sóbrio, no estilo Notion, com superfícies planas e o dourado #EBBE38 como cor de destaque. As fontes são Cabinet Grotesk e Inter, e o vidro aparece só em detalhes pequenos.', 'The look is calm, in the style of Notion, with flat surfaces and gold #EBBE38 as the accent. The fonts are Cabinet Grotesk and Inter, and glass shows up only in small details.'],
+        ['No celular, refinei dois pontos: as abas de filtro ficam sem barra de rolagem e um indicador discreto da agenda fica ao lado de Nova tarefa.', 'On mobile I refined two things: the filter tabs have no scrollbar and a discreet calendar indicator sits next to New task.']),
+      cap('Construído em conversa', 'Built in conversation',
+        ['Construí o Painel em conversa com o Claude Code, do zero até o deploy em produção. Eu decido o que o app faz e o que fica de fora, e reviso o que a IA entrega.', 'I built Painel in conversation with Claude Code, from scratch to production. I decide what the app does and what stays out, and I review what AI delivers.'],
+        ['Por baixo, é Next.js (App Router), React, TypeScript e MySQL, hospedado na Hostinger em um subdomínio próprio. O repositório é privado, e cada push no GitHub faz o deploy automático.', 'Under the hood it is Next.js (App Router), React, TypeScript and MySQL, hosted on Hostinger on its own subdomain. The repository is private, and every push to GitHub deploys automatically.']),
+    ],
+    cenas: [
+      c('painel-hero.jpg', 'O quadro e o celular juntos', 'The board and the phone together', 'A mesma lista no computador e no celular. Quatro colunas, etiquetas coloridas e, à direita de cada cartão, o prazo: atrasada, hoje, amanhã ou a data.', 'The same list on desktop and phone. Four columns, colored labels and, on the right of each card, the due date: overdue, today, tomorrow or the date.'),
+      c('painel-lista.jpg', 'A mesma informação, mais densa', 'The same information, denser', 'Alterno entre Quadro e Lista. As abas filtram por Todas, Abertas, Atrasadas, Vencem hoje e Sem prazo, com a contagem de cada uma, e a busca tem o atalho Ctrl K.', 'I switch between Board and List. Tabs filter by All, Open, Overdue, Due today and No date, with a count on each, and search has a Ctrl K shortcut.'),
+      c('painel-dialogo.jpg', 'Editar sem sair do quadro', 'Editing without leaving the board', 'A edição abre em um diálogo, com título, descrição, coluna, prazo e etiquetas.', 'Editing opens in a dialog, with title, description, column, due date and labels.'),
+    ],
+  },
   agroribeiro: {
     capitulos: [
       cap('O contexto', 'Context',

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}</script>
+<script src="https://matheuspadula.com.br/tracking.js?v=2" defer></script>
+<link rel="canonical" href="https://curriculo.matheuspadula.com.br/painel.html">
+<link rel="alternate" hreflang="pt-BR" href="https://curriculo.matheuspadula.com.br/painel.html">
+<link rel="alternate" hreflang="en" href="https://curriculo.matheuspadula.com.br/en/painel.html">
+<link rel="alternate" hreflang="x-default" href="https://curriculo.matheuspadula.com.br/painel.html">
+<title>Painel | Matheus Padula</title>
+<meta name="description" content="Gerenciador de tarefas pessoal que concebi, desenhei e desenvolvi, com quadro Kanban, lembretes e sincronização com o Google Agenda.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Matheus Padula">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://curriculo.matheuspadula.com.br/painel.html">
+<meta property="og:title" content="Painel | Matheus Padula">
+<meta property="og:description" content="Gerenciador de tarefas pessoal que concebi, desenhei e desenvolvi, com quadro Kanban, lembretes e sincronização com o Google Agenda.">
+<meta property="og:image" content="https://curriculo.matheuspadula.com.br/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="../../assets/favicon.png">
+<link rel="stylesheet" href="site.css?v=28">
+</head>
+<body>
+<div class="progresso" aria-hidden="true"></div>
+<header class="barra">
+  <a class="marca" href="./"><img src="../../assets/favicon.png" alt=""><span>Matheus Padula</span></a>
+  <nav>
+    <div class="links" id="links"><a class="some" href="./#projetos">Projetos</a><a class="some" href="./#sobre">Sobre</a><a class="some" href="./#habilidades">Habilidades</a><a class="some" href="./#trajetoria">Trajetória</a><a class="contato" href="#contato">Falar comigo</a></div>
+    <a class="idioma" href="en/painel.html" hreflang="en" aria-label="View in English">EN</a>
+    <a class="btn ouro ima" href="#contato">Falar comigo</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="links" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+<main>
+
+<div class="c caso-topo">
+  <div><h1>Painel, tarefas <em>sem o excesso.</em></h1><p class="lead">Gerenciador de tarefas pessoal que concebi, desenhei e desenvolvi, com quadro Kanban, lembretes e sincronização com o Google Agenda.</p></div>
+  <div class="ficha"><div><span class="mono">Meu papel</span>Produto, UI e desenvolvimento com IA</div><div><span class="mono">Ferramentas</span>Claude Code, Next.js, React, TypeScript, MySQL</div><div><span class="mono">Ano</span>2026</div></div>
+</div>
+<div class="c"><div class="capa2 cheia" style="background:#0d0d0b;view-transition-name:capa-painel"><img src="../../assets/images/painel-hero.jpg" alt="Painel" style="object-fit:contain"></div></div>
+<div class="c bloco sobe"><h2>O problema</h2><div class="texto"><p>Eu queria um gerenciador de tarefas só para mim, nos moldes de um ClickUp simplificado: quadro Kanban com quatro colunas, etiquetas, arrastar e soltar e uma área de lembretes.</p><p>O desafio era decidir o que deixar de fora. O app tem um único usuário e não precisava de um assistente que gerasse custo de API de IA.</p></div></div>
+<div class="c bloco sobe"><h2>O que é o Painel</h2><div class="texto"><p>É um app web só para mim, tipo um ClickUp simplificado. O quadro tem quatro colunas, A fazer, Fazendo, Em revisão e Concluído, com etiquetas e arrastar e soltar. Abaixo fica a área de lembretes.</p></div></div><div class="c bloco sobe"><h2>A decisão que mais pesou</h2><div class="texto"><p>A ideia inicial era ter um chat de IA dentro do app. Troquei por algo mais simples: o Claude Code cria as tarefas chamando a API do app com um token. O app não tem chat e o custo de API de IA é zero.</p></div></div><div class="c bloco sobe"><h2>Sóbrio e plano</h2><div class="texto"><p>O visual é sóbrio, no estilo Notion, com superfícies planas e o dourado #EBBE38 como cor de destaque. As fontes são Cabinet Grotesk e Inter, e o vidro aparece só em detalhes pequenos.</p><p>No celular, refinei dois pontos: as abas de filtro ficam sem barra de rolagem e um indicador discreto da agenda fica ao lado de Nova tarefa.</p></div></div><div class="c bloco sobe"><h2>Construído em conversa</h2><div class="texto"><p>Construí o Painel em conversa com o Claude Code, do zero até o deploy em produção. Eu decido o que o app faz e o que fica de fora, e reviso o que a IA entrega.</p><p>Por baixo, é Next.js (App Router), React, TypeScript e MySQL, hospedado na Hostinger em um subdomínio próprio. O repositório é privado, e cada push no GitHub faz o deploy automático.</p></div></div>
+<div class="c cenas"><h2 class="sobe">Tela a tela</h2><div class="cena sobe"><img class="amplia" src="../../assets/images/painel-hero.jpg" alt="O quadro e o celular juntos" loading="lazy"><div><h3>O quadro e o celular juntos</h3><p>A mesma lista no computador e no celular. Quatro colunas, etiquetas coloridas e, à direita de cada cartão, o prazo: atrasada, hoje, amanhã ou a data.</p></div></div><div class="cena sobe"><img class="amplia" src="../../assets/images/painel-lista.jpg" alt="A mesma informação, mais densa" loading="lazy"><div><h3>A mesma informação, mais densa</h3><p>Alterno entre Quadro e Lista. As abas filtram por Todas, Abertas, Atrasadas, Vencem hoje e Sem prazo, com a contagem de cada uma, e a busca tem o atalho Ctrl K.</p></div></div><div class="cena sobe"><img class="amplia" src="../../assets/images/painel-dialogo.jpg" alt="Editar sem sair do quadro" loading="lazy"><div><h3>Editar sem sair do quadro</h3><p>A edição abre em um diálogo, com título, descrição, coluna, prazo e etiquetas.</p></div></div></div>
+<div class="c bloco sobe"><h2>Decisões</h2><div><div class="linha"><div class="mono">Assistente</div><div><p><b>Sem chat de IA dentro do app.</b> O Claude Code cria as tarefas chamando a API do app com um token, então o custo de API de IA é zero. Isso substituiu a ideia inicial de um chat embutido.</p></div></div><div class="linha"><div class="mono">Agenda</div><div><p><b>Google Agenda em mão única.</b> Tarefas com prazo viram eventos de dia inteiro e lembretes viram eventos de 30 minutos, com aviso 10 minutos antes. Concluir remove o evento, e uma falha de sincronização nunca quebra o painel.</p></div></div><div class="linha"><div class="mono">Permissão</div><div><p><b>O mínimo de acesso ao Google.</b> O escopo é o calendar.app.created, e o app cria um calendário próprio, chamado Painel.</p></div></div><div class="linha"><div class="mono">Limite</div><div><p><b>Um limite que o app admite.</b> O app do Google ficou em modo de teste, e a conexão com a agenda expira a cada 7 dias. Como o botão de publicar ficou bloqueado, o app avisa a expiração, oferece reconectar e reaproveita o calendário existente, sem duplicar.</p></div></div><div class="linha"><div class="mono">Login</div><div><p><b>Entrada só para mim.</b> O login principal é o do Google, e só o meu e-mail é aceito. A senha é uma alternativa opcional, escondida, com mostrar e ocultar e limite de tentativas. O token da agenda é guardado criptografado (AES-256-GCM).</p></div></div><div class="linha"><div class="mono">Instalação</div><div><p><b>Instalável, sem cache offline.</b> O app é um PWA instalável, com manifest e ícone, e fica sem service worker de propósito, para não guardar dados privados em cache no aparelho.</p></div></div></div></div>
+<div class="c galeria"><figure class="sobe tudo"><img class="amplia" src="../../assets/images/painel-celular.jpg" alt="No celular: quadro e lembretes" loading="lazy"><figcaption class="mono">No celular: quadro e lembretes</figcaption></figure></div>
+
+<div class="c bloco sobe"><h2>Como ficou</h2><div class="texto"><p>O Painel está em produção, atrás de login, e tem um único usuário, eu. Por isso não há métrica de adoção para mostrar, e este case não traz link de acesso. As telas usam dados de exemplo.</p><p>O que ficou pendente é o limite da agenda: enquanto o app do Google estiver em modo de teste, a conexão precisa ser refeita a cada 7 dias.</p></div></div>
+<div class="c"><a class="prox" href="agroribeiro.html"><span class="mono">Próximo projeto</span><h2>Agro Ribeiro →</h2></a></div>
+</main>
+<div class="c fim" id="contato">
+  <div><h2>Tem uma vaga de UI? <em>Vamos conversar.</em></h2></div>
+  <div><p class="dim">Respondo por e-mail e pelo LinkedIn.</p><div class="acoes"><a class="btn ouro ima" href="mailto:matheuspadula7@gmail.com">Enviar e-mail</a><a class="btn ima" href="https://www.linkedin.com/in/matheus-padula/">Abrir LinkedIn</a></div></div>
+</div>
+<div class="c rodape"><span>Matheus Padula, UI Designer</span><span>Trabalhos para clientes: <a href="http://matheuspadula.com.br/">matheuspadula.com.br</a></span></div>
+<a class="zap" href="https://wa.me/5512974054956?text=Ol%C3%A1%2C%20Matheus!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20conversar%20sobre%20uma%20vaga." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.13c-1.52 0-3-.41-4.29-1.18l-.31-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.35c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.24 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.42-.14 0-.31-.02-.48-.02s-.43.06-.66.31c-.23.25-.86.85-.86 2.07s.89 2.4 1.01 2.56c.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg></a>
+<dialog class="lente"><form method="dialog"><button class="btn">Fechar</button></form></dialog>
+<script src="app.js?v=28"></script>
+</body>
+</html>

@@ -31,6 +31,25 @@ const casos = [
     fim: [
       ['Depois de semanas de uso apareceram necessidades que eu não tinha previsto: ajustar o descanso de 15 em 15 segundos, editar um treino do histórico e mudar a data de um treino finalizado.', 'After weeks of use, needs I had not planned showed up: adjusting rest in 15 second steps, editing a past workout and changing the date of a finished one.'],
       ['Até aqui o app tem um único usuário, eu. O próximo passo como produto é colocar outras pessoas para usar e observar onde elas travam.', 'So far the app has a single user, me. The next product step is to have other people use it and watch where they get stuck.']] },
+  { slug: 'painel', nome: 'Painel', ano: '2026', card: 'painel-hero.jpg', fundo: '#0d0d0b',
+    titulo: ['Painel, tarefas <em>sem o excesso.</em>', 'Painel, tasks <em>without the excess.</em>'],
+    resumo: ['Gerenciador de tarefas pessoal que concebi, desenhei e desenvolvi, com quadro Kanban, lembretes e sincronização com o Google Agenda.', 'A personal task manager I conceived, designed and built, with a Kanban board, reminders and Google Calendar sync.'],
+    papel: ['Produto, UI e desenvolvimento com IA', 'Product, UI and AI assisted development'], ferr: 'Claude Code, Next.js, React, TypeScript, MySQL',
+    tags: [['Produto', 'UI', 'PWA'], ['Product', 'UI', 'PWA']],
+    problema: [
+      ['Eu queria um gerenciador de tarefas só para mim, nos moldes de um ClickUp simplificado: quadro Kanban com quatro colunas, etiquetas, arrastar e soltar e uma área de lembretes.', 'I wanted a task manager just for me, along the lines of a simplified ClickUp: a four column Kanban board, labels, drag and drop and a reminders area.'],
+      ['O desafio era decidir o que deixar de fora. O app tem um único usuário e não precisava de um assistente que gerasse custo de API de IA.', 'The challenge was deciding what to leave out. The app has a single user and did not need an assistant that added AI API costs.']],
+    decisoes: [
+      [['Assistente', 'Assistant'], ['Sem chat de IA dentro do app.', 'No AI chat inside the app.'], ['O Claude Code cria as tarefas chamando a API do app com um token, então o custo de API de IA é zero. Isso substituiu a ideia inicial de um chat embutido.', 'Claude Code creates tasks by calling the app’s API with a token, so the AI API cost is zero. This replaced the initial idea of an embedded chat.']],
+      [['Agenda', 'Calendar'], ['Google Agenda em mão única.', 'One way Google Calendar sync.'], ['Tarefas com prazo viram eventos de dia inteiro e lembretes viram eventos de 30 minutos, com aviso 10 minutos antes. Concluir remove o evento, e uma falha de sincronização nunca quebra o painel.', 'Tasks with a due date become all day events and reminders become 30 minute events with a 10 minute warning. Completing a task removes the event, and a sync failure never breaks the panel.']],
+      [['Permissão', 'Permission'], ['O mínimo de acesso ao Google.', 'The least access to Google.'], ['O escopo é o calendar.app.created, e o app cria um calendário próprio, chamado Painel.', 'The scope is calendar.app.created, and the app creates its own calendar, called Painel.']],
+      [['Limite', 'Limit'], ['Um limite que o app admite.', 'A limit the app admits.'], ['O app do Google ficou em modo de teste, e a conexão com a agenda expira a cada 7 dias. Como o botão de publicar ficou bloqueado, o app avisa a expiração, oferece reconectar e reaproveita o calendário existente, sem duplicar.', 'The Google app stayed in testing mode, so the calendar connection expires every 7 days. Since the publish button was locked, the app warns about the expiry, offers to reconnect and reuses the existing calendar without duplicating it.']],
+      [['Login', 'Login'], ['Entrada só para mim.', 'Access for me only.'], ['O login principal é o do Google, e só o meu e-mail é aceito. A senha é uma alternativa opcional, escondida, com mostrar e ocultar e limite de tentativas. O token da agenda é guardado criptografado (AES-256-GCM).', 'The main login is Google, and only my email is accepted. A password is an optional, hidden alternative, with show and hide and a limit on attempts. The calendar token is stored encrypted (AES-256-GCM).']],
+      [['Instalação', 'Install'], ['Instalável, sem cache offline.', 'Installable, no offline cache.'], ['O app é um PWA instalável, com manifest e ícone, e fica sem service worker de propósito, para não guardar dados privados em cache no aparelho.', 'The app is an installable PWA with a manifest and icon, and it has no service worker on purpose, so private data is never cached on the device.']]],
+    telas: [['painel-celular.jpg', ['No celular: quadro e lembretes', 'On mobile: board and reminders'], 1]],
+    fim: [
+      ['O Painel está em produção, atrás de login, e tem um único usuário, eu. Por isso não há métrica de adoção para mostrar, e este case não traz link de acesso. As telas usam dados de exemplo.', 'Painel is in production, behind a login, and has a single user, me. So there is no adoption metric to show, and this case has no access link. The screens use sample data.'],
+      ['O que ficou pendente é o limite da agenda: enquanto o app do Google estiver em modo de teste, a conexão precisa ser refeita a cada 7 dias.', 'What is still open is the calendar limit: while the Google app is in testing mode, the connection has to be redone every 7 days.']] },
   { slug: 'agroribeiro', nome: 'Agro Ribeiro', ano: '2026', card: 'ribeiro-desktop.jpg', cor: '#10301d',
     titulo: ['Agro Ribeiro, da marca <em>ao catálogo.</em>', 'Agro Ribeiro, from brand <em>to catalog.</em>'],
     resumo: ['Identidade visual e site para uma corretora de fazendas de alto padrão, com catálogo que o próprio cliente publica.', 'Visual identity and website for a high end farm brokerage, with a catalog the client publishes on their own.'],
@@ -178,7 +197,7 @@ ${corpo}
   const linha = (q, h) => `<div class="linha"><div class="mono">${q}</div><div>${h}</div></div>`;
   const capa = c => c.cor
     ? `<div class="capa2" style="--c:${c.cor};view-transition-name:capa-${c.slug}"><div class="janela"><img src="${T}${c.slug}-desk.png" alt="${c.nome}, ${t('site no computador', 'desktop site')}"></div><div class="fone"><img src="${T}${c.slug}-mob.png" alt="${c.nome}, ${t('site no celular', 'mobile site')}"></div></div>`
-    : `<div class="capa2 cheia" style="view-transition-name:capa-${c.slug}"><img src="${I + c.card}" alt="${c.nome}"></div>`;
+    : `<div class="capa2 cheia" style="${c.fundo ? 'background:' + c.fundo + ';' : ''}view-transition-name:capa-${c.slug}"><img src="${I + c.card}" alt="${c.nome}"${c.fundo ? ' style="object-fit:contain"' : ''}></div>`;
 
   casos.forEach((c, i) => {
     const n = casos[(i + 1) % casos.length];
@@ -229,7 +248,7 @@ ${celular[c.slug] ? `<div class="celulares"><div class="c bloco sobe"><h2>${t('N
 </div>
 <div class="mural" aria-hidden="true"><div class="fileira" data-v="-0.35">${fileira(f1)}</div><div class="fileira volta" data-v="0.35">${fileira(f2)}</div></div>
 <section class="c" id="projetos">
-  <div class="cab"><h2>${t('Projetos em <em>destaque.</em>', 'Selected <em>work.</em>')}</h2><p>${t('Um produto próprio e quatro trabalhos para clientes, com o problema, as decisões que tomei e as telas.', 'One product of my own and four client projects, with the problem, the decisions I made and the screens.')}</p></div>
+  <div class="cab"><h2>${t('Projetos em <em>destaque.</em>', 'Selected <em>work.</em>')}</h2><p>${t('Dois produtos próprios e quatro trabalhos para clientes, com o problema, as decisões que tomei e as telas.', 'Two products of my own and four client projects, with the problem, the decisions I made and the screens.')}</p></div>
   <div class="grade">${casos.map((c, i) => `<a class="item sobe${i === 0 ? ' maior' : ''}" href="${c.slug}.html">${capa(c)}<div class="leg"><div><h3>${c.nome}</h3><p>${x(c.resumo)}</p>${tags(x(c.tags))}</div><span class="seta" aria-hidden="true">↗</span></div></a>`).join('')}</div>
 </section>
 <section class="c" id="sobre"><div class="sobre">
