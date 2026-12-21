@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}</script>
+<script src="/tracking.js?v=2" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel | Padula Design Studio</title>
+<meta name="description" content="Gerenciador de tarefas que criei para uso próprio: Kanban, lembretes, Google Agenda e tarefas criadas pelo Claude Code por uma API, sem chat de IA no app.">
+<meta name="author" content="Matheus Padula">
+<link rel="canonical" href="https://matheuspadula.com.br/painel">
+<meta property="og:site_name" content="Padula Design Studio">
+<meta property="og:title" content="Painel | Padula Design Studio">
+<meta property="og:description" content="Gerenciador de tarefas que criei para uso próprio: Kanban, lembretes, Google Agenda e tarefas criadas pelo Claude Code por uma API, sem chat de IA no app.">
+<meta property="og:image" content="https://matheuspadula.com.br/assets/social_preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:url" content="https://matheuspadula.com.br/painel">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Painel | Padula Design Studio">
+<meta name="twitter:description" content="Gerenciador de tarefas que criei para uso próprio: Kanban, lembretes, Google Agenda e tarefas criadas pelo Claude Code por uma API, sem chat de IA no app.">
+<meta name="twitter:image" content="https://matheuspadula.com.br/assets/social_preview.jpg">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="shortcut icon" href="/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@300,400,500,700,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0a0a0a; --surface: #111111; --border: #1e1e1e;
+    --text: #e8e6e0; --muted: #6b6862; --accent: #ebbe38;
+    --accent-dim: rgba(235,190,56,0.08);
+    --font-display: 'Cabinet Grotesk', sans-serif; --font-body: 'Inter', sans-serif;
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; cursor: none; }
+  .cursor { width:10px;height:10px;background:var(--accent);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .2s,height .2s; }
+  .cursor-ring { width:36px;height:36px;border:1px solid rgba(235,190,56,.4);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transition:transform .08s ease;transform:translate(-50%,-50%); }
+  body:has(a:hover) .cursor,body:has(button:hover) .cursor { width:6px;height:6px;background:#fff; }
+  body:has(a:hover) .cursor-ring,body:has(button:hover) .cursor-ring { width:52px;height:52px;border-color:rgba(235,190,56,.7); }
+  @media (max-width:900px){ .cursor, .cursor-ring { display:none !important; } body { cursor:auto !important; } }
+  .progress-bar { position:fixed;top:0;left:0;height:2px;background:var(--accent);z-index:1000;width:0%;transition:width .1s linear; }
+  nav { position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:24px 48px;background:rgba(10,10,10,.85);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s; }
+  nav.scrolled { border-color:var(--border); }
+  .nav-logo { font-family:var(--font-display);font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text);text-decoration:none; }
+  .nav-links { display:flex;gap:32px;list-style:none; }
+  .nav-links a { font-size:14px;color:var(--muted);text-decoration:none;letter-spacing:.04em;transition:color .2s; }
+  .nav-links a:hover { color:var(--text); }
+  .hero { min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 48px 80px;position:relative;overflow:hidden; }
+  .hero-bg { position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 70% 40%,rgba(235,190,56,.06) 0%,transparent 70%);pointer-events:none; }
+  .hero-label { font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:20px;display:flex;align-items:center;gap:12px; }
+  .hero-label::before { content:'';display:block;width:32px;height:1px;background:var(--muted); }
+  .hero-title { font-family:var(--font-display);font-size:clamp(52px,9vw,120px);font-weight:800;line-height:.92;letter-spacing:-.03em;margin-bottom:48px;overflow-wrap:anywhere;word-break:break-word; }
+  .hero-title span { color:var(--accent); }
+  .hero-meta { display:grid;grid-template-columns:repeat(4,auto) minmax(180px,1fr);gap:0;border-top:1px solid var(--border);padding-top:32px;max-width:1100px; }
+  .meta-item { padding-right:48px;border-right:1px solid var(--border);margin-right:48px; }
+  .meta-item:last-child { border:none;margin:0;padding:0; }
+  .meta-label { font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px; }
+  .meta-value { font-family:var(--font-display);font-size:15px;font-weight:600;color:var(--text);white-space:nowrap; }
+  .hero-cta { display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#0a0a0a;font-family:var(--font-display);font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:14px 24px;text-decoration:none;margin-top:12px;transition:transform .2s,box-shadow .2s;white-space:nowrap; }
+  .hero-cta:hover { transform:translateY(-2px);box-shadow:0 8px 24px rgba(235,190,56,.25); }
+  .hero-cta svg { transition:transform .2s; }
+  .hero-cta:hover svg { transform:translateX(4px); }
+  section { padding:120px 48px; }
+  .section-number { font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-family:var(--font-display);margin-bottom:16px; }
+  .section-title { font-family:var(--font-display);font-size:clamp(32px,4vw,52px);font-weight:700;line-height:1.1;letter-spacing:-.02em;margin-bottom:32px; }
+  .section-body { font-size:17px;line-height:1.75;color:#b0aea8;max-width:640px; }
+  .hero-image-section { padding:0 48px 120px; }
+  .hero-image-wrap { width:100%;aspect-ratio:16/9;overflow:hidden;position:relative;background:var(--surface); }
+  .hero-image-wrap img { width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.92);transition:filter .6s,transform .6s; }
+  .hero-image-wrap:hover img { filter:brightness(1);transform:scale(1.01); }
+  .hero-image-placeholder { width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:160px;font-weight:800;color:var(--border);letter-spacing:-.06em; }
+  .image-caption { font-size:13px;color:var(--muted);letter-spacing:.06em;margin-top:12px; }
+  .challenge-section { display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;border-top:1px solid var(--border); }
+  .solution-section { background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border); }
+  .solution-inner { display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start; }
+  .solution-tags { display:flex;flex-wrap:wrap;gap:8px;margin-top:32px; }
+  .tag { font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;padding:6px 14px;border:1px solid var(--border);color:var(--muted);font-family:var(--font-display); }
+  .gallery-section { border-top:1px solid var(--border); }
+  .gallery-grid { display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:64px; }
+  .gallery-item { position:relative;overflow:hidden;background:var(--surface); }
+  .gallery-item.full { grid-column:1 / -1; }
+  .gallery-item img { width:100%;display:block;aspect-ratio:4/3;object-fit:cover;filter:brightness(.9);transition:filter .5s,transform .5s; }
+  .gallery-item.full img { aspect-ratio:16/7; }
+  .gallery-item:hover img { filter:brightness(1);transform:scale(1.02); }
+  .gallery-placeholder { width:100%;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:80px;font-weight:800;color:var(--border); }
+  .gallery-item.full .gallery-placeholder { aspect-ratio:16/7; }
+  .gallery-label { position:absolute;bottom:16px;left:20px;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.5);background:rgba(0,0,0,.5);padding:4px 10px;backdrop-filter:blur(6px); }
+  .results-section { border-top:1px solid var(--border); }
+  .results-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin:64px 0; }
+  .result-card { background:var(--surface);padding:48px 40px;border:1px solid var(--border);position:relative;overflow:hidden;transition:border-color .3s; }
+  .result-card:hover { border-color:rgba(235,190,56,.3); }
+  .result-card::before { content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .4s; }
+  .result-card:hover::before { transform:scaleX(1); }
+  .result-number { font-family:var(--font-display);font-size:clamp(48px,5vw,72px);font-weight:800;color:var(--accent);line-height:1;margin-bottom:12px;letter-spacing:-.03em; }
+  .result-desc { font-size:15px;color:var(--muted);line-height:1.5; }
+  .results-text { font-size:17px;line-height:1.75;color:#b0aea8;max-width:640px; }
+  .next-project { display:block;padding:80px 48px;background:var(--surface);border-top:1px solid var(--border);text-decoration:none;position:relative;overflow:hidden;transition:background .4s; }
+  .next-project:hover { background:#161616; }
+  .next-project::after { content:'';position:absolute;inset:0;background:radial-gradient(ellipse 40% 60% at 80% 50%,rgba(235,190,56,.04) 0%,transparent 70%);opacity:0;transition:opacity .4s; }
+  .next-project:hover::after { opacity:1; }
+  .next-label { font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:20px;display:flex;align-items:center;gap:12px; }
+  .next-title { font-family:var(--font-display);font-size:clamp(36px,6vw,80px);font-weight:800;color:var(--text);line-height:1;letter-spacing:-.03em;display:flex;align-items:center;gap:24px;transition:gap .3s; }
+  .next-project:hover .next-title { gap:36px; }
+  .next-arrow { font-size:.6em;color:var(--accent);transition:transform .3s; }
+  .next-project:hover .next-arrow { transform:translateX(8px); }
+  footer { padding:40px 48px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center; }
+  .footer-brand { font-family:var(--font-display);font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted); }
+  .footer-copy { font-size:13px;color:var(--muted); }
+  .fade-up { opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s ease; }
+  .fade-up.visible { opacity:1;transform:translateY(0); }
+  @media (max-width:768px) {
+    nav { padding:20px 24px; } .nav-links { display:none; }
+    section,.hero-image-section { padding-left:24px;padding-right:24px; }
+    .hero { padding:0 24px 60px; }
+    .hero-title { font-size:clamp(34px,11vw,72px); }
+    .hero-meta { grid-template-columns:1fr 1fr;gap:24px; }
+    .meta-item { border:none;margin:0;padding:0; }
+    .challenge-section,.solution-inner { grid-template-columns:1fr;gap:40px; }
+    .results-grid { grid-template-columns:1fr; }
+    .gallery-grid { grid-template-columns:1fr; }
+    .gallery-item.full { grid-column:1; }
+    footer { flex-direction:column;gap:12px;text-align:center; }
+    .next-project { padding:60px 24px; }
+  }
+</style>
+<link rel="stylesheet" href="components/layout.css?v=10">
+<link rel="stylesheet" href="components/case-mobile.css?v=1">
+<link rel="stylesheet" href="components/case-layout.css?v=2">
+<script async src="https://stats.matheuspadula.com.br/script.js" data-website-id="8c8a8c97-6407-4df7-857e-8631dd3a3922" data-exclude-hash="true" data-domains="matheuspadula.com.br,www.matheuspadula.com.br"></script>
+<link rel="stylesheet" href="/components/glass.css?v=5">
+<script src="/components/glass.js?v=1" defer></script>
+<link rel="stylesheet" href="/components/case.css?v=3">
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="progress-bar" id="progressBar"></div>
+
+<div id="nav-root"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-label" data-i18n="case.label.personal">Case Study: Projeto pessoal</div>
+  <h1 class="hero-title">Painel</h1>
+  <div class="hero-meta">
+    <div class="meta-item">
+      <div class="meta-label" data-i18n="case.client">Cliente</div>
+      <div class="meta-value" data-i18n="painel.client">Projeto pessoal</div>
+    </div>
+    <div class="meta-item">
+      <div class="meta-label" data-i18n="case.year">Ano</div>
+      <div class="meta-value">2026</div>
+    </div>
+    <div class="meta-item">
+      <div class="meta-label" data-i18n="case.scope">Escopo</div>
+      <div class="meta-value" data-i18n="painel.scope">Produto, design e dev</div>
+    </div>
+    <div class="meta-item">
+      <div class="meta-label" data-i18n="case.stack">Stack</div>
+      <div class="meta-value">Next.js / TypeScript / MySQL</div>
+    </div>
+  </div>
+</section>
+
+<!-- HERO IMAGE -->
+<div class="hero-image-section">
+  <div class="hero-image-wrap">
+    <img src="/assets/images/painel-hero.jpg" alt="Painel de tarefas: quadro Kanban no desktop e no celular, com dados de exemplo" fetchpriority="high">
+  </div>
+  <p class="image-caption" data-i18n="painel.caption">Visão geral: quadro no desktop e no celular, com dados de exemplo</p>
+</div>
+
+<!-- CHALLENGE -->
+<section class="challenge-section fade-up">
+  <div>
+    <div class="section-number" data-i18n="s01">O desafio</div>
+    <h2 class="section-title" data-i18n="painel.ch.title">Um painel de tarefas simples, para uma pessoa só</h2>
+  </div>
+  <div>
+    <p class="section-body" data-i18n="painel.ch.p1">O Painel é o gerenciador de tarefas que criei para mim. Eu usava agenda de papel, depois o ClickUp, e por fim jogava as tarefas num chat com o Claude. Queria algo simples e rápido, que funcionasse no desktop e no celular, com um quadro Kanban e uma área para os lembretes do dia a dia.</p>
+    <p class="section-body" style="margin-top:20px;" data-i18n="painel.ch.p2">É um projeto pessoal, sem cliente e com um único usuário. Isso permitiu cortar o que um app para equipes exigiria, como cadastro, times e permissões, e concentrar o esforço em velocidade e clareza.</p>
+      <p class="section-body" style="margin-top:20px;" data-i18n="painel.ch.p3">Três restrições guiaram o projeto: um visual sóbrio, que some na tarefa; nenhum custo novo de API de IA; e acesso só meu, privado e fora dos buscadores.</p>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section class="solution-section">
+  <div class="solution-inner fade-up">
+    <div>
+      <div class="section-number" data-i18n="s02">A solução</div>
+      <h2 class="section-title" data-i18n="painel.sol.title">Um quadro direto, com o Claude Code criando as tarefas pela API</h2>
+      <div class="solution-tags">
+        <span class="tag" data-i18n="painel.sol.tag1">Next.js</span>
+        <span class="tag" data-i18n="painel.sol.tag2">Design system</span>
+        <span class="tag" data-i18n="painel.sol.tag3">Desenvolvimento com IA</span>
+        <span class="tag" data-i18n="painel.sol.tag4">PWA</span>
+      </div>
+    </div>
+    <div>
+      <p class="section-body" data-i18n="painel.sol.p1">O quadro tem quatro colunas: A fazer, Fazendo, Em revisão e Concluído. Os cartões levam etiquetas e prazo por urgência, e dá para arrastá-los entre colunas com mouse, toque e teclado. Alterno entre Quadro e Lista, filtro por abas com contagem (Todas, Abertas, Atrasadas, Vencem hoje e Sem prazo) e busco com Ctrl K. Os lembretes têm uma área própria, e no celular o painel instala como app.</p>
+      <p class="section-body" style="margin-top:20px;" data-i18n="painel.sol.p2">A decisão de produto mais marcante foi não ter chat de IA dentro do app, nem chave da API da Anthropic. Peço as tarefas ao Claude Code, que chama a API do painel direto, com um token. O custo de API é zero, porque o uso entra no plano que eu já tenho. Considerei um servidor MCP e escolhi a chamada direta por ser mais simples. Ele pode entrar depois, se fizer falta.</p>
+      <p class="section-body" style="margin-top:20px;" data-i18n="painel.sol.p3">A sincronização com o Google Agenda é de mão única, do Painel para o Google. Tarefas com prazo viram eventos de dia inteiro, e lembretes com hora viram eventos com aviso, em um calendário próprio chamado Painel. O escopo pedido ao Google é o mínimo: o app só enxerga o calendário que ele mesmo criou. Quando a conexão expira, a tela avisa, e ao reconectar o calendário é reaproveitado. O limite é este: como o app do Google está em modo de teste, a conexão cai a cada 7 dias e eu reconecto com um clique.</p>
+      <p class="section-body" style="margin-top:20px;" data-i18n="painel.sol.p4">No visual, pedi menos brilho e mais sobriedade, com o Notion como referência de calma, sem copiar. O resultado é plano: superfícies sólidas, divisores de 1 px e um único acento, o dourado da marca, usado só no botão principal, no foco e nos estados marcados. O vidro ficou na barra do topo, nos diálogos e em botões pequenos em cápsula. Adaptei algumas ideias de uma ferramenta de tarefas que uso no trabalho. Em telas de toque, os alvos têm 44 px.</p>
+      <p class="section-body" style="margin-top:20px;" data-i18n="painel.sol.p5">O que descartei também define o app. Sem chat de IA embutido, para não ter custo de API nem uma chave a proteger. Sem servidor MCP por enquanto, porque a chamada direta resolve com menos peças. Sem service worker, de propósito: nada fica guardado offline, então os dados privados nunca ficam em cache no aparelho. O custo é que o painel não abre sem conexão.</p>
+      <p class="section-body" style="margin-top:20px;" data-i18n="painel.sol.p6">A entrada é por Google, aceitando só o meu e-mail, com senha como reserva (hash bcrypt). A sessão usa cookie assinado, o token do Google fica cifrado (AES-256-GCM), o login tem limite de tentativas, as páginas ficam fora dos buscadores e a API exige token.</p>
+      <p class="section-body" style="margin-top:20px;" data-i18n="painel.sol.p7">Por baixo, é Next.js (App Router) com React e TypeScript, MySQL na Hostinger e deploy automático a cada push no GitHub. Construí em conversa com o Claude Code, em etapas: base e login, Kanban, API com token, lembretes, refino visual, deploy, arrastar cartões, Google Agenda, PWA, login com Google e ajustes no celular.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-section">
+  <div class="section-number fade-up" data-i18n="s03">Capturas do projeto</div>
+  <div class="gallery-grid">
+    <div class="gallery-item fade-up">
+      <img src="/assets/images/painel-lista.jpg" alt="Painel em visão de lista, com tarefas agrupadas por coluna, etiquetas e prazos" loading="lazy">
+      <span class="gallery-label" data-i18n="painel.g1">Lista: a mesma informação, mais densa</span>
+    </div>
+    <div class="gallery-item fade-up">
+      <img src="/assets/images/painel-dialogo.jpg" alt="Diálogo de edição de tarefa com título, descrição, coluna, prazo e etiquetas" loading="lazy">
+      <span class="gallery-label" data-i18n="painel.g2">Edição de tarefa em diálogo</span>
+    </div>
+    <div class="gallery-item full fade-up">
+      <img src="/assets/images/painel-celular.jpg" alt="Painel no celular: quadro com filtros e área de lembretes" loading="lazy">
+      <span class="gallery-label" data-i18n="painel.g3">No celular: quadro e lembretes</span>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="results-section">
+  <div class="section-number fade-up" data-i18n="s04">O resultado</div>
+  <h2 class="section-title fade-up" data-i18n="painel.res.title">Um app de uso diário, sem custo de IA e com os limites à vista</h2>
+  <div class="results-grid">
+    <div class="result-card fade-up">
+      <div class="result-number">0<span style="font-size:clamp(20px,2.4vw,32px);color:var(--muted)" data-i18n="painel.res.n1">chaves</span></div>
+      <div class="result-desc" data-i18n="painel.res.d1">De API de IA no app. O Claude Code chama a API do painel com um token</div>
+    </div>
+    <div class="result-card fade-up">
+      <div class="result-number">7<span style="font-size:clamp(20px,2.4vw,32px);color:var(--muted)" data-i18n="painel.res.n2">dias</span></div>
+      <div class="result-desc" data-i18n="painel.res.d2">Duração da conexão com o Google no modo de teste. O app avisa e reconecta com um clique</div>
+    </div>
+    <div class="result-card fade-up">
+      <div class="result-number">17<span style="font-size:clamp(20px,2.4vw,32px);color:var(--muted)" data-i18n="painel.res.n3">commits</span></div>
+      <div class="result-desc" data-i18n="painel.res.d3">Do primeiro commit ao app em produção, todos em 21 de dezembro de 2026</div>
+    </div>
+  </div>
+  <p class="results-text fade-up" data-i18n="painel.res.text">O Painel está em produção, atrás de login, para uso pessoal, e não tem métrica de adoção, porque tem um único usuário. O que o projeto mostra é o processo: cortar o que o app não precisa, dar à IA o papel de operadora pela API em vez de embutir um chat, e declarar o limite da integração com o Google.</p>
+  <p class="results-text fade-up" style="margin-top:20px;" data-i18n="painel.res.pend">O que ficou pendente: o app do Google segue em modo de teste, então a conexão precisa ser refeita a cada 7 dias. Como o Painel é privado e não tem endereço público, este case não traz link de acesso. As capturas usam dados de exemplo.</p>
+</section>
+
+<!-- NEXT PROJECT -->
+<a href="treino" class="next-project">
+  <div class="next-label" data-i18n="case.next">Próximo projeto</div>
+  <div class="next-title">
+    Treino
+    <span class="next-arrow">→</span>
+  </div>
+</a>
+
+<div id="testi-root"></div>
+
+<div id="footer-root"></div>
+
+<script src="components/layout.js?v=17"></script>
+<script>
+  // Cursor
+  const cursor = document.getElementById('cursor');
+  const cursorRing = document.getElementById('cursorRing');
+  if (cursor && cursorRing && window.matchMedia('(min-width: 900px)').matches) {
+    let mx=0, my=0, rx=0, ry=0;
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      cursor.style.left = mx + 'px';
+      cursor.style.top = my + 'px';
+    });
+    function animateRing() {
+      rx += (mx - rx) * 0.12;
+      ry += (my - ry) * 0.12;
+      cursorRing.style.left = rx + 'px';
+      cursorRing.style.top = ry + 'px';
+      requestAnimationFrame(animateRing);
+    }
+    animateRing();
+    document.querySelectorAll('a, button').forEach(el => {
+      el.addEventListener('mouseenter', () => cursor.classList.add('lg'));
+      el.addEventListener('mouseleave', () => cursor.classList.remove('lg'));
+    });
+  }
+
+  // Progress bar
+  const bar = document.getElementById('progressBar');
+  if (bar) {
+    window.addEventListener('scroll', () => {
+      const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
+      bar.style.width = pct + '%';
+    });
+  }
+
+  // Fade up on scroll
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
