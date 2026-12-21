@@ -249,7 +249,7 @@ ${celular[c.slug] ? `<div class="celulares"><div class="c bloco sobe"><h2>${t('N
 <div class="mural" aria-hidden="true"><div class="fileira" data-v="-0.35">${fileira(f1)}</div><div class="fileira volta" data-v="0.35">${fileira(f2)}</div></div>
 <section class="c" id="projetos">
   <div class="cab"><h2>${t('Projetos em <em>destaque.</em>', 'Selected <em>work.</em>')}</h2><p>${t('Dois produtos próprios e quatro trabalhos para clientes, com o problema, as decisões que tomei e as telas.', 'Two products of my own and four client projects, with the problem, the decisions I made and the screens.')}</p></div>
-  <div class="grade">${casos.map((c, i) => `<a class="item sobe${i === 0 ? ' maior' : ''}" href="${c.slug}.html">${capa(c)}<div class="leg"><div><h3>${c.nome}</h3><p>${x(c.resumo)}</p>${tags(x(c.tags))}</div><span class="seta" aria-hidden="true">↗</span></div></a>`).join('')}</div>
+  <div class="grade">${casos.map((c, i) => `<a class="item sobe" href="${c.slug}.html">${capa(c)}<div class="leg"><div><h3>${c.nome}</h3><p>${x(c.resumo)}</p>${tags(x(c.tags))}</div><span class="seta" aria-hidden="true">↗</span></div></a>`).join('')}</div>
 </section>
 <section class="c" id="sobre"><div class="sobre">
   <img src="${A}matheus.png" alt="Matheus Padula" loading="lazy">
