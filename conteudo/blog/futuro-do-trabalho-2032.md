@@ -5,6 +5,9 @@ slug: futuro-do-trabalho-2032
 meta_description: "O Fórum Econômico Mundial prevê 89 milhões de empregos a mais até 2032. Veja as profissões que crescem, as que encolhem e as habilidades do futuro."
 resposta_curta: "Segundo o Future of Jobs Report 2027, o mercado deve criar 89 milhões de empregos a mais do que elimina até 2032. O que muda é o que cada vaga exige: 40% das habilidades essenciais devem mudar, e ganha espaço quem junta tecnologia com habilidades humanas."
 palavra_chave: "futuro do trabalho 2032"
+capa: /assets/blog/futuro-do-trabalho-2032.jpg
+capa_alt: "Estetoscópio, colher de pedreiro, trena, caderno com lápis e notebook fechado lado a lado sobre uma bancada de madeira escura"
+capa_original: true
 tipo: explicador
 pilar: automacao-e-ia
 publico: b2b-dono
