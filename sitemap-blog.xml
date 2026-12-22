@@ -2,7 +2,12 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://matheuspadula.com.br/blog/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://matheuspadula.com.br/blog/futuro-do-trabalho-2032/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://matheuspadula.com.br/blog/futuro-do-trabalho-2032/"/>
   </url>
   <url>
     <loc>https://matheuspadula.com.br/blog/por-que-sua-marca-nao-pode-ter-medo-de-soar-artificial/</loc>
