@@ -13,6 +13,7 @@ Idioma principal do site: português do Brasil, com versão em inglês nas pági
 
 ## Páginas de serviço
 
+- [Design para escritórios de advocacia](https://matheuspadula.com.br/design-para-advogados): identidade visual e site para escritórios no Vale do Paraíba, com os cases IHS, Barbosa, Rio Advocacia e Menndel & Melo.
 - [Criação de sites](https://matheuspadula.com.br/criacao-de-sites): o que o projeto inclui, etapas, prazo de 2 a 3 semanas e perguntas frequentes.
 - [Identidade visual](https://matheuspadula.com.br/identidade-visual): logotipo, cores, tipografia, aplicações e manual de marca, em média de 30 a 45 dias.
 - [Landing page](https://matheuspadula.com.br/landing-page): página única para lançamento ou campanha, pronta em até 5 dias.

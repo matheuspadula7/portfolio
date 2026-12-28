@@ -107,6 +107,8 @@ Precisa, e isso se testa em minutos. Abra o site no seu celular, usando dados m�
 
 No [case do IHS Advogados](/ihs), o resultado foi um site leve, responsivo e fácil de manter, publicado no domínio definitivo do cliente. A leveza não é detalhe estético: ela faz parte da primeira impressão.
 
+Se o seu escritório está nesse ponto, veja como trabalho no [design para escritórios de advocacia](/design-para-advogados).
+
 ## O que cuidar no domínio, no e-mail e na manutenção?
 
 Três detalhes pequenos que pesam na confiança:

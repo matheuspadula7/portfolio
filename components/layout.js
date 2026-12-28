@@ -85,6 +85,7 @@
     <div class="links">
       <a href="${base}#portfolio" data-i18n="nav.portfolio">Portfolio</a>
       ${servicos}
+      <a href="/design-para-advogados" data-i18n="ft.law">Advocacia</a>
       <a href="${base}#sobre" data-i18n="nav.about">Sobre</a>
       <a href="${base}#depoimentos" data-i18n="nav.testimonials">Depoimentos</a>
       <a href="${base}#contato" data-i18n="nav.contact">Contato</a>
@@ -326,6 +327,8 @@
       'case.live': 'Ver site ao vivo',
       'case.store': 'Ver loja ao vivo',
       'case.next': 'Próximo projeto',
+      'case.law': 'Design para escritórios de advocacia →',
+      'ft.law': 'Advocacia',
       's01': 'O desafio',
       's02': 'A solução',
       's03': 'Capturas do projeto',
@@ -764,6 +767,8 @@
       'case.live': 'View live site',
       'case.store': 'View live store',
       'case.next': 'Next project',
+      'case.law': 'Design for law firms (in Portuguese) →',
+      'ft.law': 'Law firms',
       's01': 'The challenge',
       's02': 'The solution',
       's03': 'Project screenshots',
