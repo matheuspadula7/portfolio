@@ -306,7 +306,7 @@ function head({ lang, title, desc, canonical, alternates, ogImage, ogType, extra
 <html lang="${t.htmlLang}">
 <head>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}</script>
-<script src="/tracking.js?v=2" defer></script>
+<script src="/tracking.js?v=3" defer></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>

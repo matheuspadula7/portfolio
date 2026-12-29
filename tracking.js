@@ -10,7 +10,9 @@
  *                    ou case-<pagina>)
  *      page_path     caminho da página
  *
- * 3) Carrega o GA4 e o Clarity depois do load (ou na primeira interação), fora do caminho
+ * 3) Pede consentimento e só carrega o GA4 e o Clarity depois do "Aceitar". A escolha fica em
+ *    localStorage (padula_consent) e pode ser mudada em "Preferências de cookies", no rodapé.
+ *    Com o aceite, os scripts entram depois do load (ou na primeira interação), fora do caminho
  *    crítico. O <head> de cada página só traz o stub do gtag e este arquivo com defer; o
  *    gtag('config') é chamado aqui, já com o flag de tráfego interno definido.
  */
@@ -97,8 +99,12 @@
   var carregado = false;
   var gatilhos = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
 
+  var CONSENT = 'padula_consent';
+  var escolha = null;
+  try { escolha = localStorage.getItem(CONSENT); } catch (e) {}
+
   function carregaTags() {
-    if (carregado) { return; }
+    if (carregado || escolha !== 'sim') { return; }
     carregado = true;
     gatilhos.forEach(function (nome) { window.removeEventListener(nome, carregaTags); });
 
@@ -116,7 +122,110 @@
     document.head.appendChild(c);
   }
 
+  // Aviso de cookies: barra baixa, com recusar e aceitar do mesmo tamanho.
+  var TEXTOS = {
+    pt: { msg: 'Uso cookies do Google Analytics e do Microsoft Clarity para medir as visitas. Eles só são ligados se você aceitar.', nao: 'Rejeitar', sim: 'Aceitar', pref: 'Preferências de cookies', rotulo: 'Aviso de cookies' },
+    en: { msg: 'I use Google Analytics and Microsoft Clarity cookies to measure visits. They only run if you accept.', nao: 'Reject', sim: 'Accept', pref: 'Cookie preferences', rotulo: 'Cookie notice' }
+  };
+  var barra = null;
+  var pref = null;
+
+  function textos() {
+    var lang = 'pt';
+    try { lang = new URLSearchParams(window.location.search).get('lang') || localStorage.getItem('lang') || 'pt'; } catch (e) {}
+    if (/^\/en(\/|$)/.test(window.location.pathname)) { lang = 'en'; }
+    return TEXTOS[lang === 'en' ? 'en' : 'pt'];
+  }
+
+  function escrever() {
+    var x = textos();
+    if (pref) { pref.textContent = x.pref; }
+    if (!barra) { return; }
+    barra.setAttribute('aria-label', x.rotulo);
+    barra.querySelector('p').textContent = x.msg;
+    barra.querySelector('[data-c="nao"]').textContent = x.nao;
+    barra.querySelector('[data-c="sim"]').textContent = x.sim;
+  }
+
+  function apagarCookies() {
+    var host = window.location.hostname.replace(/^www\./, '');
+    document.cookie.split(';').forEach(function (par) {
+      var nome = par.split('=')[0].trim();
+      if (!/^(_ga|_gid|_clck|_clsk)/.test(nome)) { return; }
+      ['', '; domain=' + host, '; domain=.' + host].forEach(function (d) {
+        document.cookie = nome + '=; Max-Age=0; path=/' + d;
+      });
+    });
+  }
+
+  function escolher(valor) {
+    var antes = escolha;
+    escolha = valor;
+    try { localStorage.setItem(CONSENT, valor); } catch (e) {}
+    barra.remove();
+    document.documentElement.classList.remove('pdl-aviso');
+    barra = null;
+    if (valor === 'sim') { carregaTags(); return; }
+    apagarCookies();
+    // Quem retira o aceite precisa que os scripts já carregados parem.
+    if (antes === 'sim') { window.location.reload(); }
+  }
+
+  function mostrarAviso() {
+    if (barra) { return; }
+    barra = document.createElement('div');
+    barra.className = 'pdl-cookies';
+    barra.setAttribute('role', 'region');
+    barra.innerHTML = '<p></p><div><button type="button" data-c="nao"></button><button type="button" data-c="sim"></button></div>';
+    barra.addEventListener('click', function (ev) {
+      var b = ev.target.closest('button[data-c]');
+      if (b) { escolher(b.getAttribute('data-c')); }
+    });
+    document.body.appendChild(barra);
+    escrever();
+    document.documentElement.style.setProperty('--pdl-aviso', barra.offsetHeight + 'px');
+    document.documentElement.classList.add('pdl-aviso');
+  }
+
+  function porLinkNoRodape() {
+    var rodape = document.querySelector('footer');
+    if (!rodape || pref) { return; }
+    pref = document.createElement('button');
+    pref.type = 'button';
+    pref.className = 'pdl-cookies-pref';
+    pref.addEventListener('click', mostrarAviso);
+    rodape.appendChild(pref);
+    escrever();
+  }
+
+  function iniciarAviso() {
+    // A página /whatsapp só redireciona: ali não há o que escolher.
+    if (/^\/whatsapp/.test(window.location.pathname)) { return; }
+    var css = document.createElement('style');
+    css.textContent = '.pdl-cookies{position:fixed;left:12px;right:12px;bottom:12px;z-index:2147483000;max-width:680px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 16px;border-radius:16px;background:rgba(20,19,16,.94);border:1px solid rgba(245,245,240,.14);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);color:#f5f5f0;font:14px/1.45 Inter,system-ui,sans-serif}'
+      + '.pdl-cookies p{margin:0;flex:1 1 300px;color:#d6d6cf;font-size:14px}'
+      + '.pdl-cookies div{display:flex;gap:8px;flex:1 0 220px}'
+      + '.pdl-cookies button{flex:1;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(245,245,240,.45);background:transparent;color:#f5f5f0;font:600 14px Inter,system-ui,sans-serif;cursor:pointer}'
+      + '.pdl-cookies button:hover,.pdl-cookies button:focus-visible{border-color:#ebbe38;color:#ebbe38}'
+      + '.pdl-cookies-pref{display:block;margin:16px auto;padding:8px 12px;background:none;border:0;color:#8a8a82;font:13px Inter,system-ui,sans-serif;text-decoration:underline;cursor:pointer}';
+    document.head.appendChild(css);
+
+    // O rodapé é montado por outro script: o link entra quando a página termina de carregar.
+    if (document.readyState === 'complete') { porLinkNoRodape(); }
+    else { window.addEventListener('load', porLinkNoRodape); }
+    if (escolha !== 'sim' && escolha !== 'nao') { mostrarAviso(); }
+    // O botão de idioma troca os textos sem recarregar.
+    document.addEventListener('click', function (ev) {
+      if (ev.target.closest && ev.target.closest('[data-lang]')) { setTimeout(escrever, 0); }
+    });
+  }
+
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', iniciarAviso); }
+  else { iniciarAviso(); }
+
   gatilhos.forEach(function (nome) { window.addEventListener(nome, carregaTags, { passive: true }); });
+  // /whatsapp redireciona em menos de 1 segundo: ali a espera perderia o lead.
+  if (/^\/whatsapp/.test(window.location.pathname)) { carregaTags(); }
   function depoisDoLoad() { setTimeout(carregaTags, 1500); }
   if (document.readyState === 'complete') { depoisDoLoad(); }
   else { window.addEventListener('load', depoisDoLoad); }
