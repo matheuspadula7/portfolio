@@ -18,6 +18,8 @@
 .hf h1 em{font-style:normal;color:var(--accent)}
 .hf-lado p{margin-bottom:20px}
 .hf-btn{display:inline-flex;align-items:center;gap:14px;min-height:48px;padding:0 24px;border:1px solid rgba(245,245,240,.35);border-radius:999px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.hf-acoes{display:flex;flex-wrap:wrap;gap:10px}
+html .hf .hf-in a.hf-btn.hf-btn-ouro{background:var(--accent);border-color:var(--accent);color:#0a0a0a;font-weight:600}
 .hf-base{display:flex;justify-content:space-between;align-items:center;gap:24px;padding-top:22px}
 .hf-base p{width:340px;font-size:14px}
 .hf-quem{display:flex;align-items:center;gap:14px}
@@ -43,6 +45,10 @@
   .hf-in{padding-bottom:40px}
   .hf-topo{grid-template-columns:1fr;gap:18px;padding-bottom:24px}
   .hf-base p{display:none}
+  .hf-btn{gap:8px;padding:0 18px}
+  .pdl-aviso .hf-in{padding-bottom:calc(var(--pdl-aviso) + 24px)}
+  .pdl-aviso .hf-topo{border-bottom:0;padding-bottom:0}
+  .pdl-aviso .hf-base{display:none}
   .sx-row{grid-template-columns:1fr auto;gap:8px 16px;padding:24px 0}
   .sx-row p{grid-column:1/-1;order:3}
   .sx-meta{grid-column:1/-1;order:4}

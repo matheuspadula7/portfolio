@@ -147,7 +147,12 @@
 <!-- blog:inicio (gerado por scripts/build-blog.mjs, não edite) -->
   <url>
     <loc>https://matheuspadula.com.br/blog/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://matheuspadula.com.br/blog/o-que-o-seu-site-pede-antes-de-dizer-o-que-faz/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://matheuspadula.com.br/blog/o-que-o-seu-site-pede-antes-de-dizer-o-que-faz/"/>
   </url>
   <url>
     <loc>https://matheuspadula.com.br/blog/o-que-e-geo-aparecer-nas-respostas-da-ia/</loc>
